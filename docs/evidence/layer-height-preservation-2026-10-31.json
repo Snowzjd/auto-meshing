@@ -1,0 +1,5254 @@
+{
+  "date": "2026-10-31",
+  "scope": "public planar duct, frozen edge-projected wall-normal height contract",
+  "status": "not_solved",
+  "host_validation": {
+    "unittest_count": 54,
+    "unittest_result": "passed",
+    "skill_validator": "passed"
+  },
+  "corner_compatible_surface": {
+    "surface_sha256": "2b83593b65657637ccd57aa7b81711e6e0353e16ea18d07007c27e72dfbbce05",
+    "independent_ascii_parse": true,
+    "faces_by_zone": {
+      "inlet": 2304,
+      "outlet": 2304,
+      "wall_ymin": 7680,
+      "wall_ymax": 7680,
+      "wall_zmin": 7680,
+      "wall_zmax": 7680
+    },
+    "triangles_per_grid_cell_and_area_verified": true,
+    "maximum_pairwise_triangle_overlap_area_m2": 0.0,
+    "all_edges_have_two_incident_faces": true,
+    "length_min_m": 0.0002499999999999933,
+    "length_max_m": 0.00048591265790377597
+  },
+  "pure_zone_hex_size_diagnostic": {
+    "scope": "encoded hex coordinate spans for the controlled metre-input legacy trial; not full mesh acceptance",
+    "source": {
+      "path": "runs/pure-zone-inward-minheight-hexcore-05/mesh.msh.h5",
+      "sha256": "054015d122b1a351fbad1650be34f40f2dd36e3fdabc182a97c1859fa18dcbf4"
+    },
+    "declared_stored_unit": "m",
+    "encoded_hex_count": 19968,
+    "largest_axis_span_m": 0.0005124992712284241,
+    "axis_span_min_m": [
+      0.000494364638004216,
+      0.0004927079239937086,
+      0.0004931098409183517
+    ],
+    "axis_span_max_m": [
+      0.000512494930589899,
+      0.0005124992712284241,
+      0.0005124851354277368
+    ],
+    "maximum_observed_quad_edge_m": 0.0005124992712284241,
+    "maximum_quad_edge": {
+      "cell_id": 123484,
+      "face_id": 140415,
+      "endpoints_m": [
+        [
+          0.011000000000000006,
+          0.000987500728771576,
+          0.0045000000000000005
+        ],
+        [
+          0.011000000000000006,
+          0.0015,
+          0.0045000000000000005
+        ]
+      ]
+    },
+    "size_interpretation": "Bounding spans are not edge lengths for distorted hexes; quad edges are directly measured. The nominal setting does not itself guarantee a hard size bound.",
+    "hex_faces_not_on_cartesian_box_planes": 16512,
+    "limit_m": 0.0005,
+    "axis_span_limit_satisfied": false
+  },
+  "cases": [
+    {
+      "run": "runs/uniform-height-contract-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/uniform-height-contract-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/uniform-height-contract-05/mesh.msh.h5",
+        "bytes": 7299120,
+        "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93",
+        "metrics": {
+          "cells": 68190,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.297518,
+          "maximum_aspect_ratio": 9.08589,
+          "minimum_volume_m3": 1.697325e-12,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true
+        },
+        "elapsed_seconds": 65.5,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/uniform-height-contract-05/mesh.msh.h5",
+          "bytes": 7299120,
+          "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93"
+        },
+        "counts": {
+          "stored_nodes": 188347,
+          "used_face_nodes": 179485,
+          "unused_stored_nodes": 8862,
+          "faces": 303844,
+          "boundary_faces": 9346,
+          "interior_faces": 294498,
+          "cells": 68190,
+          "encoded_cell_types": {
+            "4": 18491,
+            "7": 49699
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/uniform-height-contract-05/mesh.msh.h5",
+        "bytes": 7299120,
+        "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1983,
+          "identifiable_stack_area_fraction": 0.9980327177636964,
+          "unresolved_face_count": 4,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.963081117334133e-05,
+              "median": 9.848831162301661e-05,
+              "max": 9.999986643970029e-05
+            },
+            {
+              "min": 9.547529208782032e-05,
+              "median": 0.00011793833740334248,
+              "max": 0.00011999926524529775
+            },
+            {
+              "min": 0.00011457238089966383,
+              "median": 0.00014152325718469195,
+              "max": 0.00014399832002035367
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.125775612128877,
+              "median": 1.1991616756887151,
+              "max": 1.2038928036715204
+            },
+            {
+              "min": 1.185270456933578,
+              "median": 1.1997399400538198,
+              "max": 1.217430939894954
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1150,
+              "violated": 835,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00023963486677304355,
+              "violated": 0.0001600026367039109,
+              "unknown": 3.6249652304546503e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4298,
+              "layer_2_height": 4312,
+              "layer_3_height": 4292,
+              "total_height": 4289,
+              "layer_1_to_2_growth": 2,
+              "layer_2_to_3_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1985,
+          "identifiable_stack_area_fraction": 0.9989279358957928,
+          "unresolved_face_count": 2,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.970119629740757e-05,
+              "median": 9.864010415437056e-05,
+              "max": 9.999974461779009e-05
+            },
+            {
+              "min": 9.547843674168575e-05,
+              "median": 0.00011806804653676992,
+              "max": 0.00011999885973503106
+            },
+            {
+              "min": 0.0001145418725698559,
+              "median": 0.00014146082391032315,
+              "max": 0.0001459415330785467
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1867035970697075,
+              "median": 1.1992080202842768,
+              "max": 1.2044717962615263
+            },
+            {
+              "min": 1.1854619797927175,
+              "median": 1.1997538145699602,
+              "max": 1.2162086644212304
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1084,
+              "violated": 901,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00022492567869664772,
+              "violated": 0.00017464549566166988,
+              "unknown": 4.2882564168292135e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4354,
+              "layer_2_height": 4480,
+              "layer_3_height": 4513,
+              "total_height": 4471,
+              "layer_2_to_3_growth": 3
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1986,
+          "identifiable_stack_area_fraction": 0.9959180490513931,
+          "unresolved_face_count": 10,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.962973831502983e-05,
+              "median": 9.88278378985413e-05,
+              "max": 9.999973400389361e-05
+            },
+            {
+              "min": 9.541618290562661e-05,
+              "median": 0.00011837729476486973,
+              "max": 0.00011999887154460595
+            },
+            {
+              "min": 0.00011395068502531951,
+              "median": 0.00014178051833430564,
+              "max": 0.00014399766756189052
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141564708971651,
+              "median": 1.1991926199541092,
+              "max": 1.2043290123335801
+            },
+            {
+              "min": 1.1822891526169883,
+              "median": 1.1997492831103207,
+              "max": 1.2059100385980543
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1092,
+              "violated": 894,
+              "unknown": 10
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0002255909307152488,
+              "violated": 0.00017277628890530831,
+              "unknown": 1.6327803794427415e-06
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4334,
+              "layer_2_height": 4464,
+              "layer_3_height": 4483,
+              "total_height": 4462,
+              "layer_1_to_2_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1977,
+          "identifiable_stack_area_fraction": 0.997572616481925,
+          "unresolved_face_count": 6,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.524837172299304e-05,
+              "median": 9.848329339507755e-05,
+              "max": 9.999974672712981e-05
+            },
+            {
+              "min": 9.05141407003991e-05,
+              "median": 0.00011783654062832149,
+              "max": 0.00011999894276865934
+            },
+            {
+              "min": 0.00010905915285317081,
+              "median": 0.00014074398830572662,
+              "max": 0.00014399779821709294
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1883845285799637,
+              "median": 1.1993555899540322,
+              "max": 1.2075689343809237
+            },
+            {
+              "min": 1.1878790741674057,
+              "median": 1.1998895269440888,
+              "max": 1.2106022519884552
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1016,
+              "violated": 961,
+              "unknown": 6
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00021107651417227798,
+              "violated": 0.00018795253242049153,
+              "unknown": 9.709534072300048e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4392,
+              "layer_2_height": 4629,
+              "layer_3_height": 4698,
+              "total_height": 4626
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68190,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.297518,
+        "maximum_aspect_ratio": 9.08589,
+        "minimum_volume_m3": 1.697325e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7299120,
+        "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 221,
+          "sha256": "eff41e2a31a7657b82b8dce339e73fb2b196ec7724fcd8fd8f5d56ab3e6ade43"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2498,
+          "sha256": "e00d9bd905d72815e1388b00ef3df450c3e5b06c36c0c635359169dc9d5265cd"
+        },
+        "workflow-state.json": {
+          "bytes": 5555,
+          "sha256": "7a71128d1b9ea74a2b218f34ff5214287f39655c0a94ca08b45b17a80d1500cb"
+        },
+        "workflow.py": {
+          "bytes": 3438,
+          "sha256": "ede4e5a5bc0d05a45b64297fe82ca3fec9011f78810bf4c2d85384d188249d57"
+        },
+        "generate.jou": {
+          "bytes": 281,
+          "sha256": "f9ee11d69965c05f8451087dd947ee880284aca7cae72fe8456609b3e81e7321"
+        },
+        "reopen.jou": {
+          "bytes": 279,
+          "sha256": "348e407484289cde2a61203d377e90dfa610d5d278b6f18574e986382656bf30"
+        },
+        "generate-console.txt": {
+          "bytes": 8654,
+          "sha256": "c8a48eeb030dc11ed82ae1bb0b1085cefe789439cd89a687849ab9a02e455815"
+        },
+        "reopen-console.txt": {
+          "bytes": 6315,
+          "sha256": "9ff97c23057e65b07c4c1180b24713b82249799a2c1adbbcbfe0cc407b69483c"
+        },
+        "generation.trn": {
+          "bytes": 7404,
+          "sha256": "4b4f87348ac33efb7b31937982e3152fa5f9ce52599a0c802389e8630ae81336"
+        },
+        "reopen.trn": {
+          "bytes": 4738,
+          "sha256": "6d4cafedf8aa6a03b90cbac3c17ff983142d7509a0092d460756af585548545a"
+        },
+        "result.json": {
+          "bytes": 1314,
+          "sha256": "af1d6e3afb8b938bf2a5ce1f5f3f61acc2a763554b14e9b0ed6cb7904c233b74"
+        },
+        "topology.json": {
+          "bytes": 4497,
+          "sha256": "c7e4993050fbc39115f5ed9b43b8119f86d7e7236dcedb52a02b29a335f59092"
+        },
+        "boundary-layers.json": {
+          "bytes": 116985,
+          "sha256": "c706ebe1a3b641ba47c54349ec4ac7d83e07e4cc98579f66eb33933dec73546c"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "deaad2661530dd8d94553c83cc143bcbe0f4ab21df6a88edb12b17a6316df13e"
+        }
+      },
+      "contains_invalid_command": false
+    },
+    {
+      "run": "runs/keep-first-yes-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/keep-first-yes-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/keep-first-yes-05/mesh.msh.h5",
+        "bytes": 7299147,
+        "sha256": "f3c58bfb01bb377a06979317b19571fad23272e20f644c3121c1c4f963f7b840",
+        "metrics": {
+          "cells": 68190,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.297518,
+          "maximum_aspect_ratio": 9.08589,
+          "minimum_volume_m3": 1.697325e-12,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 51.703000000008615,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/keep-first-yes-05/mesh.msh.h5",
+          "bytes": 7299147,
+          "sha256": "f3c58bfb01bb377a06979317b19571fad23272e20f644c3121c1c4f963f7b840"
+        },
+        "counts": {
+          "stored_nodes": 188347,
+          "used_face_nodes": 179485,
+          "unused_stored_nodes": 8862,
+          "faces": 303844,
+          "boundary_faces": 9346,
+          "interior_faces": 294498,
+          "cells": 68190,
+          "encoded_cell_types": {
+            "4": 18491,
+            "7": 49699
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/keep-first-yes-05/mesh.msh.h5",
+        "bytes": 7299147,
+        "sha256": "f3c58bfb01bb377a06979317b19571fad23272e20f644c3121c1c4f963f7b840"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1983,
+          "identifiable_stack_area_fraction": 0.9980327177636964,
+          "unresolved_face_count": 4,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.963081117334133e-05,
+              "median": 9.848831162301661e-05,
+              "max": 9.999986643970029e-05
+            },
+            {
+              "min": 9.547529208782032e-05,
+              "median": 0.00011793833740334248,
+              "max": 0.00011999926524529775
+            },
+            {
+              "min": 0.00011457238089966383,
+              "median": 0.00014152325718469195,
+              "max": 0.00014399832002035367
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.125775612128877,
+              "median": 1.1991616756887151,
+              "max": 1.2038928036715204
+            },
+            {
+              "min": 1.185270456933578,
+              "median": 1.1997399400538198,
+              "max": 1.217430939894954
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1150,
+              "violated": 835,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00023963486677304355,
+              "violated": 0.0001600026367039109,
+              "unknown": 3.6249652304546503e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4298,
+              "layer_2_height": 4312,
+              "layer_3_height": 4292,
+              "total_height": 4289,
+              "layer_1_to_2_growth": 2,
+              "layer_2_to_3_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1985,
+          "identifiable_stack_area_fraction": 0.9989279358957928,
+          "unresolved_face_count": 2,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.970119629740757e-05,
+              "median": 9.864010415437056e-05,
+              "max": 9.999974461779009e-05
+            },
+            {
+              "min": 9.547843674168575e-05,
+              "median": 0.00011806804653676992,
+              "max": 0.00011999885973503106
+            },
+            {
+              "min": 0.0001145418725698559,
+              "median": 0.00014146082391032315,
+              "max": 0.0001459415330785467
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1867035970697075,
+              "median": 1.1992080202842768,
+              "max": 1.2044717962615263
+            },
+            {
+              "min": 1.1854619797927175,
+              "median": 1.1997538145699602,
+              "max": 1.2162086644212304
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1084,
+              "violated": 901,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00022492567869664772,
+              "violated": 0.00017464549566166988,
+              "unknown": 4.2882564168292135e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4354,
+              "layer_2_height": 4480,
+              "layer_3_height": 4513,
+              "total_height": 4471,
+              "layer_2_to_3_growth": 3
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1986,
+          "identifiable_stack_area_fraction": 0.9959180490513931,
+          "unresolved_face_count": 10,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.962973831502983e-05,
+              "median": 9.88278378985413e-05,
+              "max": 9.999973400389361e-05
+            },
+            {
+              "min": 9.541618290562661e-05,
+              "median": 0.00011837729476486973,
+              "max": 0.00011999887154460595
+            },
+            {
+              "min": 0.00011395068502531951,
+              "median": 0.00014178051833430564,
+              "max": 0.00014399766756189052
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141564708971651,
+              "median": 1.1991926199541092,
+              "max": 1.2043290123335801
+            },
+            {
+              "min": 1.1822891526169883,
+              "median": 1.1997492831103207,
+              "max": 1.2059100385980543
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1092,
+              "violated": 894,
+              "unknown": 10
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0002255909307152488,
+              "violated": 0.00017277628890530831,
+              "unknown": 1.6327803794427415e-06
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4334,
+              "layer_2_height": 4464,
+              "layer_3_height": 4483,
+              "total_height": 4462,
+              "layer_1_to_2_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1977,
+          "identifiable_stack_area_fraction": 0.997572616481925,
+          "unresolved_face_count": 6,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.524837172299304e-05,
+              "median": 9.848329339507755e-05,
+              "max": 9.999974672712981e-05
+            },
+            {
+              "min": 9.05141407003991e-05,
+              "median": 0.00011783654062832149,
+              "max": 0.00011999894276865934
+            },
+            {
+              "min": 0.00010905915285317081,
+              "median": 0.00014074398830572662,
+              "max": 0.00014399779821709294
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1883845285799637,
+              "median": 1.1993555899540322,
+              "max": 1.2075689343809237
+            },
+            {
+              "min": 1.1878790741674057,
+              "median": 1.1998895269440888,
+              "max": 1.2106022519884552
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1016,
+              "violated": 961,
+              "unknown": 6
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00021107651417227798,
+              "violated": 0.00018795253242049153,
+              "unknown": 9.709534072300048e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4392,
+              "layer_2_height": 4629,
+              "layer_3_height": 4698,
+              "total_height": 4626
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68190,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.297518,
+        "maximum_aspect_ratio": 9.08589,
+        "minimum_volume_m3": 1.697325e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7299147,
+        "sha256": "f3c58bfb01bb377a06979317b19571fad23272e20f644c3121c1c4f963f7b840"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 212,
+          "sha256": "a08849411e57a1a391fbb65a163c14ee291ccfc728b647ada28e0683dc1b6fca"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2557,
+          "sha256": "e73d00e3bc735194cc1803ea29122386dfd0cc0365eaf2624054c8630b7d3422"
+        },
+        "workflow-state.json": {
+          "bytes": 5614,
+          "sha256": "9e35fbd8b44aee8b88fdeb7f5fdd06916ce87c12196c9fb122e04dffa493c2bf"
+        },
+        "workflow.py": {
+          "bytes": 3503,
+          "sha256": "d845c6a37ddc2946f2ea563af4361a5fbab268139dbab4319c506adc82ff83ad"
+        },
+        "generate.jou": {
+          "bytes": 263,
+          "sha256": "c8c22a887bec08301a587673c76295336c9868fb3c891060c9e5d7c62bba63e2"
+        },
+        "reopen.jou": {
+          "bytes": 261,
+          "sha256": "641f7034a135ff544b94e45f098c7aa5d82ad3a8440d63a41630105d70ddf3bd"
+        },
+        "generate-console.txt": {
+          "bytes": 8555,
+          "sha256": "9e6079d8920ac4b1dab8b2a3ed5d70968438e217108817503841e874647af75b"
+        },
+        "reopen-console.txt": {
+          "bytes": 6253,
+          "sha256": "3730b579cf4e331d897a7f011a5ee044c71cb0a0ceea3c0ad4eae8b65b23c193"
+        },
+        "generation.trn": {
+          "bytes": 7332,
+          "sha256": "839ad7efa9f9f749cb63cdd00972a34d7dcfbf9a27926e023d48325abca8818f"
+        },
+        "reopen.trn": {
+          "bytes": 4709,
+          "sha256": "1a6c04b324404392dd7b9ab9a8925825b5ab18f94600ae25c0107dc96ed28a82"
+        },
+        "result.json": {
+          "bytes": 1347,
+          "sha256": "d81882dc09146a4c4fc9ab137490e1d9412a1dbbb6fd1626f2316338bb83d17f"
+        },
+        "topology.json": {
+          "bytes": 4488,
+          "sha256": "ae3e522dd7086187d97590b59cab715e5b84f6e50c223437611ee569dc092c3b"
+        },
+        "boundary-layers.json": {
+          "bytes": 116976,
+          "sha256": "4bcf763cfea8b09c4ba0ec03b42ede729b7c45dce3377e7ee43b16ea057c33bd"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "deaad2661530dd8d94553c83cc143bcbe0f4ab21df6a88edb12b17a6316df13e"
+        }
+      },
+      "contains_invalid_command": false
+    },
+    {
+      "run": "runs/keep-first-shown-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/keep-first-shown-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/keep-first-shown-05/mesh.msh.h5",
+        "bytes": 7299153,
+        "sha256": "ec2f7d721c3d49e97b1fca0627e21a08c263e3491288af0877c2d6db0b81c599",
+        "metrics": {
+          "cells": 68190,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.297518,
+          "maximum_aspect_ratio": 9.08589,
+          "minimum_volume_m3": 1.697325e-12,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 50.32799999997951,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/keep-first-shown-05/mesh.msh.h5",
+          "bytes": 7299153,
+          "sha256": "ec2f7d721c3d49e97b1fca0627e21a08c263e3491288af0877c2d6db0b81c599"
+        },
+        "counts": {
+          "stored_nodes": 188347,
+          "used_face_nodes": 179485,
+          "unused_stored_nodes": 8862,
+          "faces": 303844,
+          "boundary_faces": 9346,
+          "interior_faces": 294498,
+          "cells": 68190,
+          "encoded_cell_types": {
+            "4": 18491,
+            "7": 49699
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/keep-first-shown-05/mesh.msh.h5",
+        "bytes": 7299153,
+        "sha256": "ec2f7d721c3d49e97b1fca0627e21a08c263e3491288af0877c2d6db0b81c599"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1983,
+          "identifiable_stack_area_fraction": 0.9980327177636964,
+          "unresolved_face_count": 4,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.963081117334133e-05,
+              "median": 9.848831162301661e-05,
+              "max": 9.999986643970029e-05
+            },
+            {
+              "min": 9.547529208782032e-05,
+              "median": 0.00011793833740334248,
+              "max": 0.00011999926524529775
+            },
+            {
+              "min": 0.00011457238089966383,
+              "median": 0.00014152325718469195,
+              "max": 0.00014399832002035367
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.125775612128877,
+              "median": 1.1991616756887151,
+              "max": 1.2038928036715204
+            },
+            {
+              "min": 1.185270456933578,
+              "median": 1.1997399400538198,
+              "max": 1.217430939894954
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1150,
+              "violated": 835,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00023963486677304355,
+              "violated": 0.0001600026367039109,
+              "unknown": 3.6249652304546503e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4298,
+              "layer_2_height": 4312,
+              "layer_3_height": 4292,
+              "total_height": 4289,
+              "layer_1_to_2_growth": 2,
+              "layer_2_to_3_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1985,
+          "identifiable_stack_area_fraction": 0.9989279358957928,
+          "unresolved_face_count": 2,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.970119629740757e-05,
+              "median": 9.864010415437056e-05,
+              "max": 9.999974461779009e-05
+            },
+            {
+              "min": 9.547843674168575e-05,
+              "median": 0.00011806804653676992,
+              "max": 0.00011999885973503106
+            },
+            {
+              "min": 0.0001145418725698559,
+              "median": 0.00014146082391032315,
+              "max": 0.0001459415330785467
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1867035970697075,
+              "median": 1.1992080202842768,
+              "max": 1.2044717962615263
+            },
+            {
+              "min": 1.1854619797927175,
+              "median": 1.1997538145699602,
+              "max": 1.2162086644212304
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1084,
+              "violated": 901,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00022492567869664772,
+              "violated": 0.00017464549566166988,
+              "unknown": 4.2882564168292135e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4354,
+              "layer_2_height": 4480,
+              "layer_3_height": 4513,
+              "total_height": 4471,
+              "layer_2_to_3_growth": 3
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1986,
+          "identifiable_stack_area_fraction": 0.9959180490513931,
+          "unresolved_face_count": 10,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.962973831502983e-05,
+              "median": 9.88278378985413e-05,
+              "max": 9.999973400389361e-05
+            },
+            {
+              "min": 9.541618290562661e-05,
+              "median": 0.00011837729476486973,
+              "max": 0.00011999887154460595
+            },
+            {
+              "min": 0.00011395068502531951,
+              "median": 0.00014178051833430564,
+              "max": 0.00014399766756189052
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141564708971651,
+              "median": 1.1991926199541092,
+              "max": 1.2043290123335801
+            },
+            {
+              "min": 1.1822891526169883,
+              "median": 1.1997492831103207,
+              "max": 1.2059100385980543
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1092,
+              "violated": 894,
+              "unknown": 10
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0002255909307152488,
+              "violated": 0.00017277628890530831,
+              "unknown": 1.6327803794427415e-06
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4334,
+              "layer_2_height": 4464,
+              "layer_3_height": 4483,
+              "total_height": 4462,
+              "layer_1_to_2_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1977,
+          "identifiable_stack_area_fraction": 0.997572616481925,
+          "unresolved_face_count": 6,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.524837172299304e-05,
+              "median": 9.848329339507755e-05,
+              "max": 9.999974672712981e-05
+            },
+            {
+              "min": 9.05141407003991e-05,
+              "median": 0.00011783654062832149,
+              "max": 0.00011999894276865934
+            },
+            {
+              "min": 0.00010905915285317081,
+              "median": 0.00014074398830572662,
+              "max": 0.00014399779821709294
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1883845285799637,
+              "median": 1.1993555899540322,
+              "max": 1.2075689343809237
+            },
+            {
+              "min": 1.1878790741674057,
+              "median": 1.1998895269440888,
+              "max": 1.2106022519884552
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1016,
+              "violated": 961,
+              "unknown": 6
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00021107651417227798,
+              "violated": 0.00018795253242049153,
+              "unknown": 9.709534072300048e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4392,
+              "layer_2_height": 4629,
+              "layer_3_height": 4698,
+              "total_height": 4626
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68190,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.297518,
+        "maximum_aspect_ratio": 9.08589,
+        "minimum_volume_m3": 1.697325e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7299153,
+        "sha256": "ec2f7d721c3d49e97b1fca0627e21a08c263e3491288af0877c2d6db0b81c599"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 214,
+          "sha256": "5c57dd99578cc2ec7e1d8556503d4ca88fa75554c699163e266ce37094713bba"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2600,
+          "sha256": "76ed0c32ee7afaf78e94c3acaaef1090923176bdf5623bc10517b6444cbfeca2"
+        },
+        "workflow-state.json": {
+          "bytes": 5657,
+          "sha256": "582fc5786b7edd412edbc5fa5c230e20fada81b5517e27cfc7e0cdf2f12870b9"
+        },
+        "workflow.py": {
+          "bytes": 3532,
+          "sha256": "a7a71d7601770322a4427816ba8b5e6d4f256d1e7d3db0a6d8714c04e7359545"
+        },
+        "generate.jou": {
+          "bytes": 267,
+          "sha256": "bb88f3c6570093c38d00aa66055f5b4c1d3a0b3e4f0a220366d09be100f54ce3"
+        },
+        "reopen.jou": {
+          "bytes": 265,
+          "sha256": "fadf42ed9e1d9bfeb93724ba685cd474a451dbe9e9246fc6823474c22843e352"
+        },
+        "generate-console.txt": {
+          "bytes": 8558,
+          "sha256": "2b8f227d31f41f4f26db94c74d8506b1c416c8ef7ffb1e20fb841bf1ef4201d0"
+        },
+        "reopen-console.txt": {
+          "bytes": 6273,
+          "sha256": "bfebba8e74db6c4fbd0ec64aca8a737ecdbfadf4433cc10c2578a302551187cd"
+        },
+        "generation.trn": {
+          "bytes": 7337,
+          "sha256": "6d400ea21efcf3b748b73ba7d21a7e4ee2eefcef72dc37930e8c874176e2e98f"
+        },
+        "reopen.trn": {
+          "bytes": 4717,
+          "sha256": "1a2a674c27c98be2af9b949a559b6521d1831711da6cf999a7d6d97bedc8ab11"
+        },
+        "result.json": {
+          "bytes": 1348,
+          "sha256": "e7d48518ffcbc49a89ea4cf47a4dd64bf7cfa18e75c59e7a063e75bc3c68eb30"
+        },
+        "topology.json": {
+          "bytes": 4490,
+          "sha256": "09cc8206153392dd1c888244db94862c1f45308c42326e2debb10344e1785f54"
+        },
+        "boundary-layers.json": {
+          "bytes": 116978,
+          "sha256": "bf31964d4d1e1dc615d139ea9f5e767607c35714f5f635d0263e70589cd0fa9d"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "deaad2661530dd8d94553c83cc143bcbe0f4ab21df6a88edb12b17a6316df13e"
+        }
+      },
+      "contains_invalid_command": false
+    },
+    {
+      "run": "runs/orthogonal-3-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/orthogonal-3-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/orthogonal-3-05/mesh.msh.h5",
+        "bytes": 7083986,
+        "sha256": "e3aea027afd5dfb5fd3cfb0ab0fe9a1e6cbf6afdb15df767bb2911021e8c3354",
+        "metrics": {
+          "cells": 68441,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.200144,
+          "maximum_aspect_ratio": 38.6704,
+          "minimum_volume_m3": 9.670104e-13,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 42.562999999994645,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/orthogonal-3-05/mesh.msh.h5",
+          "bytes": 7083986,
+          "sha256": "e3aea027afd5dfb5fd3cfb0ab0fe9a1e6cbf6afdb15df767bb2911021e8c3354"
+        },
+        "counts": {
+          "stored_nodes": 187848,
+          "used_face_nodes": 178983,
+          "unused_stored_nodes": 8865,
+          "faces": 304995,
+          "boundary_faces": 9342,
+          "interior_faces": 295653,
+          "cells": 68441,
+          "encoded_cell_types": {
+            "4": 18501,
+            "7": 49940
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/orthogonal-3-05/mesh.msh.h5",
+        "bytes": 7083986,
+        "sha256": "e3aea027afd5dfb5fd3cfb0ab0fe9a1e6cbf6afdb15df767bb2911021e8c3354"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1819,
+          "identifiable_stack_area_fraction": 0.953607611135204,
+          "unresolved_face_count": 168,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043956002e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 7.252747252747306e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 8.67661904790061e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00015304508792727696
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1943127067608275,
+              "median": 1.2000000000000104,
+              "max": 1.2076212410252174
+            },
+            {
+              "min": 1.1695409226051268,
+              "median": 1.199999999999997,
+              "max": 1.2753757327273048
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1772,
+              "violated": 58,
+              "unknown": 157
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037198598851893904,
+              "violated": 1.0492561690720164e-05,
+              "unknown": 1.752144979034078e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 175,
+              "layer_2_height": 146,
+              "layer_3_height": 146,
+              "total_height": 138,
+              "layer_2_to_3_growth": 15
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1808,
+          "identifiable_stack_area_fraction": 0.9476593543432,
+          "unresolved_face_count": 179,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043956002e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 7.252747252747341e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 8.703296703296559e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00014999072804744323
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1939365677939735,
+              "median": 1.2000000000000104,
+              "max": 1.2320202375957516
+            },
+            {
+              "min": 1.1554943263507533,
+              "median": 1.199999999999997,
+              "max": 1.2499227337286902
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1770,
+              "violated": 48,
+              "unknown": 169
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037201584621266044,
+              "violated": 7.951230063196435e-06,
+              "unknown": 2.0032923724143136e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 150,
+              "layer_2_height": 131,
+              "layer_3_height": 123,
+              "layer_2_to_3_growth": 14,
+              "total_height": 116,
+              "layer_1_to_2_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1824,
+          "identifiable_stack_area_fraction": 0.9529674530529723,
+          "unresolved_face_count": 172,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.0439560439560416e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000005
+            },
+            {
+              "min": 7.088600452825666e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 8.486302538867714e-05,
+              "median": 0.000144,
+              "max": 0.0001463684881670832
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141830383788885,
+              "median": 1.1999999999999997,
+              "max": 1.2643695095277607
+            },
+            {
+              "min": 1.1360905371307697,
+              "median": 1.2,
+              "max": 1.2197374013923612
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1780,
+              "violated": 61,
+              "unknown": 155
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0003727297156568293,
+              "violated": 1.001639785272239e-05,
+              "unknown": 1.725388649044783e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 242,
+              "layer_2_height": 228,
+              "layer_1_to_2_growth": 9,
+              "layer_3_height": 175,
+              "total_height": 173,
+              "layer_2_to_3_growth": 5
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1810,
+          "identifiable_stack_area_fraction": 0.9513695946289495,
+          "unresolved_face_count": 173,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043955982e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000003
+            },
+            {
+              "min": 7.25274725274723e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 8.703296703296704e-05,
+              "median": 0.000144,
+              "max": 0.00014719712730005988
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1934474582558867,
+              "median": 1.1999999999999997,
+              "max": 1.207252370176036
+            },
+            {
+              "min": 1.18845562303595,
+              "median": 1.2,
+              "max": 1.2266427275004994
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1760,
+              "violated": 64,
+              "unknown": 159
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037099006062286797,
+              "violated": 1.0881396338362435e-05,
+              "unknown": 1.812854303877013e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 232,
+              "layer_2_height": 216,
+              "layer_3_height": 185,
+              "total_height": 180,
+              "layer_2_to_3_growth": 6
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68441,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.200144,
+        "maximum_aspect_ratio": 38.6704,
+        "minimum_volume_m3": 9.670104e-13,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7083986,
+        "sha256": "e3aea027afd5dfb5fd3cfb0ab0fe9a1e6cbf6afdb15df767bb2911021e8c3354"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 210,
+          "sha256": "388a560232b1855490bbd02407359263c9850b6715a67a37df2ebec64a539b7c"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2476,
+          "sha256": "7ece97f7549a9afa4ab1e697e13aff9de6ae9010af3e81b27b5094a4b35dc73d"
+        },
+        "workflow-state.json": {
+          "bytes": 5533,
+          "sha256": "c774106bad8f18cb83c408aacf742a41df6c8227617faf8b7cb3cd6f7a56100e"
+        },
+        "workflow.py": {
+          "bytes": 3438,
+          "sha256": "ede4e5a5bc0d05a45b64297fe82ca3fec9011f78810bf4c2d85384d188249d57"
+        },
+        "before.py": {
+          "bytes": 3241,
+          "sha256": "d4845c661374d283361f61f130695621bb2b5ce63d51c03f5c34b5470f7b516a"
+        },
+        "after.py": {
+          "bytes": 197,
+          "sha256": "8d860938d6bbe46398c1ccd9fb5f67f49e872d8fb7243383d38a0a61d858f52b"
+        },
+        "generate.jou": {
+          "bytes": 408,
+          "sha256": "d2492a92bc59285ee2894c55e83d6cb5ca952a3b275d0a0cc96405128f16fcdf"
+        },
+        "reopen.jou": {
+          "bytes": 257,
+          "sha256": "fc52d66afbf94785ead9f601e0f9ea38ebd8cb1a5b315197835f795e0991918b"
+        },
+        "generate-console.txt": {
+          "bytes": 24182,
+          "sha256": "f50c5ea74cf1cb1d1c0a675b1f888b794fea208e4aeb8499d8573fbdbede7a5f"
+        },
+        "reopen-console.txt": {
+          "bytes": 6368,
+          "sha256": "a7563dce44125f173c9e3e035fc0b8d110389468052609451d3c5cb8483e233f"
+        },
+        "generation.trn": {
+          "bytes": 23399,
+          "sha256": "c91f5bcc08e0f0b16e3e2d1b8cf476c66e091e11ca982a129d8a6d82c987c1c0"
+        },
+        "reopen.trn": {
+          "bytes": 4828,
+          "sha256": "9e444f3ec2adddd6c3ed6d2501067b9280c934667cbbb2dd5b28446aa1944b9a"
+        },
+        "result.json": {
+          "bytes": 1345,
+          "sha256": "ef3d26d4cda79344b687288a7bf762596c7ba272b62a824a234be35a76f41330"
+        },
+        "topology.json": {
+          "bytes": 4501,
+          "sha256": "8f50a3a345c2b242dfaf7cf3cee74900ccee89ea69b7bc782a7f2c5828de19ec"
+        },
+        "boundary-layers.json": {
+          "bytes": 99522,
+          "sha256": "c8fcf83c0a95a1cf5105e844e6fcb9bbf1ed7b0d5fe111b1eca3f4ae94078b5c"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "95c9906d70c14539a7b845ba31b78c78a8fca9a0b5700c37b9f683ef7688542d"
+        }
+      },
+      "contains_invalid_command": false
+    },
+    {
+      "run": "runs/minimum-height-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/minimum-height-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/minimum-height-05/mesh.msh.h5",
+        "bytes": 7299136,
+        "sha256": "d3273a9c50c76e83021c53aa1ac4fb9e666baf8578ab42420b802e4562a09166",
+        "metrics": {
+          "cells": 68190,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.297518,
+          "maximum_aspect_ratio": 9.08589,
+          "minimum_volume_m3": 1.697325e-12,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 54.530999999988126,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/minimum-height-05/mesh.msh.h5",
+          "bytes": 7299136,
+          "sha256": "d3273a9c50c76e83021c53aa1ac4fb9e666baf8578ab42420b802e4562a09166"
+        },
+        "counts": {
+          "stored_nodes": 188347,
+          "used_face_nodes": 179485,
+          "unused_stored_nodes": 8862,
+          "faces": 303844,
+          "boundary_faces": 9346,
+          "interior_faces": 294498,
+          "cells": 68190,
+          "encoded_cell_types": {
+            "4": 18491,
+            "7": 49699
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/minimum-height-05/mesh.msh.h5",
+        "bytes": 7299136,
+        "sha256": "d3273a9c50c76e83021c53aa1ac4fb9e666baf8578ab42420b802e4562a09166"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1983,
+          "identifiable_stack_area_fraction": 0.9980327177636964,
+          "unresolved_face_count": 4,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.963081117334133e-05,
+              "median": 9.848831162301661e-05,
+              "max": 9.999986643970029e-05
+            },
+            {
+              "min": 9.547529208782032e-05,
+              "median": 0.00011793833740334248,
+              "max": 0.00011999926524529775
+            },
+            {
+              "min": 0.00011457238089966383,
+              "median": 0.00014152325718469195,
+              "max": 0.00014399832002035367
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.125775612128877,
+              "median": 1.1991616756887151,
+              "max": 1.2038928036715204
+            },
+            {
+              "min": 1.185270456933578,
+              "median": 1.1997399400538198,
+              "max": 1.217430939894954
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1150,
+              "violated": 835,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00023963486677304355,
+              "violated": 0.0001600026367039109,
+              "unknown": 3.6249652304546503e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4298,
+              "layer_2_height": 4312,
+              "layer_3_height": 4292,
+              "total_height": 4289,
+              "layer_1_to_2_growth": 2,
+              "layer_2_to_3_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1985,
+          "identifiable_stack_area_fraction": 0.9989279358957928,
+          "unresolved_face_count": 2,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.970119629740757e-05,
+              "median": 9.864010415437056e-05,
+              "max": 9.999974461779009e-05
+            },
+            {
+              "min": 9.547843674168575e-05,
+              "median": 0.00011806804653676992,
+              "max": 0.00011999885973503106
+            },
+            {
+              "min": 0.0001145418725698559,
+              "median": 0.00014146082391032315,
+              "max": 0.0001459415330785467
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1867035970697075,
+              "median": 1.1992080202842768,
+              "max": 1.2044717962615263
+            },
+            {
+              "min": 1.1854619797927175,
+              "median": 1.1997538145699602,
+              "max": 1.2162086644212304
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1084,
+              "violated": 901,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00022492567869664772,
+              "violated": 0.00017464549566166988,
+              "unknown": 4.2882564168292135e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4354,
+              "layer_2_height": 4480,
+              "layer_3_height": 4513,
+              "total_height": 4471,
+              "layer_2_to_3_growth": 3
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1986,
+          "identifiable_stack_area_fraction": 0.9959180490513931,
+          "unresolved_face_count": 10,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.962973831502983e-05,
+              "median": 9.88278378985413e-05,
+              "max": 9.999973400389361e-05
+            },
+            {
+              "min": 9.541618290562661e-05,
+              "median": 0.00011837729476486973,
+              "max": 0.00011999887154460595
+            },
+            {
+              "min": 0.00011395068502531951,
+              "median": 0.00014178051833430564,
+              "max": 0.00014399766756189052
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141564708971651,
+              "median": 1.1991926199541092,
+              "max": 1.2043290123335801
+            },
+            {
+              "min": 1.1822891526169883,
+              "median": 1.1997492831103207,
+              "max": 1.2059100385980543
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1092,
+              "violated": 894,
+              "unknown": 10
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0002255909307152488,
+              "violated": 0.00017277628890530831,
+              "unknown": 1.6327803794427415e-06
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4334,
+              "layer_2_height": 4464,
+              "layer_3_height": 4483,
+              "total_height": 4462,
+              "layer_1_to_2_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1977,
+          "identifiable_stack_area_fraction": 0.997572616481925,
+          "unresolved_face_count": 6,
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.524837172299304e-05,
+              "median": 9.848329339507755e-05,
+              "max": 9.999974672712981e-05
+            },
+            {
+              "min": 9.05141407003991e-05,
+              "median": 0.00011783654062832149,
+              "max": 0.00011999894276865934
+            },
+            {
+              "min": 0.00010905915285317081,
+              "median": 0.00014074398830572662,
+              "max": 0.00014399779821709294
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1883845285799637,
+              "median": 1.1993555899540322,
+              "max": 1.2075689343809237
+            },
+            {
+              "min": 1.1878790741674057,
+              "median": 1.1998895269440888,
+              "max": 1.2106022519884552
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1016,
+              "violated": 961,
+              "unknown": 6
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00021107651417227798,
+              "violated": 0.00018795253242049153,
+              "unknown": 9.709534072300048e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4392,
+              "layer_2_height": 4629,
+              "layer_3_height": 4698,
+              "total_height": 4626
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68190,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.297518,
+        "maximum_aspect_ratio": 9.08589,
+        "minimum_volume_m3": 1.697325e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7299136,
+        "sha256": "d3273a9c50c76e83021c53aa1ac4fb9e666baf8578ab42420b802e4562a09166"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 212,
+          "sha256": "e9fa724764b697debe93231fb5ee4d818e9862d6218ce6cef1efc5d68e6055d0"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2480,
+          "sha256": "20059fe5b80fe1269578868405c9bd4c62e9e0c2c9ba8dc893c5abfabeee3fed"
+        },
+        "workflow-state.json": {
+          "bytes": 5537,
+          "sha256": "f8bc9f008194dc5c716521aeb61d07e3eba46c47e71fcf7dfa3000d860186b66"
+        },
+        "workflow.py": {
+          "bytes": 3438,
+          "sha256": "ede4e5a5bc0d05a45b64297fe82ca3fec9011f78810bf4c2d85384d188249d57"
+        },
+        "before.py": {
+          "bytes": 3241,
+          "sha256": "d4845c661374d283361f61f130695621bb2b5ce63d51c03f5c34b5470f7b516a"
+        },
+        "after.py": {
+          "bytes": 197,
+          "sha256": "8d860938d6bbe46398c1ccd9fb5f67f49e872d8fb7243383d38a0a61d858f52b"
+        },
+        "generate.jou": {
+          "bytes": 413,
+          "sha256": "d93bdf8e8e534bd0a4ab07fbe9deb505b38209bc5414fa1430c99b7b5567e8aa"
+        },
+        "reopen.jou": {
+          "bytes": 261,
+          "sha256": "27914e38334eaef1dc12e0b3b73e7c5ea5adeec00fa22dae8e4c2d22cd976b77"
+        },
+        "generate-console.txt": {
+          "bytes": 24237,
+          "sha256": "873ee8837506d1cdc6d41cc65c4f2c11c33de966ff754b3753efea5669a8e816"
+        },
+        "reopen-console.txt": {
+          "bytes": 6251,
+          "sha256": "58cc49a2510cfd7262a8c54c56d64944eb694b78a3b5b7d3a979dcfc5e872952"
+        },
+        "generation.trn": {
+          "bytes": 23442,
+          "sha256": "e3395241e1283647cbe5257f37c2735959fffa44c24acbf7a592a6c3c70a85c0"
+        },
+        "reopen.trn": {
+          "bytes": 4708,
+          "sha256": "6fa5fcacf8db95e76767cee6ad2b580645830bb97c7e55d6582cee671cff5de4"
+        },
+        "result.json": {
+          "bytes": 1347,
+          "sha256": "a110adbcd7ec0955a25b864051dccf217f93c23d4d848eeb590fc28fcf026420"
+        },
+        "topology.json": {
+          "bytes": 4488,
+          "sha256": "39eebbe2bb9af2cf819fc3558baa5c5fb73eb334a60bd5d932713a619c9104db"
+        },
+        "boundary-layers.json": {
+          "bytes": 116976,
+          "sha256": "9e3f48b8c885f90fef6466dd019f54ec1c33a48e40dbb661c2a7ada2131625d7"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "deaad2661530dd8d94553c83cc143bcbe0f4ab21df6a88edb12b17a6316df13e"
+        }
+      },
+      "contains_invalid_command": false,
+      "interpretation": "Global variable reads back but scoped output is unchanged; effectiveness not established."
+    },
+    {
+      "run": "runs/orthogonal-3-keep-first-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/orthogonal-3-keep-first-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/orthogonal-3-keep-first-05/mesh.msh.h5",
+        "bytes": 7039716,
+        "sha256": "6aece94b6477da9d7869336965e964b05dee9c6ad1934ca0502c612cacf91894",
+        "metrics": {
+          "cells": 68413,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.200191,
+          "maximum_aspect_ratio": 38.9954,
+          "minimum_volume_m3": 9.642279e-13,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 50.953000000008615,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/orthogonal-3-keep-first-05/mesh.msh.h5",
+          "bytes": 7039716,
+          "sha256": "6aece94b6477da9d7869336965e964b05dee9c6ad1934ca0502c612cacf91894"
+        },
+        "counts": {
+          "stored_nodes": 187619,
+          "used_face_nodes": 178754,
+          "unused_stored_nodes": 8865,
+          "faces": 304752,
+          "boundary_faces": 9342,
+          "interior_faces": 295410,
+          "cells": 68413,
+          "encoded_cell_types": {
+            "4": 18501,
+            "7": 49912
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/orthogonal-3-keep-first-05/mesh.msh.h5",
+        "bytes": 7039716,
+        "sha256": "6aece94b6477da9d7869336965e964b05dee9c6ad1934ca0502c612cacf91894"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1817,
+          "identifiable_stack_area_fraction": 0.9525191549694134,
+          "unresolved_face_count": 170,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.99999999999987e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010033122924179086
+            },
+            {
+              "min": 5.4790548090922e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 6.589502997124546e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00014650264983287215
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5479054809092253,
+              "median": 1.2000000000000104,
+              "max": 1.2000000000000186
+            },
+            {
+              "min": 1.1359036615269686,
+              "median": 1.199999999999997,
+              "max": 1.2208554152739315
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1776,
+              "violated": 45,
+              "unknown": 166
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037297135719039075,
+              "violated": 8.377473857593554e-06,
+              "unknown": 1.865116895201568e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 160,
+              "layer_1_to_2_growth": 160,
+              "layer_3_height": 151,
+              "layer_2_to_3_growth": 7,
+              "total_height": 127
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1819,
+          "identifiable_stack_area_fraction": 0.9536203450283948,
+          "unresolved_face_count": 168,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.99999999999987e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 5.4545454545454e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 6.545454545454563e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00014972784537211603
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5454545454545395,
+              "median": 1.2000000000000104,
+              "max": 1.2000000000000186
+            },
+            {
+              "min": 1.1211614227895514,
+              "median": 1.199999999999997,
+              "max": 1.2477320447676303
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1784,
+              "violated": 37,
+              "unknown": 166
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037508375615972795,
+              "violated": 6.582316745242854e-06,
+              "unknown": 1.8333927095029038e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 134,
+              "layer_1_to_2_growth": 134,
+              "layer_3_height": 137,
+              "layer_2_to_3_growth": 7,
+              "total_height": 113
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1824,
+          "identifiable_stack_area_fraction": 0.9529651519800884,
+          "unresolved_face_count": 172,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.999999999999705e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000005
+            },
+            {
+              "min": 5.454545454545454e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 6.397961034972205e-05,
+              "median": 0.000144,
+              "max": 0.00014790267156006615
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5454545454545454,
+              "median": 1.1999999999999997,
+              "max": 1.2000000000000204
+            },
+            {
+              "min": 1.1420772106215544,
+              "median": 1.2,
+              "max": 1.2325222630005526
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1774,
+              "violated": 60,
+              "unknown": 162
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.000371485969910874,
+              "violated": 1.0613938355877516e-05,
+              "unknown": 1.7900091733248254e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 240,
+              "layer_1_to_2_growth": 240,
+              "layer_3_height": 205,
+              "total_height": 176,
+              "layer_2_to_3_growth": 8
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1809,
+          "identifiable_stack_area_fraction": 0.9508268941581197,
+          "unresolved_face_count": 174,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.999999999999704e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000003
+            },
+            {
+              "min": 5.5207425382118224e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 6.355496914636689e-05,
+              "median": 0.000144,
+              "max": 0.00015140029896452997
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5520742538211822,
+              "median": 1.1999999999999997,
+              "max": 1.2000000000000204
+            },
+            {
+              "min": 1.1259621650517018,
+              "median": 1.2,
+              "max": 1.2616691580377497
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1759,
+              "violated": 59,
+              "unknown": 165
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0003709004424273553,
+              "violated": 1.0253419659940751e-05,
+              "unknown": 1.8846137912704042e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 240,
+              "layer_1_to_2_growth": 240,
+              "layer_3_height": 206,
+              "total_height": 181,
+              "layer_2_to_3_growth": 6
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68413,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.200191,
+        "maximum_aspect_ratio": 38.9954,
+        "minimum_volume_m3": 9.642279e-13,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7039716,
+        "sha256": "6aece94b6477da9d7869336965e964b05dee9c6ad1934ca0502c612cacf91894"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 221,
+          "sha256": "a7b8b85a209d9eff73e4a1b7dbf49501fec08871965fbbd4af2cd846b122dd66"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2614,
+          "sha256": "d98bbae05a765e47a8260f3260f907e94fa2405a0ecdd63f93f298cca2501f06"
+        },
+        "workflow-state.json": {
+          "bytes": 5671,
+          "sha256": "ffad652a845340a0e05f79771eb453c7811b971f22121b5a250676d4bbd0061f"
+        },
+        "workflow.py": {
+          "bytes": 3532,
+          "sha256": "a7a71d7601770322a4427816ba8b5e6d4f256d1e7d3db0a6d8714c04e7359545"
+        },
+        "before.py": {
+          "bytes": 3335,
+          "sha256": "608b63707563a6e0bb4013809b7d14023a4b038ed5e6bff8900a3b0266c9844e"
+        },
+        "after.py": {
+          "bytes": 197,
+          "sha256": "8d860938d6bbe46398c1ccd9fb5f67f49e872d8fb7243383d38a0a61d858f52b"
+        },
+        "generate.jou": {
+          "bytes": 430,
+          "sha256": "da596cf4138d1916452e6a4ab6e1b57d3dac91d30b2332ba7657ffa5ada8d4f2"
+        },
+        "reopen.jou": {
+          "bytes": 279,
+          "sha256": "853ee64fad2d5b0714bde587912b1716774c820685140ad9a3d22b426fa9cc22"
+        },
+        "generate-console.txt": {
+          "bytes": 24317,
+          "sha256": "065f67bf25573e20b84454cfcb59b970ed70264824d376471faf21689f1e21f8"
+        },
+        "reopen-console.txt": {
+          "bytes": 6433,
+          "sha256": "715f718cfccee0a34a09dbf7fa9aa40fb5ed8c4cf03284dbdc31e4841e092d22"
+        },
+        "generation.trn": {
+          "bytes": 23494,
+          "sha256": "a173a872d7e53aa00973cebdce07d298849e9d27f12fc2b200c7d5bce690f396"
+        },
+        "reopen.trn": {
+          "bytes": 4860,
+          "sha256": "1eab3c3fe95ae439401e128d3913a83552810741858e363555c708f16a6dc57b"
+        },
+        "result.json": {
+          "bytes": 1356,
+          "sha256": "ec331e186a2264f4e0f96cf4236e32e757c3f5f719fe9f3b37e0e7e40e1f7585"
+        },
+        "topology.json": {
+          "bytes": 4511,
+          "sha256": "b7ba9f7e5b8c07687dcd5db60b056debde2de3b60c90eef43065636887c09888"
+        },
+        "boundary-layers.json": {
+          "bytes": 98168,
+          "sha256": "b8f01765199ac558a2c22b0152eccfedb385c8fd4b2898dd57a502610086a780"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "1225946472257790a09f7b046f55a46fa6b62f6bb73a3f951455560d3648c0f7"
+        }
+      },
+      "contains_invalid_command": false
+    },
+    {
+      "run": "runs/orthogonal-3-keep-first-no-shrink-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/orthogonal-3-keep-first-no-shrink-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/orthogonal-3-keep-first-no-shrink-05/mesh.msh.h5",
+        "bytes": 7039725,
+        "sha256": "82376c97aae9a9775d86fba9fe0e9195b97c4c83d69ef3c8e44aadd062eaea55",
+        "metrics": {
+          "cells": 68413,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.200191,
+          "maximum_aspect_ratio": 38.9954,
+          "minimum_volume_m3": 9.642279e-13,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 50.844000000011874,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/orthogonal-3-keep-first-no-shrink-05/mesh.msh.h5",
+          "bytes": 7039725,
+          "sha256": "82376c97aae9a9775d86fba9fe0e9195b97c4c83d69ef3c8e44aadd062eaea55"
+        },
+        "counts": {
+          "stored_nodes": 187619,
+          "used_face_nodes": 178754,
+          "unused_stored_nodes": 8865,
+          "faces": 304752,
+          "boundary_faces": 9342,
+          "interior_faces": 295410,
+          "cells": 68413,
+          "encoded_cell_types": {
+            "4": 18501,
+            "7": 49912
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/orthogonal-3-keep-first-no-shrink-05/mesh.msh.h5",
+        "bytes": 7039725,
+        "sha256": "82376c97aae9a9775d86fba9fe0e9195b97c4c83d69ef3c8e44aadd062eaea55"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1817,
+          "identifiable_stack_area_fraction": 0.9525191549694134,
+          "unresolved_face_count": 170,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.99999999999987e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010033122924179086
+            },
+            {
+              "min": 5.4790548090922e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 6.589502997124546e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00014650264983287215
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5479054809092253,
+              "median": 1.2000000000000104,
+              "max": 1.2000000000000186
+            },
+            {
+              "min": 1.1359036615269686,
+              "median": 1.199999999999997,
+              "max": 1.2208554152739315
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1776,
+              "violated": 45,
+              "unknown": 166
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037297135719039075,
+              "violated": 8.377473857593554e-06,
+              "unknown": 1.865116895201568e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 160,
+              "layer_1_to_2_growth": 160,
+              "layer_3_height": 151,
+              "layer_2_to_3_growth": 7,
+              "total_height": 127
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1819,
+          "identifiable_stack_area_fraction": 0.9536203450283948,
+          "unresolved_face_count": 168,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.99999999999987e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 5.4545454545454e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 6.545454545454563e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00014972784537211603
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5454545454545395,
+              "median": 1.2000000000000104,
+              "max": 1.2000000000000186
+            },
+            {
+              "min": 1.1211614227895514,
+              "median": 1.199999999999997,
+              "max": 1.2477320447676303
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1784,
+              "violated": 37,
+              "unknown": 166
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037508375615972795,
+              "violated": 6.582316745242854e-06,
+              "unknown": 1.8333927095029038e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 134,
+              "layer_1_to_2_growth": 134,
+              "layer_3_height": 137,
+              "layer_2_to_3_growth": 7,
+              "total_height": 113
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1824,
+          "identifiable_stack_area_fraction": 0.9529651519800884,
+          "unresolved_face_count": 172,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.999999999999705e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000005
+            },
+            {
+              "min": 5.454545454545454e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 6.397961034972205e-05,
+              "median": 0.000144,
+              "max": 0.00014790267156006615
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5454545454545454,
+              "median": 1.1999999999999997,
+              "max": 1.2000000000000204
+            },
+            {
+              "min": 1.1420772106215544,
+              "median": 1.2,
+              "max": 1.2325222630005526
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1774,
+              "violated": 60,
+              "unknown": 162
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.000371485969910874,
+              "violated": 1.0613938355877516e-05,
+              "unknown": 1.7900091733248254e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 240,
+              "layer_1_to_2_growth": 240,
+              "layer_3_height": 205,
+              "total_height": 176,
+              "layer_2_to_3_growth": 8
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1809,
+          "identifiable_stack_area_fraction": 0.9508268941581197,
+          "unresolved_face_count": 174,
+          "normal_height_m_by_layer": [
+            {
+              "min": 9.999999999999704e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000003
+            },
+            {
+              "min": 5.5207425382118224e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 6.355496914636689e-05,
+              "median": 0.000144,
+              "max": 0.00015140029896452997
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 0.5520742538211822,
+              "median": 1.1999999999999997,
+              "max": 1.2000000000000204
+            },
+            {
+              "min": 1.1259621650517018,
+              "median": 1.2,
+              "max": 1.2616691580377497
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1759,
+              "violated": 59,
+              "unknown": 165
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0003709004424273553,
+              "violated": 1.0253419659940751e-05,
+              "unknown": 1.8846137912704042e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_2_height": 240,
+              "layer_1_to_2_growth": 240,
+              "layer_3_height": 206,
+              "total_height": 181,
+              "layer_2_to_3_growth": 6
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68413,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.200191,
+        "maximum_aspect_ratio": 38.9954,
+        "minimum_volume_m3": 9.642279e-13,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7039725,
+        "sha256": "82376c97aae9a9775d86fba9fe0e9195b97c4c83d69ef3c8e44aadd062eaea55"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 231,
+          "sha256": "c27767acdcbd0d1de3d9f5ca794ca7ade3eba5abd312ce22fc53d9f035e30506"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2634,
+          "sha256": "a737728eb890236ad20692cc1f1a51fec1a83d9754132bf7deb0d50e62220b86"
+        },
+        "workflow-state.json": {
+          "bytes": 5691,
+          "sha256": "5223f03b61161aad4c8413063b673b6aa5494a932232d0aab5ec1eb350055ac3"
+        },
+        "workflow.py": {
+          "bytes": 3532,
+          "sha256": "a7a71d7601770322a4427816ba8b5e6d4f256d1e7d3db0a6d8714c04e7359545"
+        },
+        "before.py": {
+          "bytes": 3335,
+          "sha256": "608b63707563a6e0bb4013809b7d14023a4b038ed5e6bff8900a3b0266c9844e"
+        },
+        "after.py": {
+          "bytes": 197,
+          "sha256": "8d860938d6bbe46398c1ccd9fb5f67f49e872d8fb7243383d38a0a61d858f52b"
+        },
+        "generate.jou": {
+          "bytes": 502,
+          "sha256": "dafe7391772aec335142ea53863b3c82f13e3e0ca7b69a6ed7faf6393da4eb33"
+        },
+        "reopen.jou": {
+          "bytes": 299,
+          "sha256": "6bb1eaa7697013d18bc3d53f8d1cd8fdc7963652405bf63b72aee91df8b76c11"
+        },
+        "generate-console.txt": {
+          "bytes": 24472,
+          "sha256": "e0bab84af9f7b39fbb50211ea505e3011f29d2031aae8f1ce7b711f2775f9d1a"
+        },
+        "reopen-console.txt": {
+          "bytes": 6493,
+          "sha256": "6f1164a2f42127d49b183c9d4406b4153dbce9b094a88970cd51772eca3beca8"
+        },
+        "generation.trn": {
+          "bytes": 23627,
+          "sha256": "f21920ae36ef86ca6661e099af949c750ae74f2ab1d1202873e09be00f6924ca"
+        },
+        "reopen.trn": {
+          "bytes": 4890,
+          "sha256": "c77a893a2e7d21a8e74bdc5ed21759ecc10b8568141c354379d1228c7373364f"
+        },
+        "result.json": {
+          "bytes": 1366,
+          "sha256": "d3f34993e5fa7f5e6d3fee01bf336fa56479669f712414182090fbbe7b5eb3cf"
+        },
+        "topology.json": {
+          "bytes": 4521,
+          "sha256": "b96080f225e75ee2352105d8bf3d351880cbd7a770ad23f2cba7e435b2a56b58"
+        },
+        "boundary-layers.json": {
+          "bytes": 98178,
+          "sha256": "4d5ae2d701e2d598945a04d23dce302e97c1421da005de1c2a61bb6b61226345"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "1225946472257790a09f7b046f55a46fa6b62f6bb73a3f951455560d3648c0f7"
+        }
+      },
+      "contains_invalid_command": false
+    },
+    {
+      "run": "runs/hexcore-orthogonal-3-keep-first-no-shrink-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/hexcore-orthogonal-3-keep-first-no-shrink-05/input/duct_40x10x10mm_surface.msh",
+        "family": "hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "exception_report_present": true,
+      "mesh_structure": {
+        "source": {
+          "path": "runs/hexcore-orthogonal-3-keep-first-no-shrink-05/mesh.msh.h5",
+          "bytes": 4936658,
+          "sha256": "db115aa75cd48ccfe03e148472242366143d9c5e541654f90b68ba08769c1f7e"
+        },
+        "counts": {
+          "stored_nodes": 75265,
+          "used_face_nodes": 75241,
+          "unused_stored_nodes": 24,
+          "faces": 412139,
+          "boundary_faces": 17184,
+          "interior_faces": 394955,
+          "cells": 171695,
+          "encoded_cell_types": {
+            "2": 97545,
+            "4": 19045,
+            "6": 45294,
+            "7": 9811
+          }
+        },
+        "passed": true
+      },
+      "reopen_metrics": {
+        "cells": 171695,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.0154897,
+        "maximum_aspect_ratio": 52.9935,
+        "minimum_volume_m3": 2.514629e-13,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 4936658,
+        "sha256": "db115aa75cd48ccfe03e148472242366143d9c5e541654f90b68ba08769c1f7e"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 234,
+          "sha256": "82b64cdda88f97991ca1904bc23b8f543f51f96f9aeca9420aa0edbab8a2893a"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2645,
+          "sha256": "0d0502bacd6022e838109aec65086fe1e9313d5599a64089f860a69a403a52d4"
+        },
+        "workflow-state.json": {
+          "bytes": 5832,
+          "sha256": "3da74669fb8803391872c3ccb86eb2ed2cc66fee43297843fb662b31391a6258"
+        },
+        "workflow.py": {
+          "bytes": 3532,
+          "sha256": "a7a71d7601770322a4427816ba8b5e6d4f256d1e7d3db0a6d8714c04e7359545"
+        },
+        "before.py": {
+          "bytes": 3335,
+          "sha256": "608b63707563a6e0bb4013809b7d14023a4b038ed5e6bff8900a3b0266c9844e"
+        },
+        "after.py": {
+          "bytes": 197,
+          "sha256": "8d860938d6bbe46398c1ccd9fb5f67f49e872d8fb7243383d38a0a61d858f52b"
+        },
+        "generate.jou": {
+          "bytes": 518,
+          "sha256": "9dd3529e1aefe6c81d461539188c6e53431962f7c6d2f4953821a211193a9fab"
+        },
+        "reopen.jou": {
+          "bytes": 315,
+          "sha256": "f17956c8c973130ce66af3edf9e3454affc707d33226f4da4e226977ab5b420b"
+        },
+        "generate-console.txt": {
+          "bytes": 24644,
+          "sha256": "03ccb8b8b0ff5848657dc180a1c31512bb3d8d1aebe9f258cb979088f39ae779"
+        },
+        "reopen-console.txt": {
+          "bytes": 6481,
+          "sha256": "e05c4ec1bc56d40a8c89d7bb538ca3f6892e31ca5f86a82b6c4620136cf99936"
+        },
+        "generation.trn": {
+          "bytes": 23760,
+          "sha256": "e2b89fd65f12c5b7585aeb8061647080e0e8893eacb71a8724bd346c7653ffac"
+        },
+        "reopen.trn": {
+          "bytes": 4853,
+          "sha256": "e0c66c233559e5b2ef46c51ed874cc962ebde2dd0169d74620eef604b5610450"
+        },
+        "failure.json": {
+          "bytes": 280,
+          "sha256": "9a93c9508bff9858b0d4b8538220ea55bd4f9af2de9d5243f573f7c9923a51de"
+        },
+        "topology.json": {
+          "bytes": 4404,
+          "sha256": "5e7688e6f2b8b77e765f9199ea6b5af69ec023199e774ff59b9cd098eaf88d20"
+        },
+        "reopen-metrics.json": {
+          "bytes": 225,
+          "sha256": "bc9cf456991db28afe2cc24edf184dae761316951f40d47c5f35a6a067839507"
+        }
+      },
+      "contains_invalid_command": false,
+      "interpretation": "Minimum orthogonal quality is below 0.1."
+    },
+    {
+      "run": "runs/orthogonal-3-scoped-keep-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/orthogonal-3-scoped-keep-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/orthogonal-3-scoped-keep-05/mesh.msh.h5",
+        "bytes": 7083993,
+        "sha256": "1c7f923c274fb2a5c45444bfa3ea41745103ba40916a35ffc0182b30814fe499",
+        "metrics": {
+          "cells": 68441,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.200144,
+          "maximum_aspect_ratio": 38.6704,
+          "minimum_volume_m3": 9.670104e-13,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 50.390999999974156,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/orthogonal-3-scoped-keep-05/mesh.msh.h5",
+          "bytes": 7083993,
+          "sha256": "1c7f923c274fb2a5c45444bfa3ea41745103ba40916a35ffc0182b30814fe499"
+        },
+        "counts": {
+          "stored_nodes": 187848,
+          "used_face_nodes": 178983,
+          "unused_stored_nodes": 8865,
+          "faces": 304995,
+          "boundary_faces": 9342,
+          "interior_faces": 295653,
+          "cells": 68441,
+          "encoded_cell_types": {
+            "4": 18501,
+            "7": 49940
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/orthogonal-3-scoped-keep-05/mesh.msh.h5",
+        "bytes": 7083993,
+        "sha256": "1c7f923c274fb2a5c45444bfa3ea41745103ba40916a35ffc0182b30814fe499"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1819,
+          "identifiable_stack_area_fraction": 0.953607611135204,
+          "unresolved_face_count": 168,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043956002e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 7.252747252747306e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 8.67661904790061e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00015304508792727696
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1943127067608275,
+              "median": 1.2000000000000104,
+              "max": 1.2076212410252174
+            },
+            {
+              "min": 1.1695409226051268,
+              "median": 1.199999999999997,
+              "max": 1.2753757327273048
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1772,
+              "violated": 58,
+              "unknown": 157
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037198598851893904,
+              "violated": 1.0492561690720164e-05,
+              "unknown": 1.752144979034078e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 175,
+              "layer_2_height": 146,
+              "layer_3_height": 146,
+              "total_height": 138,
+              "layer_2_to_3_growth": 15
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1808,
+          "identifiable_stack_area_fraction": 0.9476593543432,
+          "unresolved_face_count": 179,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043956002e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 7.252747252747341e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 8.703296703296559e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00014999072804744323
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1939365677939735,
+              "median": 1.2000000000000104,
+              "max": 1.2320202375957516
+            },
+            {
+              "min": 1.1554943263507533,
+              "median": 1.199999999999997,
+              "max": 1.2499227337286902
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1770,
+              "violated": 48,
+              "unknown": 169
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037201584621266044,
+              "violated": 7.951230063196435e-06,
+              "unknown": 2.0032923724143136e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 150,
+              "layer_2_height": 131,
+              "layer_3_height": 123,
+              "layer_2_to_3_growth": 14,
+              "total_height": 116,
+              "layer_1_to_2_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1824,
+          "identifiable_stack_area_fraction": 0.9529674530529723,
+          "unresolved_face_count": 172,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.0439560439560416e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000005
+            },
+            {
+              "min": 7.088600452825666e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 8.486302538867714e-05,
+              "median": 0.000144,
+              "max": 0.0001463684881670832
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141830383788885,
+              "median": 1.1999999999999997,
+              "max": 1.2643695095277607
+            },
+            {
+              "min": 1.1360905371307697,
+              "median": 1.2,
+              "max": 1.2197374013923612
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1780,
+              "violated": 61,
+              "unknown": 155
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0003727297156568293,
+              "violated": 1.001639785272239e-05,
+              "unknown": 1.725388649044783e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 242,
+              "layer_2_height": 228,
+              "layer_1_to_2_growth": 9,
+              "layer_3_height": 175,
+              "total_height": 173,
+              "layer_2_to_3_growth": 5
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1810,
+          "identifiable_stack_area_fraction": 0.9513695946289495,
+          "unresolved_face_count": 173,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043955982e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000003
+            },
+            {
+              "min": 7.25274725274723e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 8.703296703296704e-05,
+              "median": 0.000144,
+              "max": 0.00014719712730005988
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1934474582558867,
+              "median": 1.1999999999999997,
+              "max": 1.207252370176036
+            },
+            {
+              "min": 1.18845562303595,
+              "median": 1.2,
+              "max": 1.2266427275004994
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1760,
+              "violated": 64,
+              "unknown": 159
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037099006062286797,
+              "violated": 1.0881396338362435e-05,
+              "unknown": 1.812854303877013e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 232,
+              "layer_2_height": 216,
+              "layer_3_height": 185,
+              "total_height": 180,
+              "layer_2_to_3_growth": 6
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68441,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.200144,
+        "maximum_aspect_ratio": 38.6704,
+        "minimum_volume_m3": 9.670104e-13,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7083993,
+        "sha256": "1c7f923c274fb2a5c45444bfa3ea41745103ba40916a35ffc0182b30814fe499"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 222,
+          "sha256": "fd98c10f295408e89ab399593b160dd75d847fae8bf6bef68b20ecaaf62a3422"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2500,
+          "sha256": "d718e53e5f10d6bd5037d02295de40e027bd81fa06bce31dfc7b17d7fbd53e95"
+        },
+        "workflow-state.json": {
+          "bytes": 5557,
+          "sha256": "9797b0112f6d0dcd557eea87fb9360eb8dd56d8bc1601f4a617f59fe71d9bf8a"
+        },
+        "workflow.py": {
+          "bytes": 3438,
+          "sha256": "ede4e5a5bc0d05a45b64297fe82ca3fec9011f78810bf4c2d85384d188249d57"
+        },
+        "before.py": {
+          "bytes": 3241,
+          "sha256": "d4845c661374d283361f61f130695621bb2b5ce63d51c03f5c34b5470f7b516a"
+        },
+        "after.py": {
+          "bytes": 197,
+          "sha256": "8d860938d6bbe46398c1ccd9fb5f67f49e872d8fb7243383d38a0a61d858f52b"
+        },
+        "generate.jou": {
+          "bytes": 561,
+          "sha256": "2836118c430822d44557d459db57443f4740d49191e0c2f2b01dbfe80c74fe05"
+        },
+        "reopen.jou": {
+          "bytes": 281,
+          "sha256": "e94c0be4073c3422a8c798f2cea90cbfe0a1b97ad817d13423e7852d527a7e48"
+        },
+        "generate-console.txt": {
+          "bytes": 25556,
+          "sha256": "da96f356859f6c3c319a1a17e3e281f2d30c8a2c99b153923bbc0bbdace86c0b"
+        },
+        "reopen-console.txt": {
+          "bytes": 6440,
+          "sha256": "76681f59f7dd92571925f1a5cf9fc2b4578c5bee362f5ad9451eb64e47f75812"
+        },
+        "generation.trn": {
+          "bytes": 24768,
+          "sha256": "7ffb9af7bdca4c9b80947333e43203f57ed372e5eba443ae97033d353f67f53b"
+        },
+        "reopen.trn": {
+          "bytes": 4864,
+          "sha256": "e68f230a6b628ac1593c947ec7b52429b20020a8fdc256dd787132ac1ed41e01"
+        },
+        "result.json": {
+          "bytes": 1357,
+          "sha256": "2a9a85b31e41b6addd7acbd9eeeff133edc45876d514c0fd89cff145fff1adf1"
+        },
+        "topology.json": {
+          "bytes": 4513,
+          "sha256": "d796cea336090e604c65112f4bbe90e9498a35c4297e07002a3defcd21f651ab"
+        },
+        "boundary-layers.json": {
+          "bytes": 99534,
+          "sha256": "e4a76bf4beb03ea00aafd9232f5945becbe746f8b8e76b7ac5c5ded8d9ddd453"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "95c9906d70c14539a7b845ba31b78c78a8fca9a0b5700c37b9f683ef7688542d"
+        }
+      },
+      "contains_invalid_command": true,
+      "interpretation": "Invalid command present: diagnostic probe only, not an accepted workflow run"
+    },
+    {
+      "run": "runs/diagnostic-orthogonal-3-repro-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/diagnostic-orthogonal-3-repro-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm",
+        "diagnostic_orthogonal_layers": 3
+      },
+      "original_result": {
+        "status": "failed",
+        "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+        "mesh_path": "runs/diagnostic-orthogonal-3-repro-05/mesh.msh.h5",
+        "bytes": 7083995,
+        "sha256": "d06c4c645ddd972dd0ac1f74b44bd3a253d1cfe131f608c370fccacc14c96d69",
+        "metrics": {
+          "cells": 68441,
+          "cell_zones": 1,
+          "minimum_orthogonal_quality": 0.200144,
+          "maximum_aspect_ratio": 38.6704,
+          "minimum_volume_m3": 9.670104e-13,
+          "total_volume_m3": 4e-06,
+          "mesh_check_completed": true
+        },
+        "checks": {
+          "topology": true,
+          "cell_limit": true,
+          "cell_count_agrees": true,
+          "encoded_hexahedra_present": true,
+          "quality": true,
+          "positive_volume": true,
+          "physical_volume": true,
+          "mesh_identity": true
+        },
+        "elapsed_seconds": 51.594000000011874,
+        "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+        "layer_inspection_file": "boundary-layers.json",
+        "layer_assessment": {
+          "status": "needs_review",
+          "all_faces_have_identifiable_stacks": false,
+          "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+        },
+        "height_contract_passed": false,
+        "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+      },
+      "mesh_structure": {
+        "source": {
+          "path": "runs/diagnostic-orthogonal-3-repro-05/mesh.msh.h5",
+          "bytes": 7083995,
+          "sha256": "d06c4c645ddd972dd0ac1f74b44bd3a253d1cfe131f608c370fccacc14c96d69"
+        },
+        "counts": {
+          "stored_nodes": 187848,
+          "used_face_nodes": 178983,
+          "unused_stored_nodes": 8865,
+          "faces": 304995,
+          "boundary_faces": 9342,
+          "interior_faces": 295653,
+          "cells": 68441,
+          "encoded_cell_types": {
+            "4": 18501,
+            "7": 49940
+          }
+        },
+        "passed": true
+      },
+      "layer_source": {
+        "path": "runs/diagnostic-orthogonal-3-repro-05/mesh.msh.h5",
+        "bytes": 7083995,
+        "sha256": "d06c4c645ddd972dd0ac1f74b44bd3a253d1cfe131f608c370fccacc14c96d69"
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1819,
+          "identifiable_stack_area_fraction": 0.953607611135204,
+          "unresolved_face_count": 168,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043956002e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 7.252747252747306e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 8.67661904790061e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00015304508792727696
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1943127067608275,
+              "median": 1.2000000000000104,
+              "max": 1.2076212410252174
+            },
+            {
+              "min": 1.1695409226051268,
+              "median": 1.199999999999997,
+              "max": 1.2753757327273048
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1772,
+              "violated": 58,
+              "unknown": 157
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037198598851893904,
+              "violated": 1.0492561690720164e-05,
+              "unknown": 1.752144979034078e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 175,
+              "layer_2_height": 146,
+              "layer_3_height": 146,
+              "total_height": 138,
+              "layer_2_to_3_growth": 15
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "identifiable_stack_face_count": 1808,
+          "identifiable_stack_area_fraction": 0.9476593543432,
+          "unresolved_face_count": 179,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043956002e-05,
+              "median": 9.99999999999994e-05,
+              "max": 0.00010000000000000148
+            },
+            {
+              "min": 7.252747252747341e-05,
+              "median": 0.00012000000000000031,
+              "max": 0.00012000000000000031
+            },
+            {
+              "min": 8.703296703296559e-05,
+              "median": 0.00014400000000000003,
+              "max": 0.00014999072804744323
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1939365677939735,
+              "median": 1.2000000000000104,
+              "max": 1.2320202375957516
+            },
+            {
+              "min": 1.1554943263507533,
+              "median": 1.199999999999997,
+              "max": 1.2499227337286902
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1770,
+              "violated": 48,
+              "unknown": 169
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037201584621266044,
+              "violated": 7.951230063196435e-06,
+              "unknown": 2.0032923724143136e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 150,
+              "layer_2_height": 131,
+              "layer_3_height": 123,
+              "layer_2_to_3_growth": 14,
+              "total_height": 116,
+              "layer_1_to_2_growth": 2
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "identifiable_stack_face_count": 1824,
+          "identifiable_stack_area_fraction": 0.9529674530529723,
+          "unresolved_face_count": 172,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.0439560439560416e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000005
+            },
+            {
+              "min": 7.088600452825666e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 8.486302538867714e-05,
+              "median": 0.000144,
+              "max": 0.0001463684881670832
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141830383788885,
+              "median": 1.1999999999999997,
+              "max": 1.2643695095277607
+            },
+            {
+              "min": 1.1360905371307697,
+              "median": 1.2,
+              "max": 1.2197374013923612
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1780,
+              "violated": 61,
+              "unknown": 155
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0003727297156568293,
+              "violated": 1.001639785272239e-05,
+              "unknown": 1.725388649044783e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 242,
+              "layer_2_height": 228,
+              "layer_1_to_2_growth": 9,
+              "layer_3_height": 175,
+              "total_height": 173,
+              "layer_2_to_3_growth": 5
+            },
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "identifiable_stack_face_count": 1810,
+          "identifiable_stack_area_fraction": 0.9513695946289495,
+          "unresolved_face_count": 173,
+          "normal_height_m_by_layer": [
+            {
+              "min": 6.043956043955982e-05,
+              "median": 0.0001,
+              "max": 0.00010000000000000003
+            },
+            {
+              "min": 7.25274725274723e-05,
+              "median": 0.00012,
+              "max": 0.00012000000000000088
+            },
+            {
+              "min": 8.703296703296704e-05,
+              "median": 0.000144,
+              "max": 0.00014719712730005988
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1934474582558867,
+              "median": 1.1999999999999997,
+              "max": 1.207252370176036
+            },
+            {
+              "min": 1.18845562303595,
+              "median": 1.2,
+              "max": 1.2266427275004994
+            }
+          ],
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1760,
+              "violated": 64,
+              "unknown": 159
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00037099006062286797,
+              "violated": 1.0881396338362435e-05,
+              "unknown": 1.812854303877013e-05
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 232,
+              "layer_2_height": 216,
+              "layer_3_height": 185,
+              "total_height": 180,
+              "layer_2_to_3_growth": 6
+            },
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "reopen_metrics": {
+        "cells": 68441,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.200144,
+        "maximum_aspect_ratio": 38.6704,
+        "minimum_volume_m3": 9.670104e-13,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "current_mesh": {
+        "bytes": 7083995,
+        "sha256": "d06c4c645ddd972dd0ac1f74b44bd3a253d1cfe131f608c370fccacc14c96d69"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 265,
+          "sha256": "d526ba45c7634a4c3a37b1360fe4a332d5bbeec1f8e9129e5b7d3fcf32a614fa"
+        },
+        "criteria.json": {
+          "bytes": 536,
+          "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4"
+        },
+        "tasks.json": {
+          "bytes": 2510,
+          "sha256": "73b3adf4c022b1d56df8b16620cc1ab856fa8997a7e83b1609ac77a2276c11b0"
+        },
+        "workflow-state.json": {
+          "bytes": 5567,
+          "sha256": "2c501d0163b0576d6c681178fef7c6eac65c40adc7a8e6e4ea793211f9de20ef"
+        },
+        "workflow.py": {
+          "bytes": 3438,
+          "sha256": "ede4e5a5bc0d05a45b64297fe82ca3fec9011f78810bf4c2d85384d188249d57"
+        },
+        "generate.jou": {
+          "bytes": 450,
+          "sha256": "f590cee3b953fc104ed600319ee7c93d11b1d2d321866c50c65b9b24f7fd8337"
+        },
+        "reopen.jou": {
+          "bytes": 291,
+          "sha256": "9f2f504b64f57c92ec35ab1d79559b4a925e73eb28b8f515b8094b85bb536e12"
+        },
+        "generate-console.txt": {
+          "bytes": 24391,
+          "sha256": "255a1a642de8f34b1f02044c255d7482b8a82b6af953fae53a8ed81d3b2c42ac"
+        },
+        "reopen-console.txt": {
+          "bytes": 6470,
+          "sha256": "b97b03fcbe639bfa84c7faca62ce691a6c0a8af5f393105e3c00f1814f30e177"
+        },
+        "generation.trn": {
+          "bytes": 23550,
+          "sha256": "d85328c1ee74730b5432c846f7f1c7580e604de1ac68a4c7c33d661bfc833698"
+        },
+        "reopen.trn": {
+          "bytes": 4879,
+          "sha256": "a9818e07ad8173f6eb544941b492735c6811cb54964ad89835b92b0aca3b643a"
+        },
+        "result.json": {
+          "bytes": 1362,
+          "sha256": "29018050eafc1ae84c82ea8556a5ab37f02e0985cb8718b14b9edab430ed3c9a"
+        },
+        "topology.json": {
+          "bytes": 4518,
+          "sha256": "99d7fb83d788010502a3c2fd678abbf6a323fb36ccc9ceeb8120101435399b6a"
+        },
+        "boundary-layers.json": {
+          "bytes": 99539,
+          "sha256": "25a9824d35c38af8eae98063826631409278a88bef2fcba192058a46a65dd18d"
+        },
+        "before-volume.py": {
+          "bytes": 3241,
+          "sha256": "d4845c661374d283361f61f130695621bb2b5ce63d51c03f5c34b5470f7b516a"
+        },
+        "volume.py": {
+          "bytes": 197,
+          "sha256": "8d860938d6bbe46398c1ccd9fb5f67f49e872d8fb7243383d38a0a61d858f52b"
+        },
+        "reopen-metrics.json": {
+          "bytes": 223,
+          "sha256": "95c9906d70c14539a7b845ba31b78c78a8fca9a0b5700c37b9f683ef7688542d"
+        }
+      },
+      "contains_invalid_command": false
+    },
+    {
+      "run": "runs/pure-zone-inward-minheight-hexcore-05",
+      "acceptance": "not_passed",
+      "exception_report_present": true,
+      "reopen_metrics": {
+        "cells": 135943,
+        "cell_zones": 2,
+        "minimum_orthogonal_quality": 0.111682,
+        "maximum_aspect_ratio": 18.9517,
+        "minimum_volume_m3": 2.550718e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "local_layer_diagnostic": {
+        "status": "non_acceptance_diagnostic",
+        "unit_declaration": "m, based on controlled SI input and physical bounds; native HDF metadata absent",
+        "limitations": [
+          "Structural and unit metadata acceptance gates were not passed; results do not validate the mesh.",
+          "Parent and child interfaces may cause conservative unknown topology classifications."
+        ],
+        "mesh_sha256": "054015d122b1a351fbad1650be34f40f2dd36e3fdabc182a97c1859fa18dcbf4",
+        "bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.04,
+            0.01,
+            0.01
+          ]
+        ],
+        "contract": {
+          "first_height_m": 0.0001,
+          "growth_rate": 1.2,
+          "total_height_m": 0.000364,
+          "relative_tolerance": 0.05
+        },
+        "walls": {
+          "wall_zmax": {
+            "face_count_by_status": {
+              "satisfied": 1689,
+              "violated": 2083,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          },
+          "wall_ymin": {
+            "face_count_by_status": {
+              "satisfied": 1602,
+              "violated": 2188,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          },
+          "wall_ymax": {
+            "face_count_by_status": {
+              "satisfied": 1583,
+              "violated": 2189,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          },
+          "wall_zmin": {
+            "face_count_by_status": {
+              "satisfied": 1505,
+              "violated": 2259,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          }
+        }
+      },
+      "current_mesh": {
+        "bytes": 4356571,
+        "sha256": "054015d122b1a351fbad1650be34f40f2dd36e3fdabc182a97c1859fa18dcbf4"
+      },
+      "artifacts": {
+        "generate.jou": {
+          "bytes": 792,
+          "sha256": "d8faa250f2813fc0ba17d9ed3e7996eab3133c20d132b37c8a99a17ad951f47d"
+        },
+        "reopen.jou": {
+          "bytes": 301,
+          "sha256": "9b57e13eb446e07dec560a9a4b6198ca9940b77388d5d12e67438a3b21813bdf"
+        },
+        "generate-console.txt": {
+          "bytes": 10445,
+          "sha256": "ed10c456c27ce88e5a4063f0271fe0ac53dde0e86ba487d83b1d77cb3add17d1"
+        },
+        "reopen-console.txt": {
+          "bytes": 6884,
+          "sha256": "f6ed2ffb083f170651b30fe0c1a02259fa60c6362f627276455303f5bb99c349"
+        },
+        "reopen.trn": {
+          "bytes": 5283,
+          "sha256": "81d984c5c8fe09b4b4d9921544d8db43f33f94fea3e72d8daa435a1f9c82ded5"
+        },
+        "failure.json": {
+          "bytes": 159,
+          "sha256": "0632e45b25b77b5dccadb08656d59238eb4f0099bb8ad3b37d53e5aebb5751ab"
+        },
+        "boundary-layers-nonacceptance.json": {
+          "bytes": 32106,
+          "sha256": "c2b0ac39d47d03222e494921e620bfa89ad42ea4e62cf624f7b8784abb85ed51"
+        },
+        "reopen-metrics.json": {
+          "bytes": 224,
+          "sha256": "9fa6f4a63405ed074a112df35e2d6427bee28da48955c931e91a643e764db71f"
+        }
+      },
+      "contains_invalid_command": false,
+      "interpretation": "Legacy structure not accepted; measured heights violate; mesher/solver volume discrepancy unresolved."
+    },
+    {
+      "run": "runs/pure-zone-minheight-orthogonal-3-hexcore-05",
+      "acceptance": "not_passed",
+      "exception_report_present": true,
+      "current_mesh": {
+        "bytes": 2910505,
+        "sha256": "16ff196086fa06831cafa2b7867ec317224c09ffc33e3eccae2ce1d6b96bb2b6"
+      },
+      "artifacts": {
+        "generate.jou": {
+          "bytes": 911,
+          "sha256": "7fbac680989ff58fba222fdf9aadd56ca3891eef843e6b0efe558560769a3ea7"
+        },
+        "reopen.jou": {
+          "bytes": 313,
+          "sha256": "51764c3a11587bc31accb0f44998502bb9624846c7f5e395e2def39fd0e8fbf2"
+        },
+        "generate-console.txt": {
+          "bytes": 25897,
+          "sha256": "81ba317d65c91a59e8cc72a3f3f4c40f668bee145726c198405a5a06bd2e2204"
+        },
+        "failure.json": {
+          "bytes": 77,
+          "sha256": "b0945ba4dddb8930c50df96e9b2d8a490906694ef98b36d673cd27cb472ef6a3"
+        }
+      },
+      "contains_invalid_command": false,
+      "interpretation": "Second layer deleted after cap skew exceeds 0.98; incomplete requested depth."
+    },
+    {
+      "run": "runs/surface-minmax-05",
+      "acceptance": "not_passed",
+      "config": {
+        "input": "runs/uniform-height-contract-05/input/duct_40x10x10mm_surface.msh",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3,
+        "layer_profile": "uniform-0.1mm"
+      },
+      "artifacts": {
+        "config.json": {
+          "bytes": 221,
+          "sha256": "eff41e2a31a7657b82b8dce339e73fb2b196ec7724fcd8fd8f5d56ab3e6ade43"
+        },
+        "tasks.json": {
+          "bytes": 1622,
+          "sha256": "1c5fdd7e8bf7456915a2da8d1dc25c023dc3c5c86019b9ad7310554e354de2c3"
+        },
+        "workflow.py": {
+          "bytes": 2241,
+          "sha256": "0cfc9a0e74258c3a75006d6ae2c1e43779ac216b5c3b1f92ea6f70f9558c9801"
+        },
+        "generate.jou": {
+          "bytes": 157,
+          "sha256": "46a4354032d80e195144d1ab647fff0160171ea1a546e26f05df8bc7e989437b"
+        },
+        "generate-console.txt": {
+          "bytes": 4844,
+          "sha256": "227eedc3303dd17f2c69e05cb6b2caa0515e1b24f3ddd8509d4e11789c099dee"
+        }
+      },
+      "contains_invalid_command": false,
+      "interpretation": "Surface-only experiment; output is identical to earlier surface despite changed MinSize."
+    },
+    {
+      "run": "runs/pure-zone-minmax05-orthogonal-3-hexcore-05",
+      "acceptance": "not_passed",
+      "exception_report_present": true,
+      "current_mesh": {
+        "bytes": 2910505,
+        "sha256": "ebe503d98138234f58f414e2c302af9153df058b08e4528973b8c4b4190b9e60"
+      },
+      "artifacts": {
+        "generate.jou": {
+          "bytes": 920,
+          "sha256": "fd941e1c121bf5bdb63b9aa7597d4384c07e28412aaca81819f4a22732dcd063"
+        },
+        "reopen.jou": {
+          "bytes": 311,
+          "sha256": "89cf1d095f0b2ae3476e160a2b24aa07392fbff2272aa6ad1ec4bb9f1560e924"
+        },
+        "generate-console.txt": {
+          "bytes": 25914,
+          "sha256": "594e30c20a134c8a2185bc6e534a25e7af1ae141646142661bb687bd3dbeda86"
+        },
+        "failure.json": {
+          "bytes": 77,
+          "sha256": "b0945ba4dddb8930c50df96e9b2d8a490906694ef98b36d673cd27cb472ef6a3"
+        }
+      },
+      "contains_invalid_command": false,
+      "interpretation": "Unchanged surface again fails second-layer generation."
+    },
+    {
+      "run": "runs/corner-surface-minheight-orthogonal3-hexcore-05",
+      "acceptance": "not_passed",
+      "exception_report_present": true,
+      "reopen_metrics": {
+        "cells": 230704,
+        "cell_zones": 2,
+        "minimum_orthogonal_quality": 0.0951083,
+        "maximum_aspect_ratio": 34.8111,
+        "minimum_volume_m3": 1.426157e-14,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "local_layer_diagnostic": {
+        "status": "non_acceptance_diagnostic",
+        "unit_declaration": "m, based on controlled SI input and physical bounds; native HDF metadata absent",
+        "limitations": [
+          "Structural and unit metadata acceptance gates were not passed; results do not validate the mesh.",
+          "Parent and child interfaces may cause conservative unknown topology classifications."
+        ],
+        "mesh_sha256": "707b1b383642e87f1aea81a2957ca5b8cae4f97967ef2cf4894fb90bd1c17150",
+        "bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.04,
+            0.01,
+            0.01
+          ]
+        ],
+        "contract": {
+          "first_height_m": 0.0001,
+          "growth_rate": 1.2,
+          "total_height_m": 0.000364,
+          "relative_tolerance": 0.05
+        },
+        "walls": {
+          "wall_zmax": {
+            "face_count_by_status": {
+              "satisfied": 7040,
+              "violated": 640,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          },
+          "wall_zmin": {
+            "face_count_by_status": {
+              "satisfied": 7040,
+              "violated": 640,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          },
+          "wall_ymax": {
+            "face_count_by_status": {
+              "satisfied": 7040,
+              "violated": 640,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          },
+          "wall_ymin": {
+            "face_count_by_status": {
+              "satisfied": 7040,
+              "violated": 640,
+              "unknown": 0
+            },
+            "termination_reasons": {}
+          }
+        }
+      },
+      "current_mesh": {
+        "bytes": 5419884,
+        "sha256": "707b1b383642e87f1aea81a2957ca5b8cae4f97967ef2cf4894fb90bd1c17150"
+      },
+      "artifacts": {
+        "generate.jou": {
+          "bytes": 920,
+          "sha256": "0f386820f6ea444f33022a8c7a3e209da1cc8eb42607a50e31360726fd84bc09"
+        },
+        "reopen.jou": {
+          "bytes": 321,
+          "sha256": "f27e31cc179c066380a9737ff4d6f909f320564b84da7732a7d886ea51d61e90"
+        },
+        "generate-console.txt": {
+          "bytes": 26264,
+          "sha256": "db5b6b3910e89c5a1feca58bfc8a3d132e43b612de342dda50a951b55294b105"
+        },
+        "reopen-console.txt": {
+          "bytes": 7048,
+          "sha256": "bf3835e38e3e1e43ce4adcb190ae0ea14d49768df6d14e9f0678117ded4ffa3e"
+        },
+        "reopen.trn": {
+          "bytes": 5428,
+          "sha256": "b645c0ee419a8ed8d747fff32b79756f43a9d869be716c770e6b6b129dfab9fa"
+        },
+        "failure.json": {
+          "bytes": 159,
+          "sha256": "0632e45b25b77b5dccadb08656d59238eb4f0099bb8ad3b37d53e5aebb5751ab"
+        },
+        "boundary-layers-nonacceptance.json": {
+          "bytes": 32822,
+          "sha256": "2327c71155bc267f84fbe3c58712fce86955884aefd51e50b2459a8c061fd894"
+        },
+        "reopen-metrics.json": {
+          "bytes": 225,
+          "sha256": "828693038bf76b13aa21c18413d66c51a114445320a1c353a729d3315f24c605"
+        }
+      },
+      "contains_invalid_command": false,
+      "interpretation": "Three strict layers generated, but measured heights and minimum orthogonal quality fail; legacy structure remains unaccepted."
+    }
+  ],
+  "baseline_direction_diagnostic": {
+    "scope": "unique first-layer wall-node directions; a geometric corner may be counted for two normals",
+    "count": 15861,
+    "short_projected_but_in_range_length_count": 4029,
+    "short_length_count": 77,
+    "short_projected_count": 6047,
+    "examples": [
+      {
+        "node": 173366,
+        "top_node": 59061,
+        "base_m": [
+          0.019500205053850056,
+          0.009422658738859854,
+          0.01
+        ],
+        "top_m": [
+          0.019500227334471498,
+          0.009366486273454707,
+          0.009916852706693383
+        ],
+        "normal_height_m": 8.314729330661727e-05,
+        "edge_length_m": 0.00010034350377745016
+      },
+      {
+        "node": 181036,
+        "top_node": 139512,
+        "base_m": [
+          0.00023264217128909218,
+          0.0005805200643057725,
+          0.0
+        ],
+        "top_m": [
+          0.00023175676533567736,
+          0.0006512768437899487,
+          7.454920022100176e-05
+        ],
+        "normal_height_m": 7.454920022100176e-05,
+        "edge_length_m": 0.00010278564608088864
+      },
+      {
+        "node": 181039,
+        "top_node": 139515,
+        "base_m": [
+          0.0006451014521208343,
+          0.0006118968224182036,
+          0.0
+        ],
+        "top_m": [
+          0.0006434888058683332,
+          0.0006829682423020138,
+          7.612329473906515e-05
+        ],
+        "normal_height_m": 7.612329473906515e-05,
+        "edge_length_m": 0.00010415614890234341
+      }
+    ],
+    "source": {
+      "path": "runs/uniform-height-contract-05/mesh.msh.h5",
+      "bytes": 7299120,
+      "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93"
+    }
+  },
+  "negative_control": {
+    "source": {
+      "path": "runs/layer-control-none-05/mesh.msh.h5",
+      "bytes": 5259939,
+      "sha256": "763c1507590ea1b2bc9431b9748477742450eb12ad06e1640104dcae53cc1c78"
+    },
+    "walls": {
+      "wall_zmax": {
+        "satisfied": 0,
+        "violated": 4,
+        "unknown": 1983
+      },
+      "wall_ymin": {
+        "satisfied": 0,
+        "violated": 5,
+        "unknown": 1991
+      },
+      "wall_ymax": {
+        "satisfied": 0,
+        "violated": 8,
+        "unknown": 1979
+      },
+      "wall_zmin": {
+        "satisfied": 0,
+        "violated": 5,
+        "unknown": 1978
+      }
+    }
+  },
+  "orthogonal_unknown_examples": [
+    {
+      "wall_face_id": 1,
+      "wall_zone": "wall_zmax",
+      "trace": [
+        {
+          "layer": 1,
+          "cell_id": 33481,
+          "base_face_id": 1,
+          "cap_face_id": 102635,
+          "mean_normal_height_m": 9.999999999999904e-05,
+          "termination": null,
+          "normal_height_m_by_base_node": {
+            "168917": 9.999999999999766e-05,
+            "172785": 9.99999999999994e-05,
+            "172786": 9.99999999999994e-05,
+            "172787": 9.99999999999994e-05,
+            "168915": 9.99999999999994e-05
+          },
+          "normal_height_range_m": [
+            9.999999999999766e-05,
+            9.99999999999994e-05
+          ]
+        },
+        {
+          "layer": 2,
+          "cell_id": 26138,
+          "base_face_id": 102635,
+          "cap_face_id": 102640,
+          "mean_normal_height_m": 0.00012000000000000031,
+          "termination": null,
+          "normal_height_m_by_base_node": {
+            "58811": 0.00012000000000000031,
+            "58828": 0.00012000000000000031,
+            "59629": 0.00012000000000000031,
+            "58816": 0.00012000000000000031,
+            "58810": 0.00012000000000000031
+          },
+          "normal_height_range_m": [
+            0.00012000000000000031,
+            0.00012000000000000031
+          ]
+        },
+        {
+          "layer": 3,
+          "cell_id": 33894,
+          "base_face_id": 102640,
+          "cap_face_id": null,
+          "mean_normal_height_m": null,
+          "termination": "no_unique_valid_prism_cap",
+          "local_topology": null,
+          "cell_faces": [
+            {
+              "face_id": 102640,
+              "node_ids": [
+                59380,
+                66897,
+                66901,
+                66900,
+                66899
+              ],
+              "coordinates_m": [
+                [
+                  0.021750000000000002,
+                  0.00022,
+                  0.00978
+                ],
+                [
+                  0.021750000000000002,
+                  0.00025599465901171846,
+                  0.00978
+                ],
+                [
+                  0.021999952191454654,
+                  0.0004337001061118775,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.00025587745520594586,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.00022000000000000003,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33894,
+                26138
+              ],
+              "shared_base_nodes": 5,
+              "normal_axis_alignment": 1.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 132742,
+              "node_ids": [
+                59380,
+                66897,
+                80977
+              ],
+              "coordinates_m": [
+                [
+                  0.021750000000000002,
+                  0.00022,
+                  0.00978
+                ],
+                [
+                  0.021750000000000002,
+                  0.00025599465901171846,
+                  0.00978
+                ],
+                [
+                  0.021750000000000002,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33888,
+                33894
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 132745,
+              "node_ids": [
+                80977,
+                80891,
+                66899,
+                59380
+              ],
+              "coordinates_m": [
+                [
+                  0.021750000000000002,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02225,
+                  0.00022000000000000003,
+                  0.00978
+                ],
+                [
+                  0.021750000000000002,
+                  0.00022,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33889,
+                33894
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.7071067811865704,
+              "normal_positions_from_wall_m": [
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.0002199999999999997,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 132753,
+              "node_ids": [
+                66899,
+                66900,
+                80891
+              ],
+              "coordinates_m": [
+                [
+                  0.02225,
+                  0.00022000000000000003,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.00025587745520594586,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33894,
+                33890
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 132765,
+              "node_ids": [
+                66900,
+                66901,
+                80976,
+                80891
+              ],
+              "coordinates_m": [
+                [
+                  0.02225,
+                  0.00025587745520594586,
+                  0.00978
+                ],
+                [
+                  0.021999952191454654,
+                  0.0004337001061118775,
+                  0.00978
+                ],
+                [
+                  0.021999952191454654,
+                  0.0004337001061118775,
+                  0.009636
+                ],
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33894,
+                33893
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.31890004894812163,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 132768,
+              "node_ids": [
+                80977,
+                80976,
+                80891
+              ],
+              "coordinates_m": [
+                [
+                  0.021750000000000002,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.021999952191454654,
+                  0.0004337001061118775,
+                  0.009636
+                ],
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                21615,
+                33894
+              ],
+              "shared_base_nodes": 0,
+              "normal_axis_alignment": 1.0,
+              "normal_positions_from_wall_m": [
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 132769,
+              "node_ids": [
+                66897,
+                80977,
+                80976,
+                66901
+              ],
+              "coordinates_m": [
+                [
+                  0.021750000000000002,
+                  0.00025599465901171846,
+                  0.00978
+                ],
+                [
+                  0.021750000000000002,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.021999952191454654,
+                  0.0004337001061118775,
+                  0.009636
+                ],
+                [
+                  0.021999952191454654,
+                  0.0004337001061118775,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33894,
+                33940
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.3185946020457319,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.0002199999999999997
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wall_face_id": 2,
+      "wall_zone": "wall_zmax",
+      "trace": [
+        {
+          "layer": 1,
+          "cell_id": 22318,
+          "base_face_id": 2,
+          "cap_face_id": 86704,
+          "mean_normal_height_m": 9.99999999999994e-05,
+          "termination": null,
+          "normal_height_m_by_base_node": {
+            "168915": 9.99999999999994e-05,
+            "172787": 9.99999999999994e-05,
+            "172788": 9.99999999999994e-05,
+            "172789": 9.99999999999994e-05,
+            "168918": 9.99999999999994e-05
+          },
+          "normal_height_range_m": [
+            9.99999999999994e-05,
+            9.99999999999994e-05
+          ]
+        },
+        {
+          "layer": 2,
+          "cell_id": 26139,
+          "base_face_id": 86704,
+          "cap_face_id": 102645,
+          "mean_normal_height_m": 0.00012000000000000031,
+          "termination": null,
+          "normal_height_m_by_base_node": {
+            "58813": 0.00012000000000000031,
+            "58814": 0.00012000000000000031,
+            "58815": 0.00012000000000000031,
+            "58816": 0.00012000000000000031,
+            "58810": 0.00012000000000000031
+          },
+          "normal_height_range_m": [
+            0.00012000000000000031,
+            0.00012000000000000031
+          ]
+        },
+        {
+          "layer": 3,
+          "cell_id": 33890,
+          "base_face_id": 102645,
+          "cap_face_id": null,
+          "mean_normal_height_m": null,
+          "termination": "no_unique_valid_prism_cap",
+          "local_topology": null,
+          "cell_faces": [
+            {
+              "face_id": 102645,
+              "node_ids": [
+                66902,
+                66903,
+                66904,
+                66900,
+                66899
+              ],
+              "coordinates_m": [
+                [
+                  0.02275,
+                  0.00022000000000000003,
+                  0.00978
+                ],
+                [
+                  0.02275,
+                  0.0002558073620520531,
+                  0.00978
+                ],
+                [
+                  0.022499986795005065,
+                  0.00043345578648479246,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.00025587745520594586,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.00022000000000000003,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                26139,
+                33890
+              ],
+              "shared_base_nodes": 5,
+              "normal_axis_alignment": 1.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 132727,
+              "node_ids": [
+                66903,
+                80898,
+                80876,
+                66904
+              ],
+              "coordinates_m": [
+                [
+                  0.02275,
+                  0.0002558073620520531,
+                  0.00978
+                ],
+                [
+                  0.02275,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.022499986795005065,
+                  0.00043345578648479246,
+                  0.009636
+                ],
+                [
+                  0.022499986795005065,
+                  0.00043345578648479246,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33884,
+                33890
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.3191732765417592,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 132749,
+              "node_ids": [
+                80891,
+                80876,
+                80898
+              ],
+              "coordinates_m": [
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.022499986795005065,
+                  0.00043345578648479246,
+                  0.009636
+                ],
+                [
+                  0.02275,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                21973,
+                33890
+              ],
+              "shared_base_nodes": 0,
+              "normal_axis_alignment": 1.0,
+              "normal_positions_from_wall_m": [
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 132750,
+              "node_ids": [
+                66899,
+                80891,
+                80898,
+                66902
+              ],
+              "coordinates_m": [
+                [
+                  0.02225,
+                  0.00022000000000000003,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02275,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02275,
+                  0.00022000000000000003,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33898,
+                33890
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.7071067811865767,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 132751,
+              "node_ids": [
+                66900,
+                80891,
+                80876,
+                66904
+              ],
+              "coordinates_m": [
+                [
+                  0.02225,
+                  0.00025587745520594586,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.022499986795005065,
+                  0.00043345578648479246,
+                  0.009636
+                ],
+                [
+                  0.022499986795005065,
+                  0.00043345578648479246,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33890,
+                33893
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.3189975576892277,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 132752,
+              "node_ids": [
+                66902,
+                66903,
+                80898
+              ],
+              "coordinates_m": [
+                [
+                  0.02275,
+                  0.00022000000000000003,
+                  0.00978
+                ],
+                [
+                  0.02275,
+                  0.0002558073620520531,
+                  0.00978
+                ],
+                [
+                  0.02275,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33890,
+                33901
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 132753,
+              "node_ids": [
+                66899,
+                66900,
+                80891
+              ],
+              "coordinates_m": [
+                [
+                  0.02225,
+                  0.00022000000000000003,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.00025587745520594586,
+                  0.00978
+                ],
+                [
+                  0.02225,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                33894,
+                33890
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wall_face_id": 3,
+      "wall_zone": "wall_zmax",
+      "trace": [
+        {
+          "layer": 1,
+          "cell_id": 22320,
+          "base_face_id": 3,
+          "cap_face_id": 86717,
+          "mean_normal_height_m": 9.99999999999994e-05,
+          "termination": null,
+          "normal_height_m_by_base_node": {
+            "168928": 9.99999999999994e-05,
+            "172790": 9.99999999999994e-05,
+            "172791": 9.99999999999994e-05,
+            "172792": 9.99999999999994e-05,
+            "168926": 9.99999999999994e-05
+          },
+          "normal_height_range_m": [
+            9.99999999999994e-05,
+            9.99999999999994e-05
+          ]
+        },
+        {
+          "layer": 2,
+          "cell_id": 26135,
+          "base_face_id": 86717,
+          "cap_face_id": 87564,
+          "mean_normal_height_m": 0.00012000000000000031,
+          "termination": null,
+          "normal_height_m_by_base_node": {
+            "58824": 0.00012000000000000031,
+            "58825": 0.00012000000000000031,
+            "58826": 0.00012000000000000031,
+            "58827": 0.00012000000000000031,
+            "58823": 0.00012000000000000031
+          },
+          "normal_height_range_m": [
+            0.00012000000000000031,
+            0.00012000000000000031
+          ]
+        },
+        {
+          "layer": 3,
+          "cell_id": 22477,
+          "base_face_id": 87564,
+          "cap_face_id": null,
+          "mean_normal_height_m": null,
+          "termination": "no_unique_valid_prism_cap",
+          "local_topology": null,
+          "cell_faces": [
+            {
+              "face_id": 87554,
+              "node_ids": [
+                59391,
+                78924,
+                80875,
+                59379
+              ],
+              "coordinates_m": [
+                [
+                  0.02075,
+                  0.00021999999999999998,
+                  0.00978
+                ],
+                [
+                  0.02075,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02125,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02125,
+                  0.00021999999999999998,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                22476,
+                22477
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.7071067811865726,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 87559,
+              "node_ids": [
+                78924,
+                67093,
+                80875
+              ],
+              "coordinates_m": [
+                [
+                  0.02075,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02099989393514264,
+                  0.0004342346982060461,
+                  0.009636
+                ],
+                [
+                  0.02125,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                22029,
+                22477
+              ],
+              "shared_base_nodes": 0,
+              "normal_axis_alignment": 1.0,
+              "normal_positions_from_wall_m": [
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 87560,
+              "node_ids": [
+                59394,
+                78924,
+                67093,
+                59395
+              ],
+              "coordinates_m": [
+                [
+                  0.02075,
+                  0.00025618988786270115,
+                  0.00978
+                ],
+                [
+                  0.02075,
+                  0.000364,
+                  0.009636
+                ],
+                [
+                  0.02099989393514264,
+                  0.0004342346982060461,
+                  0.009636
+                ],
+                [
+                  0.02099989393514264,
+                  0.0004342346982060461,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                22477,
+                22567
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.31786498557964665,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974,
+                0.0002199999999999997
+              ]
+            },
+            {
+              "face_id": 87561,
+              "node_ids": [
+                59379,
+                59396,
+                80875
+              ],
+              "coordinates_m": [
+                [
+                  0.02125,
+                  0.00021999999999999998,
+                  0.00978
+                ],
+                [
+                  0.02125,
+                  0.0002560917409507011,
+                  0.00978
+                ],
+                [
+                  0.02125,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                22477,
+                33888
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 87562,
+              "node_ids": [
+                59396,
+                59395,
+                67093,
+                80875
+              ],
+              "coordinates_m": [
+                [
+                  0.02125,
+                  0.0002560917409507011,
+                  0.00978
+                ],
+                [
+                  0.02099989393514264,
+                  0.0004342346982060461,
+                  0.00978
+                ],
+                [
+                  0.02099989393514264,
+                  0.0004342346982060461,
+                  0.009636
+                ],
+                [
+                  0.02125,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                22477,
+                26211
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.3181507315200132,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 87563,
+              "node_ids": [
+                59391,
+                59394,
+                78924
+              ],
+              "coordinates_m": [
+                [
+                  0.02075,
+                  0.00021999999999999998,
+                  0.00978
+                ],
+                [
+                  0.02075,
+                  0.00025618988786270115,
+                  0.00978
+                ],
+                [
+                  0.02075,
+                  0.000364,
+                  0.009636
+                ]
+              ],
+              "adjacent_cell_ids": [
+                22558,
+                22477
+              ],
+              "shared_base_nodes": 2,
+              "normal_axis_alignment": 0.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.00036399999999999974
+              ]
+            },
+            {
+              "face_id": 87564,
+              "node_ids": [
+                59379,
+                59396,
+                59395,
+                59394,
+                59391
+              ],
+              "coordinates_m": [
+                [
+                  0.02125,
+                  0.00021999999999999998,
+                  0.00978
+                ],
+                [
+                  0.02125,
+                  0.0002560917409507011,
+                  0.00978
+                ],
+                [
+                  0.02099989393514264,
+                  0.0004342346982060461,
+                  0.00978
+                ],
+                [
+                  0.02075,
+                  0.00025618988786270115,
+                  0.00978
+                ],
+                [
+                  0.02075,
+                  0.00021999999999999998,
+                  0.00978
+                ]
+              ],
+              "adjacent_cell_ids": [
+                26135,
+                22477
+              ],
+              "shared_base_nodes": 5,
+              "normal_axis_alignment": 1.0,
+              "normal_positions_from_wall_m": [
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997,
+                0.0002199999999999997
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "diagnostic_script_hashes": {
+    "check_first_layer_vectors.py": "5eda5f87bf4438792b29aec8ae4b6d55689036351dae86f7536710e03f157465",
+    "locate_height_violations.py": "9230c335eb749d3ab3b283a4414ac0ba9264de041d71cd9129c6b3a7c3f10939"
+  },
+  "source_sha256": {
+    "auto-meshing/scripts/diagnose_layer_cells.py": "cab4cfc4ce33e05b25292053cd10acb28567f164cb6b690345811988a8fcbef8",
+    "auto-meshing/scripts/generate_cht_fixture.py": "188abb84c6dc982ca3a8b5e33bc7482735e44bd3b89919eacea6c2ea67e5d37d",
+    "auto-meshing/scripts/generate_fixture.py": "5ffcb63f75e0f6c3b0abd287d65f57e8df87e54fe490165cdc4d462c1071ef09",
+    "auto-meshing/scripts/generate_scdoc_fixture.py": "567c75df2b2415f553b6078f2ad88e18cbd4e3df954301029127e898c3abbe7f",
+    "auto-meshing/scripts/generate_step_fixture.py": "ce3cc88dea4cbbb498684920bbe8c03c91df2f5433a57d0dc5930dcd50e0b8e4",
+    "auto-meshing/scripts/generate_surface_fixture.py": "1982084de2a133b202b958ea4988762dfffe9423e1f165d93d8ac0b6d82fe34f",
+    "auto-meshing/scripts/inspect_boundary_layers.py": "a6cc378fd16d62a3828eeb8bd4604c2490a066b030ba2429acebd3c038f7cc39",
+    "auto-meshing/scripts/inspect_cht_mesh.py": "6bce549144f248cf3a6b692aecc892b8531670fe38efdfda8d66cb7c88977757",
+    "auto-meshing/scripts/inspect_fluent_mesh.py": "883aa541493bcab724c32cfb67def165bf0424ba2e33cfd4070ae3be0f3a1c23",
+    "auto-meshing/scripts/plan_job.py": "3fc9a193e9145c19d6ea8380c7cd4393545dd42aedf1338c6007a4fe54248adb",
+    "auto-meshing/scripts/run_v221_benchmark.py": "796234e9244075117370709adafbc550bfb7f4d287ad6d33206105b3af365e50",
+    "auto-meshing/scripts/run_v221_cht_benchmark.py": "3772bf1ff90bba775934fc8129c8ef46f3daaa1c8728d558ed606d6b8a4ff1a9",
+    "auto-meshing/scripts/run_v221_native_cad_benchmark.py": "92f78564acc2676d4c326be0aa90778bc6cb3552fa2aeca05bc98714975c6a9b"
+  },
+  "coordinate_correction": {
+    "status": "failed_quality",
+    "preflight": {
+      "status": "no_conflicts",
+      "source_sha256": "707b1b383642e87f1aea81a2957ca5b8cae4f97967ef2cf4894fb90bd1c17150",
+      "source_surface_sha256": "2b83593b65657637ccd57aa7b81711e6e0353e16ea18d07007c27e72dfbbce05",
+      "declared_coordinate_unit": "m from verified SI input and physical bounds",
+      "coordinate_comparison_tolerance_m": 1e-12,
+      "frozen_contract_tolerance": 0.05,
+      "failure": null,
+      "counts": {
+        "path_constraints": 276480,
+        "faces_checked": 30720,
+        "unique_constraints": 48300,
+        "original_wall_nodes": 15456,
+        "plane_nodes": 2619
+      },
+      "unique_movable_nodes": 46368
+    },
+    "coordinate_invariants": {
+      "status": "coordinate_copy_written_nonacceptance",
+      "source_sha256": "707b1b383642e87f1aea81a2957ca5b8cae4f97967ef2cf4894fb90bd1c17150",
+      "repaired_sha256": "5a1e3982983b09800727e91553c90aeab30fbdef814f090019d0ede957caf189",
+      "nodes_changed": 46022,
+      "displacement_min_m": 2.710505431213761e-20,
+      "displacement_max_m": 4.58903744861145e-05,
+      "displacement_mean_m": 2.3037785387343705e-06,
+      "coordinate_sections": 4,
+      "non_coordinate_datasets_equal": 83,
+      "all_hdf_objects_and_attributes_equal": true,
+      "all_noncoordinate_data_equal": true,
+      "original_wall_nodes_unchanged": true,
+      "inlet_outlet_plane_coordinates_unchanged": true,
+      "all_coordinates_finite": true,
+      "bounds_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.04,
+          0.01,
+          0.01
+        ]
+      ],
+      "unit_evidence": "controlled SI surface and physical bounds; native HDF unit metadata absent"
+    },
+    "reopen_metrics": {
+      "cells": 230704,
+      "cell_zones": 2,
+      "minimum_orthogonal_quality": 0.0287268,
+      "maximum_aspect_ratio": 29.1433,
+      "minimum_volume_m3": 5.7036e-14,
+      "total_volume_m3": 4e-06,
+      "mesh_check_completed": true
+    },
+    "scope": "Isolated mesh-coordinate copy, not a native layer-generation fix or structural acceptance.",
+    "artifacts": {
+      "boundary-layers-nonacceptance.json": {
+        "bytes": 1552,
+        "sha256": "16146121d14df24cb492ecc21bddd8a3720ff49e4075e9f7da6fd7a9ee43bd26"
+      },
+      "fluent-process-result.json": {
+        "bytes": 218,
+        "sha256": "4691cd9c4a144feb51460349896b61e78583349184b85544d1f7cfe6341a5734"
+      },
+      "mesh-coordinate-repair.msh.h5": {
+        "bytes": 5419884,
+        "sha256": "5a1e3982983b09800727e91553c90aeab30fbdef814f090019d0ede957caf189"
+      },
+      "preflight.json": {
+        "bytes": 611,
+        "sha256": "68b74396d24102c7f2e29c34dd8829543007b55b4cf5a12416b978d6e2b5dbc7"
+      },
+      "preflight.py": {
+        "bytes": 5493,
+        "sha256": "3bf063bad6d496f162bd7d2c1fe53076b200ea90a98e73b6cdba1b35021a7fdc"
+      },
+      "process-exit-verification.json": {
+        "bytes": 165,
+        "sha256": "479ca01c73f5f0f6866b39f8033106d324bed1cb90070483fbe89802d99af4c9"
+      },
+      "reopen-metrics.json": {
+        "bytes": 221,
+        "sha256": "1378dd4c89887f40296b31991eec47815a4ac1273fb2297efe1ca8664fc72d54"
+      },
+      "reopen-repaired.jou": {
+        "bytes": 300,
+        "sha256": "b40929924b801fe6edeef9fc0bab08d6308eab8c06f5a6c74fcba0149bb7c6c0"
+      },
+      "repair.json": {
+        "bytes": 919,
+        "sha256": "3bf6a86450f432144c0b17c56a0bfb634f20cc44917b1ba9ff1a5109300dd8c2"
+      },
+      "repair_and_verify.py": {
+        "bytes": 5229,
+        "sha256": "8dd0d6c95b84bd4be80a1e99b0e52d709f98992eac4e15d30dc7f16dc8b84f65"
+      }
+    },
+    "process_exit": {
+      "returncode": 0,
+      "root_process_exited": true,
+      "fluent_exit_command_seen": true,
+      "transcript_closed": true,
+      "runtime_errors_detected": false
+    },
+    "local_layer_diagnostic": {
+      "status": "non_acceptance_diagnostic",
+      "unit_declaration": "m, based on controlled SI input and physical bounds; native HDF metadata absent",
+      "limitations": [
+        "Structural and unit metadata acceptance gates were not passed; results do not validate the mesh.",
+        "Parent and child interfaces may cause conservative unknown topology classifications."
+      ],
+      "mesh_sha256": "5a1e3982983b09800727e91553c90aeab30fbdef814f090019d0ede957caf189",
+      "bounds_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.04,
+          0.01,
+          0.01
+        ]
+      ],
+      "contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "walls": {
+        "wall_zmax": {
+          "satisfied": 7680,
+          "violated": 0,
+          "unknown": 0
+        },
+        "wall_zmin": {
+          "satisfied": 7680,
+          "violated": 0,
+          "unknown": 0
+        },
+        "wall_ymax": {
+          "satisfied": 7680,
+          "violated": 0,
+          "unknown": 0
+        },
+        "wall_ymin": {
+          "satisfied": 7680,
+          "violated": 0,
+          "unknown": 0
+        }
+      }
+    }
+  },
+  "work_status": "paused_at_user_request_after_current_experiment"
+}

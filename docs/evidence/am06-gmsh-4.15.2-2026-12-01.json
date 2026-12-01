@@ -1,0 +1,255 @@
+{
+  "schema": "am06-phase-acceptance/v1",
+  "backend": {
+    "name": "gmsh",
+    "version": "4.15.2",
+    "format": "gmsh-msh-4.1"
+  },
+  "openfoam_status": "not_installed_on_host_windows_candidate_deferred",
+  "elapsed_seconds": 8.219,
+  "supported_total": 6,
+  "supported_accepted": 6,
+  "unsupported_documented": 1,
+  "total_strict_wall_faces": 16152,
+  "total_violated_faces": 0,
+  "min_minSJ": 0.716470292263472,
+  "min_minSICN": 0.2025018301168076,
+  "engineering_acceptance": true,
+  "cases": [
+    {
+      "case_name": "BASE",
+      "phase": "accepted",
+      "live_accepted": true,
+      "elapsed_seconds": 1.5,
+      "mesh_file": "BASE.msh",
+      "mesh_bytes": 2328842,
+      "mesh_sha256": "14487e7d01a1adfacc50b6987af377bafc760668ba7f93484b5a720e05144b45",
+      "total_cells": 19360,
+      "cell_family_summary": {
+        "fluid": {
+          "hex8": 19360
+        }
+      },
+      "min_signed_volume_m3": 9.999999999642968e-12,
+      "minSJ": 0.9999999999999895,
+      "minSICN": 0.20951886854752594,
+      "wall_faces": 3520,
+      "verified_three_layer_faces": 3520,
+      "violated_faces": 0,
+      "max_layer_relative_errors": {
+        "duct_wall": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "interfaces": {},
+      "gate_counts": {
+        "pass": 8,
+        "fail": 0,
+        "unknown": 0,
+        "not_applicable": 1
+      }
+    },
+    {
+      "case_name": "C00",
+      "phase": "accepted",
+      "live_accepted": true,
+      "elapsed_seconds": 1.234,
+      "mesh_file": "C00.msh",
+      "mesh_bytes": 1736170,
+      "mesh_sha256": "b7fbdb0a4b10fcf72a6774fc200c02fdfdd7adf602aa720eb185271c2b79aa7d",
+      "total_cells": 15200,
+      "cell_family_summary": {
+        "fluid": {
+          "hex8": 15200
+        }
+      },
+      "min_signed_volume_m3": 7.743505984482148e-11,
+      "minSJ": 0.7217727166867701,
+      "minSICN": 0.2315599135774869,
+      "wall_faces": 1600,
+      "verified_three_layer_faces": 1600,
+      "violated_faces": 0,
+      "max_layer_relative_errors": {
+        "duct_wall": [
+          0.00308267,
+          0.00308267,
+          0.00308267
+        ]
+      },
+      "interfaces": {},
+      "gate_counts": {
+        "pass": 8,
+        "fail": 0,
+        "unknown": 0,
+        "not_applicable": 1
+      }
+    },
+    {
+      "case_name": "C01",
+      "phase": "accepted",
+      "live_accepted": true,
+      "elapsed_seconds": 1.203,
+      "mesh_file": "C01.msh",
+      "mesh_bytes": 1402194,
+      "mesh_sha256": "5fe5f797dfc194c0be50b9444e914771e2e1fcb2dffc21702e8b0dc717d865cd",
+      "total_cells": 12160,
+      "cell_family_summary": {
+        "fluid": {
+          "hex8": 12160
+        }
+      },
+      "min_signed_volume_m3": 5.729849444011186e-11,
+      "minSJ": 0.716470292263472,
+      "minSICN": 0.2025018301168076,
+      "wall_faces": 1280,
+      "verified_three_layer_faces": 1280,
+      "violated_faces": 0,
+      "max_layer_relative_errors": {
+        "duct_wall": [
+          0.00338107,
+          0.00338107,
+          0.00338107
+        ]
+      },
+      "interfaces": {},
+      "gate_counts": {
+        "pass": 8,
+        "fail": 0,
+        "unknown": 0,
+        "not_applicable": 1
+      }
+    },
+    {
+      "case_name": "CHT",
+      "phase": "accepted",
+      "live_accepted": true,
+      "elapsed_seconds": 1.718,
+      "mesh_file": "CHT.msh",
+      "mesh_bytes": 2766920,
+      "mesh_sha256": "157b24f057878b288766e9c524c11689db0e5955cf29814282d39267464dbdf5",
+      "total_cells": 22880,
+      "cell_family_summary": {
+        "fluid": {
+          "hex8": 19360
+        },
+        "solid": {
+          "hex8": 3520
+        }
+      },
+      "min_signed_volume_m3": 9.999999999642968e-12,
+      "minSJ": 0.9999999999999883,
+      "minSICN": 0.20951886854752594,
+      "wall_faces": 3520,
+      "verified_three_layer_faces": 3520,
+      "violated_faces": 0,
+      "max_layer_relative_errors": {
+        "fluid_outer_wall": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "interface_fluid_solid": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "interfaces": {
+        "interface_fluid_solid": {
+          "regions": [
+            "fluid",
+            "solid"
+          ],
+          "perfect_pairing": true,
+          "opposite_orientation": true,
+          "left_face_count": 880,
+          "right_face_count": 880,
+          "paired_face_count": 880
+        }
+      },
+      "gate_counts": {
+        "pass": 9,
+        "fail": 0,
+        "unknown": 0,
+        "not_applicable": 0
+      }
+    },
+    {
+      "case_name": "F03",
+      "phase": "accepted",
+      "live_accepted": true,
+      "elapsed_seconds": 1.281,
+      "mesh_file": "F03.msh",
+      "mesh_bytes": 1968810,
+      "mesh_sha256": "4e0c9eddc928b7e116082dfac4cbe35cc97ac38c318d60698a0a749492bd802e",
+      "total_cells": 16192,
+      "cell_family_summary": {
+        "fluid": {
+          "hex8": 16192
+        }
+      },
+      "min_signed_volume_m3": 6.9877124295391925e-12,
+      "minSJ": 0.9318355327731969,
+      "minSICN": 0.2084732845502552,
+      "wall_faces": 3496,
+      "verified_three_layer_faces": 3496,
+      "violated_faces": 0,
+      "max_layer_relative_errors": {
+        "duct_wall": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "interfaces": {},
+      "gate_counts": {
+        "pass": 8,
+        "fail": 0,
+        "unknown": 0,
+        "not_applicable": 1
+      }
+    },
+    {
+      "case_name": "F02",
+      "phase": "accepted",
+      "live_accepted": true,
+      "elapsed_seconds": 1.187,
+      "mesh_file": "F02.msh",
+      "mesh_bytes": 1550778,
+      "mesh_sha256": "354511f022ed875c88c01fe9a00fcac2a2b749c40332f0947e9be117e5a8090f",
+      "total_cells": 12312,
+      "cell_family_summary": {
+        "fluid": {
+          "hex8": 12312
+        }
+      },
+      "min_signed_volume_m3": 9.999999999702526e-13,
+      "minSJ": 0.9999999999999741,
+      "minSICN": 0.20951886854693108,
+      "wall_faces": 2736,
+      "verified_three_layer_faces": 2736,
+      "violated_faces": 0,
+      "max_layer_relative_errors": {
+        "duct_wall": [
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "interfaces": {},
+      "gate_counts": {
+        "pass": 8,
+        "fail": 0,
+        "unknown": 0,
+        "not_applicable": 1
+      }
+    },
+    {
+      "case_name": "F01",
+      "phase": "unsupported",
+      "reason": "Symmetric +-45 deg bifurcation junction is outside the pure structured-hex transfinite Gmsh workflow; requires unstructured boundary-layer extrusion and separate junction quality qualification."
+    }
+  ]
+}

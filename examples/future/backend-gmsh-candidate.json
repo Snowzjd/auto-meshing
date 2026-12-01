@@ -1,0 +1,122 @@
+{
+  "schema": "am06-observation/v1",
+  "case": {
+    "id": "synthetic-gmsh-unconfirmed-quality-thresholds",
+    "version": "am06-candidate/v1",
+    "source_unit": "mm",
+    "regions": [
+      "fluid",
+      "solid"
+    ],
+    "ports": {
+      "inlet": "fluid",
+      "outlet": "fluid"
+    },
+    "interfaces": {
+      "coupled": [
+        "fluid",
+        "solid"
+      ]
+    },
+    "layer_walls": {
+      "duct": {
+        "target_heights_m": [
+          0.0001,
+          0.00012,
+          0.000144
+        ],
+        "relative_tolerance": 0.05
+      }
+    }
+  },
+  "case_sha256": "ea341e4f2c9d803939d5a389a14cb807ff96bc5a4e29d76de95629437c7664d7",
+  "backend": {
+    "name": "gmsh",
+    "version": "4.15.2"
+  },
+  "origin": "synthetic",
+  "thresholds": {},
+  "observations": {
+    "domain_cell_families": {
+      "fluid": {
+        "tet4": 2
+      },
+      "solid": {
+        "tet4": 2
+      }
+    },
+    "internal_face_count": 3,
+    "cell_geometry": "affine_first_order_verified",
+    "mesh_unit": "m",
+    "scale_to_m": 0.001,
+    "volume": {
+      "signed_minimum_m3": 1e-09,
+      "observed_cells": 4,
+      "closed": true,
+      "method": "all_cells_verified_affine"
+    },
+    "regions": {
+      "method": "independent_geometry_port_mapping",
+      "ports": {
+        "inlet": "fluid",
+        "outlet": "fluid"
+      }
+    },
+    "interfaces": {
+      "method": "independent_face_pairing_and_adjacency",
+      "pairs": {
+        "coupled": {
+          "regions": [
+            "fluid",
+            "solid"
+          ],
+          "perfect_pairing": true,
+          "opposite_orientation": true,
+          "left_face_count": 1,
+          "right_face_count": 1,
+          "paired_face_count": 1
+        }
+      }
+    },
+    "layers": {
+      "duct": {
+        "method": "independent_wall_to_cap_topology_and_height",
+        "target_heights_m": [
+          0.0001,
+          0.00012,
+          0.000144
+        ],
+        "faces": 12,
+        "verified_three_layer_faces": 12,
+        "violated_faces": 0,
+        "max_relative_errors": [
+          0.01,
+          0.02,
+          0.03
+        ]
+      }
+    },
+    "reopen": {
+      "format": "gmsh-msh-4.1",
+      "method": "independent_native_format_read",
+      "saved_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "read_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "producer_code_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "reader_code_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "metrics": {
+      "minSJ": {
+        "value": 0.5,
+        "coverage": "minimum_of_getElementQualities_minSJ_over_all_elements",
+        "observed_count": 4,
+        "profile": "gmsh-4.15.2-first-order-affine-candidate"
+      },
+      "minSICN": {
+        "value": 0.5,
+        "coverage": "minimum_of_getElementQualities_minSICN_over_all_elements",
+        "observed_count": 4,
+        "profile": "gmsh-4.15.2-first-order-affine-candidate"
+      }
+    }
+  }
+}

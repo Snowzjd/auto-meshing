@@ -1,0 +1,743 @@
+{
+  "date": "2026-10-31",
+  "fluent": "2022 R1 V221 build10213",
+  "execution": "native embedded Python journal; two processes",
+  "scope": "public single-fluid duct only; no CFD solution or shared multi-region-interface claim",
+  "inspection_note": "All meshes re-inspected with the final inspector. Existing original run results are preserved.",
+  "host_tests_passed": 24,
+  "skill_validator": "passed",
+  "source_hashes": {
+    "auto-meshing/scripts/generate_fixture.py": "5ffcb63f75e0f6c3b0abd287d65f57e8df87e54fe490165cdc4d462c1071ef09",
+    "auto-meshing/scripts/generate_step_fixture.py": "ce3cc88dea4cbbb498684920bbe8c03c91df2f5433a57d0dc5930dcd50e0b8e4",
+    "auto-meshing/scripts/generate_surface_fixture.py": "1982084de2a133b202b958ea4988762dfffe9423e1f165d93d8ac0b6d82fe34f",
+    "auto-meshing/scripts/inspect_fluent_mesh.py": "883aa541493bcab724c32cfb67def165bf0424ba2e33cfd4070ae3be0f3a1c23",
+    "auto-meshing/scripts/plan_job.py": "3fc9a193e9145c19d6ea8380c7cd4393545dd42aedf1338c6007a4fe54248adb",
+    "auto-meshing/scripts/run_v221_benchmark.py": "805ed746511de67bda9e1edd9c09b2b0dc821f330197ccb1e1d622824af5e65d"
+  },
+  "runs": [
+    {
+      "run": "polyhex-baseline-10",
+      "status": "validated",
+      "config": {
+        "input": "generated public six-zone surface fixture; coordinates m",
+        "family": "poly-hexcore",
+        "size_mm": 1.0,
+        "layers": 0
+      },
+      "metrics": {
+        "cells": 6777,
+        "minimum_orthogonal_quality": 0.411048,
+        "maximum_aspect_ratio": 4.44322,
+        "minimum_volume_m3": 7.179385e-11,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "acceptance_checks": {
+        "topology": true,
+        "cell_limit": true,
+        "cell_count_agrees": true,
+        "encoded_hexahedra_present": true,
+        "quality": true,
+        "positive_volume": true,
+        "physical_volume": true
+      },
+      "topology": {
+        "scope": "Fluent 22.1 single-fluid 40x10x10 mm synthetic duct HDF5 structural and geometry inspection only",
+        "source": {
+          "path": "runs/polyhex-baseline-10/mesh.msh.h5",
+          "bytes": 1236991,
+          "sha256": "e88fe79f11541fea4fe3dde0004e891a78de64a49e5653d2532e6b35a1e4a2e2"
+        },
+        "units": {
+          "stored": "mm",
+          "meshing_to_solver_scale": 0.001,
+          "output": "m"
+        },
+        "counts": {
+          "stored_nodes": 27675,
+          "used_face_nodes": 25483,
+          "unused_stored_nodes": 2192,
+          "faces": 36028,
+          "boundary_faces": 2412,
+          "interior_faces": 33616,
+          "cells": 6777,
+          "encoded_cell_types": {
+            "4": 1488,
+            "7": 5289
+          }
+        },
+        "cell_type_labels": {
+          "2": "tetrahedron",
+          "4": "hexahedron",
+          "5": "pyramid",
+          "6": "wedge",
+          "7": "polyhedron"
+        },
+        "used_node_bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.04,
+            0.01,
+            0.01
+          ]
+        ],
+        "boundaries": {
+          "wall_zmax": {
+            "zone_id": 7,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 530,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.01
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00039999999999999996,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "inlet": {
+            "zone_id": 2,
+            "zone_type": 10,
+            "face_type": 5,
+            "face_count": 142,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 9.999999999999999e-05,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "outlet": {
+            "zone_id": 3,
+            "zone_type": 5,
+            "face_type": 5,
+            "face_count": 142,
+            "bounds_m": [
+              [
+                0.04,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 9.999999999999998e-05,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymin": {
+            "zone_id": 4,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 533,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.0,
+                0.01
+              ]
+            ],
+            "area_m2": 0.0004000000000000002,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymax": {
+            "zone_id": 5,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 531,
+            "bounds_m": [
+              [
+                0.0,
+                0.01,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.0004000000000000001,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_zmin": {
+            "zone_id": 6,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 534,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.0
+              ]
+            ],
+            "area_m2": 0.00040000000000000024,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          }
+        },
+        "adjacency": {
+          "out_of_range_faces": 0,
+          "connected_components": 1,
+          "isolated_cells": 0
+        },
+        "checks": {
+          "finite_coordinates": true,
+          "face_node_ids_in_range": true,
+          "adjacency_ids_in_range": true,
+          "fixed_face_types_match_node_counts": true,
+          "boundary_names_exact": true,
+          "boundary_types_exact": true,
+          "one_interior_zone": true,
+          "boundary_one_sided": true,
+          "interior_two_distinct_cells": true,
+          "single_cell_component": true,
+          "no_isolated_cells": true,
+          "scale_and_units": true,
+          "used_node_bounds": true,
+          "boundary_planes_and_areas": true
+        },
+        "passed": true,
+        "limitations": [
+          "Does not establish cell quality, Fluent solver reopen, solver convergence, or physical validity."
+        ]
+      },
+      "boundary_layer_coverage": "not requested",
+      "source_files": {
+        "mesh.msh.h5": "e88fe79f11541fea4fe3dde0004e891a78de64a49e5653d2532e6b35a1e4a2e2",
+        "generation.trn": "1ca9608c579e108ad531ba9692f68793599e372c41e8b9212b4ac5b32dbcc968",
+        "reopen.trn": "447bfae6fb7ec20cfb4f5c88536c266950d867626977d77e2f38fa94957c0a07",
+        "tasks.json": "c8126b64773caa38bc6787187d773c3314b7575166e2c942c8897b28d8808d9c",
+        "config.json": "60a36ce9d089520ce072d577654f384afdddbccfbd0733e8bceab1c93d68a632",
+        "criteria.json": "803f8480836b0eff308bd437b5bd973caaade43c356bfc3210e35bd9f16a8174",
+        "workflow.py": "cb957e453f366b2a9f05bb9574553665e467ccb6af20844b6324e3a94b0f527f"
+      }
+    },
+    {
+      "run": "polyhex-layers3-05",
+      "status": "needs_review",
+      "config": {
+        "input": "generated public six-zone surface fixture; coordinates m",
+        "family": "poly-hexcore",
+        "size_mm": 0.5,
+        "layers": 3
+      },
+      "metrics": {
+        "cells": 47405,
+        "minimum_orthogonal_quality": 0.475049,
+        "maximum_aspect_ratio": 5.80516,
+        "minimum_volume_m3": 9.661146e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "acceptance_checks": {
+        "topology": true,
+        "cell_limit": true,
+        "cell_count_agrees": true,
+        "encoded_hexahedra_present": true,
+        "quality": true,
+        "positive_volume": true,
+        "physical_volume": true
+      },
+      "topology": {
+        "scope": "Fluent 22.1 single-fluid 40x10x10 mm synthetic duct HDF5 structural and geometry inspection only",
+        "source": {
+          "path": "runs/polyhex-layers3-05/mesh.msh.h5",
+          "bytes": 5260184,
+          "sha256": "593615bc0231bd39fc26fb4cd5f99accdf780fb04c74b727cc661f1aaf819624"
+        },
+        "units": {
+          "stored": "mm",
+          "meshing_to_solver_scale": 0.001,
+          "output": "m"
+        },
+        "counts": {
+          "stored_nodes": 140146,
+          "used_face_nodes": 131622,
+          "unused_stored_nodes": 8524,
+          "faces": 215286,
+          "boundary_faces": 8984,
+          "interior_faces": 206302,
+          "cells": 47405,
+          "encoded_cell_types": {
+            "4": 21575,
+            "7": 25830
+          }
+        },
+        "cell_type_labels": {
+          "2": "tetrahedron",
+          "4": "hexahedron",
+          "5": "pyramid",
+          "6": "wedge",
+          "7": "polyhedron"
+        },
+        "used_node_bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.04,
+            0.01,
+            0.01
+          ]
+        ],
+        "boundaries": {
+          "wall_zmax": {
+            "zone_id": 7,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1987,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.01
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00040000000000000013,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "inlet": {
+            "zone_id": 2,
+            "zone_type": 10,
+            "face_type": 5,
+            "face_count": 518,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00010000000000000017,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "outlet": {
+            "zone_id": 3,
+            "zone_type": 5,
+            "face_type": 5,
+            "face_count": 513,
+            "bounds_m": [
+              [
+                0.04,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00010000000000000003,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymin": {
+            "zone_id": 4,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1996,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.0,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00039999999999999937,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymax": {
+            "zone_id": 5,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1987,
+            "bounds_m": [
+              [
+                0.0,
+                0.01,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00040000000000000013,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_zmin": {
+            "zone_id": 6,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1983,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.0
+              ]
+            ],
+            "area_m2": 0.0004000000000000004,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          }
+        },
+        "adjacency": {
+          "out_of_range_faces": 0,
+          "connected_components": 1,
+          "isolated_cells": 0
+        },
+        "checks": {
+          "finite_coordinates": true,
+          "face_node_ids_in_range": true,
+          "adjacency_ids_in_range": true,
+          "fixed_face_types_match_node_counts": true,
+          "boundary_names_exact": true,
+          "boundary_types_exact": true,
+          "one_interior_zone": true,
+          "boundary_one_sided": true,
+          "interior_two_distinct_cells": true,
+          "single_cell_component": true,
+          "no_isolated_cells": true,
+          "scale_and_units": true,
+          "used_node_bounds": true,
+          "boundary_planes_and_areas": true
+        },
+        "passed": true,
+        "limitations": [
+          "Does not establish cell quality, Fluent solver reopen, solver convergence, or physical validity."
+        ]
+      },
+      "boundary_layer_coverage": "not verified",
+      "source_files": {
+        "mesh.msh.h5": "593615bc0231bd39fc26fb4cd5f99accdf780fb04c74b727cc661f1aaf819624",
+        "generation.trn": "e17bcfc0df044d6db2ebc5aef132d0a7d1d1cabdb4e83552e1fa109a4e476360",
+        "reopen.trn": "2aa340ad72551edcbe9ce2e3fef6b0c04c987c4d215167c37fc085bce9b5742c",
+        "tasks.json": "d034c65d82ced1efa1467e84254ab397a4a3b62026e87d3028cb690b370b1f70",
+        "config.json": "3fa0dfd6c7b39ee319347633a467955340e38b226661540aebb284337d23b511",
+        "criteria.json": "a042ff4bc5ab568268e11360972c4c034ac76626d82648dc12cc23084c0118bb",
+        "workflow.py": "cb957e453f366b2a9f05bb9574553665e467ccb6af20844b6324e3a94b0f527f"
+      }
+    },
+    {
+      "run": "hexcore-baseline-10-verified",
+      "status": "validated",
+      "config": {
+        "input": "generated public six-zone surface fixture; coordinates m",
+        "family": "hexcore",
+        "size_mm": 1.0,
+        "layers": 0
+      },
+      "metrics": {
+        "cells": 19158,
+        "minimum_orthogonal_quality": 0.201103,
+        "maximum_aspect_ratio": 18.6068,
+        "minimum_volume_m3": 8.101476e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "acceptance_checks": {
+        "topology": true,
+        "cell_limit": true,
+        "cell_count_agrees": true,
+        "encoded_hexahedra_present": true,
+        "quality": true,
+        "positive_volume": true,
+        "physical_volume": true
+      },
+      "topology": {
+        "scope": "Fluent 22.1 single-fluid 40x10x10 mm synthetic duct HDF5 structural and geometry inspection only",
+        "source": {
+          "path": "runs/hexcore-baseline-10-verified/mesh.msh.h5",
+          "bytes": 736583,
+          "sha256": "e17b1e0e63ff3c7331b4838090ee27d94d033b1eb5a6707874fe846ee440379d"
+        },
+        "units": {
+          "stored": "mm",
+          "meshing_to_solver_scale": 0.001,
+          "output": "m"
+        },
+        "counts": {
+          "stored_nodes": 7345,
+          "used_face_nodes": 7313,
+          "unused_stored_nodes": 32,
+          "faces": 44927,
+          "boundary_faces": 4332,
+          "interior_faces": 40595,
+          "cells": 19158,
+          "encoded_cell_types": {
+            "2": 16061,
+            "4": 1488,
+            "7": 1609
+          }
+        },
+        "cell_type_labels": {
+          "2": "tetrahedron",
+          "4": "hexahedron",
+          "5": "pyramid",
+          "6": "wedge",
+          "7": "polyhedron"
+        },
+        "used_node_bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.04,
+            0.01,
+            0.01
+          ]
+        ],
+        "boundaries": {
+          "wall_zmax": {
+            "zone_id": 7,
+            "zone_type": 3,
+            "face_type": 3,
+            "face_count": 958,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.01
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00040000000000000024,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "inlet": {
+            "zone_id": 2,
+            "zone_type": 10,
+            "face_type": 3,
+            "face_count": 242,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 9.999999999999994e-05,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "outlet": {
+            "zone_id": 3,
+            "zone_type": 5,
+            "face_type": 3,
+            "face_count": 242,
+            "bounds_m": [
+              [
+                0.04,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.0001,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymin": {
+            "zone_id": 4,
+            "zone_type": 3,
+            "face_type": 3,
+            "face_count": 964,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.0,
+                0.01
+              ]
+            ],
+            "area_m2": 0.0004000000000000002,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymax": {
+            "zone_id": 5,
+            "zone_type": 3,
+            "face_type": 3,
+            "face_count": 960,
+            "bounds_m": [
+              [
+                0.0,
+                0.01,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.0003999999999999998,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_zmin": {
+            "zone_id": 6,
+            "zone_type": 3,
+            "face_type": 3,
+            "face_count": 966,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.0
+              ]
+            ],
+            "area_m2": 0.00040000000000000067,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          }
+        },
+        "adjacency": {
+          "out_of_range_faces": 0,
+          "connected_components": 1,
+          "isolated_cells": 0
+        },
+        "checks": {
+          "finite_coordinates": true,
+          "face_node_ids_in_range": true,
+          "adjacency_ids_in_range": true,
+          "fixed_face_types_match_node_counts": true,
+          "boundary_names_exact": true,
+          "boundary_types_exact": true,
+          "one_interior_zone": true,
+          "boundary_one_sided": true,
+          "interior_two_distinct_cells": true,
+          "single_cell_component": true,
+          "no_isolated_cells": true,
+          "scale_and_units": true,
+          "used_node_bounds": true,
+          "boundary_planes_and_areas": true
+        },
+        "passed": true,
+        "limitations": [
+          "Does not establish cell quality, Fluent solver reopen, solver convergence, or physical validity."
+        ]
+      },
+      "boundary_layer_coverage": "not requested",
+      "source_files": {
+        "mesh.msh.h5": "e17b1e0e63ff3c7331b4838090ee27d94d033b1eb5a6707874fe846ee440379d",
+        "generation.trn": "d4a003f26e34d21d6dced51b509d91a46475e2b4454c6220eb1b1e0da0027e6d",
+        "reopen.trn": "aed08a9587f8aa707406862c60eac5afa5efe00d0dcbaee26d87fe8e133491d2",
+        "tasks.json": "dbdccaafee05022fdd154df58e50336bad66491f6f9a0e073a452a15d3727cbe",
+        "config.json": "017e92f14e784ce3bdf7a257dcec13f64d9eb6970e12f901618ab0981e5d63ba",
+        "criteria.json": "803f8480836b0eff308bd437b5bd973caaade43c356bfc3210e35bd9f16a8174",
+        "workflow.py": "cb957e453f366b2a9f05bb9574553665e467ccb6af20844b6324e3a94b0f527f"
+      }
+    }
+  ]
+}

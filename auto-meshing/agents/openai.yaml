@@ -1,0 +1,4 @@
+interface:
+  display_name: "Auto Meshing"
+  short_description: "Plan and validate version-aware CFD meshing workflows"
+  default_prompt: "Use $auto-meshing to define the mesh contract, select a compatible backend and report the evidence required for acceptance."

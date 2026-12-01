@@ -1,0 +1,639 @@
+{
+  "date": "2026-11-01",
+  "status": "validated_public_fixture",
+  "scope": "public SI planar duct; boundary names and types only, no CFD solution or boundary condition values",
+  "method": "native mixed-surface Hexcore, explicit constrained layer-coordinate repair, native normalization and real mesh export",
+  "mesh": {
+    "path": "runs/mixed-release-validation-20261101/final.msh.h5",
+    "bytes": 3208380,
+    "sha256": "356e59a9c62c9b70395c2309516bfa3fe0fd939c27e23659f0a651fb81c0d543"
+  },
+  "result": {
+    "status": "passed",
+    "family": "hexcore hybrid including polyhedral conversions",
+    "fixture_sha256": "e24c853dfc9a0faa051cdd0e5c1db856404ca35c3fc415ce2f41ec1b4bf30902",
+    "raw_sha256": "0e57139854e3ff19770aa9c8974dc73775d3e579de71804022333ce8ccf3b0da",
+    "repaired_sha256": "60229927abf487c5dfaffec90943256828851f587fbfe9645d1c0c4717e7b1af",
+    "normalized_case_sha256": "d7404cb8eb1256243d6864b2907556135db6e0201be5fc4baf8b2c1775619f59",
+    "final_mesh_sha256": "356e59a9c62c9b70395c2309516bfa3fe0fd939c27e23659f0a651fb81c0d543",
+    "metrics": {
+      "cells": 142225,
+      "cell_zones": 1,
+      "minimum_orthogonal_quality": 0.124244,
+      "maximum_aspect_ratio": 19.0877,
+      "minimum_volume_m3": 8.076463e-13,
+      "total_volume_m3": 4e-06,
+      "mesh_check_completed": true
+    },
+    "path_comparison": {
+      "paths": 6804,
+      "maximum_displacement_m_by_layer": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "source_sha256": "60229927abf487c5dfaffec90943256828851f587fbfe9645d1c0c4717e7b1af",
+      "final_sha256": "356e59a9c62c9b70395c2309516bfa3fe0fd939c27e23659f0a651fb81c0d543"
+    },
+    "save_notices": [
+      "Reading a case file as a mesh file results in loss of boundary conditions.",
+      "Warning: zone 31 does not exist",
+      "Warning: zone 32 does not existdone."
+    ],
+    "scope": "public SI planar duct; boundary names and types only, no CFD solution or boundary condition values",
+    "source_hashes": {
+      "auto-meshing/scripts/generate_mixed_surface_fixture.py": "17f8c33564030a3dc9b11997bed4b48ed946dba00fc85afb3480173bf80764f6",
+      "auto-meshing/scripts/repair_planar_duct_layers.py": "1e7a6717b29b6411109a86230effd6d85c284c38ddc55e29fd0520341039f085",
+      "auto-meshing/scripts/run_v221_repaired_layer_benchmark.py": "5b1a488ff58ccbfbb9c219777a83a78e8b5099cade04400f6266ef42d76bc552",
+      "auto-meshing/scripts/inspect_fluent_mesh.py": "883aa541493bcab724c32cfb67def165bf0424ba2e33cfd4070ae3be0f3a1c23",
+      "auto-meshing/scripts/inspect_cht_mesh.py": "6bce549144f248cf3a6b692aecc892b8531670fe38efdfda8d66cb7c88977757",
+      "auto-meshing/scripts/inspect_boundary_layers.py": "0abe07cce0c5773e519ea9d6e497869a427198a0dbe161369666499dd9ff0354",
+      "auto-meshing/scripts/inspect_v221_solver_mesh.py": "1fcf81a45b59a75b29a0ee79ef0e5e1124b6581d37e46c2c047189c9f267991d",
+      "auto-meshing/scripts/run_v221_benchmark.py": "796234e9244075117370709adafbc550bfb7f4d287ad6d33206105b3af365e50"
+    }
+  },
+  "structure": {
+    "scope": "V221 solver-SI duct structure and planar boundary geometry only",
+    "source": {
+      "path": "runs/mixed-release-validation-20261101/final.msh.h5",
+      "bytes": 3208380,
+      "sha256": "356e59a9c62c9b70395c2309516bfa3fe0fd939c27e23659f0a651fb81c0d543"
+    },
+    "unit_evidence": {
+      "mesh_sha256": "356e59a9c62c9b70395c2309516bfa3fe0fd939c27e23659f0a651fb81c0d543",
+      "manifest_sha256": "4a306bc3db230996b331b8eebe318d6b50486daa827a0f83f74a7ac032766ace",
+      "save_transcript_sha256": "f568d63725b0bf3c08c9b1cbbd7100d82d98365bb10a20a27692a43eb3efd87e",
+      "reopen_transcript_sha256": "a5f507712c6a7b0531cce7371863cae9ba285e84482d481e8950c3fd1f2a38dc",
+      "native_bounds_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.04,
+          0.01,
+          0.01
+        ]
+      ],
+      "native_cell_count": 142225,
+      "native_total_volume_m3": 4e-06,
+      "coordinate_unit": "m",
+      "coordinate_scale": 1,
+      "native_zones": [
+        {
+          "zone_id": 2290,
+          "name": "fluid",
+          "type": "fluid",
+          "kind": "cell"
+        },
+        {
+          "zone_id": 2,
+          "name": "inlet",
+          "type": "velocity-inlet",
+          "kind": "face"
+        },
+        {
+          "zone_id": 3,
+          "name": "outlet",
+          "type": "pressure-outlet",
+          "kind": "face"
+        },
+        {
+          "zone_id": 4,
+          "name": "wall_ymin",
+          "type": "wall",
+          "kind": "face"
+        },
+        {
+          "zone_id": 5,
+          "name": "wall_ymax",
+          "type": "wall",
+          "kind": "face"
+        },
+        {
+          "zone_id": 6,
+          "name": "wall_zmin",
+          "type": "wall",
+          "kind": "face"
+        },
+        {
+          "zone_id": 7,
+          "name": "wall_zmax",
+          "type": "wall",
+          "kind": "face"
+        },
+        {
+          "zone_id": 2294,
+          "name": "interior-2294",
+          "type": "interior",
+          "kind": "face"
+        }
+      ],
+      "save_notices": [
+        "Reading a case file as a mesh file results in loss of boundary conditions.",
+        "Warning: zone 31 does not exist",
+        "Warning: zone 32 does not existdone."
+      ]
+    },
+    "counts": {
+      "nodes": 59534,
+      "faces": 331709,
+      "cells": 142225,
+      "interior_faces": 322221,
+      "stored_nodes": 59534,
+      "used_face_nodes": 59534,
+      "unused_stored_nodes": 0,
+      "encoded_cell_types": {
+        "2": 99075,
+        "4": 32044,
+        "5": 6400,
+        "7": 4706
+      },
+      "cell_types": {
+        "2": 99075,
+        "4": 32044,
+        "5": 6400,
+        "7": 4706
+      }
+    },
+    "cell_type_labels": {
+      "2": "tetrahedron",
+      "4": "hexahedron",
+      "5": "pyramid",
+      "6": "wedge",
+      "7": "polyhedron"
+    },
+    "cell_components": 1,
+    "boundary_edge_count": 17672,
+    "boundaries": {
+      "wall_zmax": {
+        "face_count": 1600,
+        "union_area_m2": 0.0004,
+        "overlap_area_m2": 0.0,
+        "symmetric_difference_m2": 0.0
+      },
+      "wall_zmin": {
+        "face_count": 1600,
+        "union_area_m2": 0.0004,
+        "overlap_area_m2": 0.0,
+        "symmetric_difference_m2": 0.0
+      },
+      "wall_ymax": {
+        "face_count": 1600,
+        "union_area_m2": 0.0004,
+        "overlap_area_m2": 0.0,
+        "symmetric_difference_m2": 0.0
+      },
+      "wall_ymin": {
+        "face_count": 1600,
+        "union_area_m2": 0.0004,
+        "overlap_area_m2": 0.0,
+        "symmetric_difference_m2": 0.0
+      },
+      "outlet": {
+        "face_count": 1544,
+        "union_area_m2": 0.0001,
+        "overlap_area_m2": 0.0,
+        "symmetric_difference_m2": 0.0
+      },
+      "inlet": {
+        "face_count": 1544,
+        "union_area_m2": 0.0001,
+        "overlap_area_m2": 0.0,
+        "symmetric_difference_m2": 0.0
+      }
+    },
+    "passed": true,
+    "limitations": [
+      "No cell quality, positive cell-volume, inflation-height, solver-convergence, or 3D cell self-intersection certification.",
+      "Evidence manifest records provenance and is not a cryptographic attestation of native execution."
+    ]
+  },
+  "height_contract": {
+    "first_height_m": 0.0001,
+    "growth_rate": 1.2,
+    "total_height_m": 0.000364,
+    "relative_tolerance": 0.05
+  },
+  "walls": {
+    "wall_zmax": {
+      "wall_face_count": 1600,
+      "identifiable_stack_face_count": 1600,
+      "unresolved_face_count": 0,
+      "normal_height_m_by_layer": [
+        {
+          "min": 9.99999999999994e-05,
+          "median": 9.99999999999994e-05,
+          "max": 9.99999999999994e-05
+        },
+        {
+          "min": 0.00012000000000000031,
+          "median": 0.00012000000000000031,
+          "max": 0.00012000000000000031
+        },
+        {
+          "min": 0.00014400000000000003,
+          "median": 0.00014400000000000003,
+          "max": 0.00014400000000000003
+        }
+      ],
+      "successive_height_ratio_by_layer": [
+        {
+          "min": 1.2000000000000104,
+          "median": 1.2000000000000104,
+          "max": 1.2000000000000104
+        },
+        {
+          "min": 1.199999999999997,
+          "median": 1.199999999999997,
+          "max": 1.199999999999997
+        }
+      ],
+      "height_contract": {
+        "face_count_by_status": {
+          "satisfied": 1600,
+          "violated": 0,
+          "unknown": 0
+        },
+        "area_m2_by_status": {
+          "satisfied": 0.00040000000000000376,
+          "violated": 0,
+          "unknown": 0
+        },
+        "violation_counts_by_vertex_path": {},
+        "non_satisfied_face_examples": [],
+        "examples_truncated": false,
+        "all_faces_satisfied": true
+      }
+    },
+    "wall_zmin": {
+      "wall_face_count": 1600,
+      "identifiable_stack_face_count": 1600,
+      "unresolved_face_count": 0,
+      "normal_height_m_by_layer": [
+        {
+          "min": 0.0001,
+          "median": 0.0001,
+          "max": 0.0001
+        },
+        {
+          "min": 0.00012,
+          "median": 0.00012,
+          "max": 0.00012
+        },
+        {
+          "min": 0.000144,
+          "median": 0.000144,
+          "max": 0.000144
+        }
+      ],
+      "successive_height_ratio_by_layer": [
+        {
+          "min": 1.2,
+          "median": 1.2,
+          "max": 1.2
+        },
+        {
+          "min": 1.2,
+          "median": 1.2,
+          "max": 1.2
+        }
+      ],
+      "height_contract": {
+        "face_count_by_status": {
+          "satisfied": 1600,
+          "violated": 0,
+          "unknown": 0
+        },
+        "area_m2_by_status": {
+          "satisfied": 0.0004000000000000043,
+          "violated": 0,
+          "unknown": 0
+        },
+        "violation_counts_by_vertex_path": {},
+        "non_satisfied_face_examples": [],
+        "examples_truncated": false,
+        "all_faces_satisfied": true
+      }
+    },
+    "wall_ymax": {
+      "wall_face_count": 1600,
+      "identifiable_stack_face_count": 1600,
+      "unresolved_face_count": 0,
+      "normal_height_m_by_layer": [
+        {
+          "min": 9.99999999999994e-05,
+          "median": 9.99999999999994e-05,
+          "max": 9.99999999999994e-05
+        },
+        {
+          "min": 0.00012000000000000031,
+          "median": 0.00012000000000000031,
+          "max": 0.00012000000000000031
+        },
+        {
+          "min": 0.00014400000000000003,
+          "median": 0.00014400000000000003,
+          "max": 0.00014400000000000003
+        }
+      ],
+      "successive_height_ratio_by_layer": [
+        {
+          "min": 1.2000000000000104,
+          "median": 1.2000000000000104,
+          "max": 1.2000000000000104
+        },
+        {
+          "min": 1.199999999999997,
+          "median": 1.199999999999997,
+          "max": 1.199999999999997
+        }
+      ],
+      "height_contract": {
+        "face_count_by_status": {
+          "satisfied": 1600,
+          "violated": 0,
+          "unknown": 0
+        },
+        "area_m2_by_status": {
+          "satisfied": 0.0004000000000000028,
+          "violated": 0,
+          "unknown": 0
+        },
+        "violation_counts_by_vertex_path": {},
+        "non_satisfied_face_examples": [],
+        "examples_truncated": false,
+        "all_faces_satisfied": true
+      }
+    },
+    "wall_ymin": {
+      "wall_face_count": 1600,
+      "identifiable_stack_face_count": 1600,
+      "unresolved_face_count": 0,
+      "normal_height_m_by_layer": [
+        {
+          "min": 0.0001,
+          "median": 0.0001,
+          "max": 0.0001
+        },
+        {
+          "min": 0.00012,
+          "median": 0.00012,
+          "max": 0.00012
+        },
+        {
+          "min": 0.000144,
+          "median": 0.000144,
+          "max": 0.000144
+        }
+      ],
+      "successive_height_ratio_by_layer": [
+        {
+          "min": 1.2,
+          "median": 1.2,
+          "max": 1.2
+        },
+        {
+          "min": 1.2,
+          "median": 1.2,
+          "max": 1.2
+        }
+      ],
+      "height_contract": {
+        "face_count_by_status": {
+          "satisfied": 1600,
+          "violated": 0,
+          "unknown": 0
+        },
+        "area_m2_by_status": {
+          "satisfied": 0.0004000000000000029,
+          "violated": 0,
+          "unknown": 0
+        },
+        "violation_counts_by_vertex_path": {},
+        "non_satisfied_face_examples": [],
+        "examples_truncated": false,
+        "all_faces_satisfied": true
+      }
+    }
+  },
+  "path_preservation": {
+    "paths": 6804,
+    "maximum_displacement_m_by_layer": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "source_sha256": "60229927abf487c5dfaffec90943256828851f587fbfe9645d1c0c4717e7b1af",
+    "final_sha256": "356e59a9c62c9b70395c2309516bfa3fe0fd939c27e23659f0a651fb81c0d543"
+  },
+  "fixture": {
+    "sha256": "e24c853dfc9a0faa051cdd0e5c1db856404ca35c3fc415ce2f41ec1b4bf30902",
+    "independent_ascii_parse": true,
+    "node_count": 8002,
+    "faces_by_zone": {
+      "inlet": 1600,
+      "outlet": 1600,
+      "wall_ymin": 1600,
+      "wall_ymax": 1600,
+      "wall_zmin": 1600,
+      "wall_zmax": 1600
+    },
+    "bounds_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.04,
+        0.01,
+        0.01
+      ]
+    ],
+    "area_m2": {
+      "inlet": 9.999999999999778e-05,
+      "outlet": 9.999999999999778e-05,
+      "wall_ymin": 0.000399999999999991,
+      "wall_ymax": 0.000399999999999991,
+      "wall_zmin": 0.000399999999999991,
+      "wall_zmax": 0.000399999999999991
+    },
+    "expected_cell_tiling_and_outward_orientation": true,
+    "all_undirected_edges_have_two_incident_faces": true,
+    "edge_length_min_m": 0.00035355339059327164,
+    "edge_length_max_m": 0.0005000000000000004,
+    "first_transverse_row_m": 0.0005
+  },
+  "runtime": {
+    "python": "3.12.0 (tags/v3.12.0:0fb18b0, Oct  2 2023, 13:03:39) [MSC v.1935 64 bit (AMD64)]",
+    "numpy": "2.3.5",
+    "h5py": "3.16.0",
+    "shapely": "2.1.2",
+    "fluent_executable_sha256": "4eb3c72497a0fa9f9f3701b332921026cbcca3fa9db9f752b7ab01059ae25208"
+  },
+  "repair_report": {
+    "status": "coordinate_copy_written_nonacceptance",
+    "source_sha256": "0e57139854e3ff19770aa9c8974dc73775d3e579de71804022333ce8ccf3b0da",
+    "repaired_sha256": "60229927abf487c5dfaffec90943256828851f587fbfe9645d1c0c4717e7b1af",
+    "nodes_changed": 19440,
+    "displacement_min_m": 4.163336342344337e-17,
+    "displacement_max_m": 5.396226042862152e-05,
+    "displacement_mean_m": 3.0050284781446167e-06,
+    "coordinate_sections": 4,
+    "non_coordinate_datasets_equal": 83,
+    "all_hdf_objects_and_attributes_equal": true,
+    "all_noncoordinate_data_equal": true,
+    "original_wall_nodes_unchanged": true,
+    "inlet_outlet_plane_coordinates_unchanged": true,
+    "all_coordinates_finite": true,
+    "bounds_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.04,
+        0.01,
+        0.01
+      ]
+    ],
+    "unit_evidence": "SI origin must be established by caller; native HDF unit metadata absent"
+  },
+  "artifacts": {
+    "result.json": {
+      "path": "runs/mixed-release-validation-20261101/result.json",
+      "bytes": 2763,
+      "sha256": "94c9f9a97ea4ab988f9375f980872aa5ba628e2cc21c6d2d08938cfe567fd6d0"
+    },
+    "structure.json": {
+      "path": "runs/mixed-release-validation-20261101/structure.json",
+      "bytes": 4087,
+      "sha256": "de2f5d9614f58a787e0de179db1b9bb939232b1020d9347fde5757d5d0e860ff"
+    },
+    "layers.json": {
+      "path": "runs/mixed-release-validation-20261101/layers.json",
+      "bytes": 8466,
+      "sha256": "96df103a352e084e30528b0f426de7613667e28ae89829b627b18362ca021e68"
+    },
+    "solver-si-evidence.json": {
+      "path": "runs/mixed-release-validation-20261101/solver-si-evidence.json",
+      "bytes": 1068,
+      "sha256": "4a306bc3db230996b331b8eebe318d6b50486daa827a0f83f74a7ac032766ace"
+    },
+    "layer-path-comparison.json": {
+      "path": "runs/mixed-release-validation-20261101/layer-path-comparison.json",
+      "bytes": 273,
+      "sha256": "14ee784b659341b20843c0374b6a91547fbefbf2830f4529c35d4fd9423bbeb0"
+    },
+    "source-hashes-before.json": {
+      "path": "runs/mixed-release-validation-20261101/source-hashes-before.json",
+      "bytes": 1305,
+      "sha256": "c52004374937baeb5cdfa79a8c8b59f7101b9f46f0320d7a341b27f61bdc4b43"
+    },
+    "source-hashes-after.json": {
+      "path": "runs/mixed-release-validation-20261101/source-hashes-after.json",
+      "bytes": 1305,
+      "sha256": "c52004374937baeb5cdfa79a8c8b59f7101b9f46f0320d7a341b27f61bdc4b43"
+    },
+    "runtime.json": {
+      "path": "runs/mixed-release-validation-20261101/runtime.json",
+      "bytes": 348,
+      "sha256": "b6b6704e7439dd6858bf313f547d8e5893180e683c8e00c266e9e2216d03ef55"
+    },
+    "identity-before.json": {
+      "path": "runs/mixed-release-validation-20261101/identity-before.json",
+      "bytes": 177,
+      "sha256": "b7f969944623b4807885c6f25e3db5d334268d453ce1c2b88d053a961134cfbe"
+    },
+    "identity-after.json": {
+      "path": "runs/mixed-release-validation-20261101/identity-after.json",
+      "bytes": 177,
+      "sha256": "b7f969944623b4807885c6f25e3db5d334268d453ce1c2b88d053a961134cfbe"
+    },
+    "generate.jou": {
+      "path": "runs/mixed-release-validation-20261101/generate.jou",
+      "bytes": 904,
+      "sha256": "31b396c40526d93050653e1f2e82a832ea2d8753f9b36df75e898582f24d7359"
+    },
+    "generate-console.txt": {
+      "path": "runs/mixed-release-validation-20261101/generate-console.txt",
+      "bytes": 26796,
+      "sha256": "f8835ecd333a7c0741fa2414fb4c2754d4c6a4c5d2f424ebd486c50889672fa1"
+    },
+    "normalize.jou": {
+      "path": "runs/mixed-release-validation-20261101/normalize.jou",
+      "bytes": 736,
+      "sha256": "cb9ecb5a4ac1a78c03a932a47fcd4459a7b160630d7c9ad3439fa97cfe7f80e0"
+    },
+    "normalize-console.txt": {
+      "path": "runs/mixed-release-validation-20261101/normalize-console.txt",
+      "bytes": 8690,
+      "sha256": "ec2ae3fda7c59375bc71778331b9caa2646ed48b6d33bca7adbd92c93f415e03"
+    },
+    "mesh-save.jou": {
+      "path": "runs/mixed-release-validation-20261101/mesh-save.jou",
+      "bytes": 358,
+      "sha256": "b3e449b44c9f6933b1f3f1efb04edad550df174b64e7ad8cef587afdb9c7407a"
+    },
+    "mesh-save-console.txt": {
+      "path": "runs/mixed-release-validation-20261101/mesh-save-console.txt",
+      "bytes": 4817,
+      "sha256": "f568d63725b0bf3c08c9b1cbbd7100d82d98365bb10a20a27692a43eb3efd87e"
+    },
+    "final-reopen.jou": {
+      "path": "runs/mixed-release-validation-20261101/final-reopen.jou",
+      "bytes": 300,
+      "sha256": "82e49fc35370df82d671cade9e43e46ec50f0ce334bcacd5e856df2d1beb4cc9"
+    },
+    "final-reopen-console.txt": {
+      "path": "runs/mixed-release-validation-20261101/final-reopen-console.txt",
+      "bytes": 6009,
+      "sha256": "a5f507712c6a7b0531cce7371863cae9ba285e84482d481e8950c3fd1f2a38dc"
+    }
+  },
+  "host_validation": {
+    "unittest_count": 79,
+    "unittest_result": "passed",
+    "official_skill_validator": "passed"
+  },
+  "limitations": [
+    "Only this public planar duct profile is verified; not arbitrary CAD, batches or curved-wall repair.",
+    "Coordinate repair is explicit; native layer-growth settings alone are not claimed to meet the contract.",
+    "Hexcore hybrid, not all-hex. No CFD solution, mesh-independence or y+ validation.",
+    "Known case-to-mesh notices are disclosed; boundary-condition values are not preserved."
+  ],
+  "rejected_trials": [
+    {
+      "run": "runs/prism-cap-regenerate-20261101",
+      "cells": 230369,
+      "minimum_orthogonal_quality": 0.0702087,
+      "status": "failed",
+      "reason": "quality below 0.1 and cap became wall/shadow"
+    },
+    {
+      "run": "runs/quad-direct-hexcore-05-20261101",
+      "status": "incomplete_terminated",
+      "reason": "third-layer cap skew above native limit; no final mesh"
+    },
+    {
+      "run": "runs/mixed-direct-hexcore-05-20261101",
+      "cells": 142225,
+      "minimum_orthogonal_quality": 0.0964785,
+      "status": "failed",
+      "reason": "quality below 0.1 and each wall had 160 height-violating faces"
+    },
+    {
+      "run": "runs/mixed-native-normalize-20261101",
+      "status": "failed",
+      "reason": "native interior-zone merge returned an error; this log is not reused as successful normalization"
+    },
+    {
+      "run": "runs/mixed-production-runner-repro-20261101",
+      "status": "failed",
+      "reason": "SI evidence rejected transcript lacking native version identification"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+# Used for focused HDF5 inspection and its tests; Fluent itself is external.
+numpy==2.3.5
+h5py==3.16.0
+# Independent planar boundary coverage for the explicit solver-SI mesh reader.
+shapely==2.1.2
+# Native-CAD contract and rejection-path tests.
+pytest==9.1.1

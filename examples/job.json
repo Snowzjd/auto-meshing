@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "job_id": "public-duct-prototype",
+  "geometry": {"path": "public-duct.step", "units": "mm"},
+  "backend": "fluent_workflow",
+  "product_version": "2022 R1",
+  "workflow": "watertight",
+  "mesh_family": "poly_hexcore",
+  "constraints": {},
+  "acceptance": {"checks": ["reopen", "names", "cell_types", "quality", "connectivity", "boundary_layers"]}
+}

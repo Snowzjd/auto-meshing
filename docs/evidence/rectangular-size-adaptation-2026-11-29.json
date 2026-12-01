@@ -1,0 +1,210 @@
+{
+  "schema": "am04-size-qualification-v1",
+  "date": "2026-11-29",
+  "scope": "seven exact origin-aligned single-fluid rectangular duct sizes; FluentV221 hexcore-hybrid",
+  "cases": [
+    {
+      "case": "BASE",
+      "run": "B2-01",
+      "dimensions_mm": [
+        40.0,
+        10.0,
+        10.0
+      ],
+      "metrics": {
+        "cells": 137196,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.111383,
+        "maximum_aspect_ratio": 21.5854,
+        "minimum_volume_m3": 2.731906e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "wall_faces": 15140,
+      "shared_layer_internal_faces": 98170,
+      "shared_third_caps": 15140,
+      "maximum_node_displacement_m": 0.0,
+      "mesh": {
+        "bytes": 3411355,
+        "sha256": "649aae3e1f03555cdb410fe5ccea249715242c975e9f9ce183cb7159c00d2f03"
+      }
+    },
+    {
+      "case": "L01",
+      "run": "B2-01",
+      "dimensions_mm": [
+        30.0,
+        10.0,
+        10.0
+      ],
+      "metrics": {
+        "cells": 103740,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.152694,
+        "maximum_aspect_ratio": 23.8884,
+        "minimum_volume_m3": 2.838657e-12,
+        "total_volume_m3": 3e-06,
+        "mesh_check_completed": true
+      },
+      "wall_faces": 11320,
+      "shared_layer_internal_faces": 73340,
+      "shared_third_caps": 11320,
+      "maximum_node_displacement_m": 0.0,
+      "mesh": {
+        "bytes": 2588073,
+        "sha256": "0645691f77ffeaf39bc8fc7355ac551e09b97a109ab8629c94bc169f6c31181a"
+      }
+    },
+    {
+      "case": "L02",
+      "run": "B2-01",
+      "dimensions_mm": [
+        50.0,
+        10.0,
+        10.0
+      ],
+      "metrics": {
+        "cells": 170006,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.111383,
+        "maximum_aspect_ratio": 18.2686,
+        "minimum_volume_m3": 2.587893e-12,
+        "total_volume_m3": 5e-06,
+        "mesh_check_completed": true
+      },
+      "wall_faces": 18860,
+      "shared_layer_internal_faces": 122350,
+      "shared_third_caps": 18860,
+      "maximum_node_displacement_m": 0.0,
+      "mesh": {
+        "bytes": 4278187,
+        "sha256": "70000a3407e87c3404b74aec35e88724abbef8b398bd04ce3ccc11dec2df9e69"
+      }
+    },
+    {
+      "case": "W01",
+      "run": "B2-01",
+      "dimensions_mm": [
+        40.0,
+        7.5,
+        10.0
+      ],
+      "metrics": {
+        "cells": 108566,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.134604,
+        "maximum_aspect_ratio": 16.0545,
+        "minimum_volume_m3": 3.267754e-12,
+        "total_volume_m3": 3e-06,
+        "mesh_check_completed": true
+      },
+      "wall_faces": 13312,
+      "shared_layer_internal_faces": 86318,
+      "shared_third_caps": 13312,
+      "maximum_node_displacement_m": 0.0,
+      "mesh": {
+        "bytes": 2781068,
+        "sha256": "03fdb3c2613a1633c05fbf2ecef221bc3c9fd8eea7df24c3d5e478ca498f1a26"
+      }
+    },
+    {
+      "case": "W02",
+      "run": "B2-01",
+      "dimensions_mm": [
+        40.0,
+        12.5,
+        10.0
+      ],
+      "metrics": {
+        "cells": 125313,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.156427,
+        "maximum_aspect_ratio": 19.8656,
+        "minimum_volume_m3": 5.044933e-12,
+        "total_volume_m3": 5e-06,
+        "mesh_check_completed": true
+      },
+      "wall_faces": 13580,
+      "shared_layer_internal_faces": 88030,
+      "shared_third_caps": 13580,
+      "maximum_node_displacement_m": 0.0,
+      "mesh": {
+        "bytes": 3152284,
+        "sha256": "1d5d962ea34125bc17b3c192c5db657cc512d74a3ad50f833f69ed540ca4445a"
+      }
+    },
+    {
+      "case": "H01",
+      "run": "B2-04",
+      "dimensions_mm": [
+        40.0,
+        10.0,
+        7.5
+      ],
+      "metrics": {
+        "cells": 108940,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.14559,
+        "maximum_aspect_ratio": 18.8188,
+        "minimum_volume_m3": 3.143026e-12,
+        "total_volume_m3": 3e-06,
+        "mesh_check_completed": true
+      },
+      "wall_faces": 13304,
+      "shared_layer_internal_faces": 86266,
+      "shared_third_caps": 13304,
+      "maximum_node_displacement_m": 0.0,
+      "mesh": {
+        "bytes": 2745763,
+        "sha256": "50c0cb1b5fc5f84a02b3617cb9e51e044eae95731b5fc1a6d4eb7cb4c01de421"
+      }
+    },
+    {
+      "case": "H02",
+      "run": "B2-01",
+      "dimensions_mm": [
+        40.0,
+        10.0,
+        12.5
+      ],
+      "metrics": {
+        "cells": 125005,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.136456,
+        "maximum_aspect_ratio": 18.3257,
+        "minimum_volume_m3": 3.878975e-12,
+        "total_volume_m3": 5e-06,
+        "mesh_check_completed": true
+      },
+      "wall_faces": 13548,
+      "shared_layer_internal_faces": 87822,
+      "shared_third_caps": 13548,
+      "maximum_node_displacement_m": 0.0,
+      "mesh": {
+        "bytes": 3195857,
+        "sha256": "d5f08cab338d83236752abca4c2c37ded4fb4b660474d0720ba854e24407e590"
+      }
+    }
+  ],
+  "AM03_regression": {
+    "status": "passed",
+    "metrics": {
+      "cells": 137196,
+      "cell_zones": 1,
+      "minimum_orthogonal_quality": 0.111383,
+      "maximum_aspect_ratio": 21.5854,
+      "minimum_volume_m3": 2.731906e-12,
+      "total_volume_m3": 4e-06,
+      "mesh_check_completed": true
+    },
+    "source_hashes_equal": true,
+    "protected_references_verified": 119
+  },
+  "official_baseline_sha256": "401d03f4137a6a8edf6adee2f20f6e66d5324a94ce1019b57107c285984cfdc1",
+  "product_tests": {
+    "product_passed": 393,
+    "subtests_passed": 34,
+    "task_guard_passed": 20
+  },
+  "publication_status": "not_published_no_git_remote"
+}

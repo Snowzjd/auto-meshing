@@ -1,0 +1,52 @@
+{
+  "schema": "am05-simulation/v1",
+  "context": {
+    "stage": "AM-05",
+    "case_id": "sample-low-memory",
+    "case_scope": "Simulated resource rejection at the pre-start sampling window",
+    "run_id": "run-01",
+    "units": "SI",
+    "contract": {
+      "version": "test/v1",
+      "not_applicable": {}
+    },
+    "backend": {
+      "name": "gmsh",
+      "version": "4.15.2"
+    },
+    "producer": {
+      "name": "fixture",
+      "version": "1",
+      "code_sha256": "1111111111111111111111111111111111111111111111111111111111111111",
+      "dependencies_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "reader": {
+      "name": "fixture-reader",
+      "version": "1",
+      "code_sha256": "2222222222222222222222222222222222222222222222222222222222222222",
+      "dependencies_sha256": "3333333333333333333333333333333333333333333333333333333333333333"
+    },
+    "inputs": [
+      {
+        "path": "engine-input.json",
+        "bytes": 56,
+        "sha256": "eac76238ed5458951d3b34a71e2bde5e5051eccdff22101e6cbc555334394767"
+      }
+    ],
+    "parameters": {
+      "size_m": 0.001
+    },
+    "predecessors": [],
+    "budget": {
+      "max_elapsed_s": 100,
+      "min_available_bytes": 1000
+    }
+  },
+  "events": [
+    {
+      "op": "resource_sample",
+      "elapsed_s": 1,
+      "available_bytes": 999
+    }
+  ]
+}

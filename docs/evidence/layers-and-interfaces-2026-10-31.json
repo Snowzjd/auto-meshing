@@ -1,0 +1,1037 @@
+{
+  "date": "2026-10-31",
+  "version": "Fluent2022R1 V221 build10213",
+  "execution": "native journal;3D double;two processes",
+  "scope": "public synthetic duct and fluid-solid plate; not generic CAD/batch/CFD validation",
+  "host_tests": 39,
+  "old_layers_vs_no_layers": {
+    "left_dataset_count": 93,
+    "right_dataset_count": 93,
+    "different_datasets": [
+      "settings/TGrid Variables"
+    ],
+    "mesh_datasets_identical": true,
+    "compared": "dataset values and shapes; HDF5 attributes are not compared here",
+    "old_requested_layers_mesh": "runs/polyhex-layers3-05/mesh.msh.h5",
+    "no_layer_control_mesh": "runs/layer-control-none-05/mesh.msh.h5",
+    "left_sha256": "593615bc0231bd39fc26fb4cd5f99accdf780fb04c74b727cc661f1aaf819624",
+    "right_sha256": "763c1507590ea1b2bc9431b9748477742450eb12ad06e1640104dcae53cc1c78"
+  },
+  "source_hashes": {
+    "auto-meshing/scripts/generate_cht_fixture.py": "188abb84c6dc982ca3a8b5e33bc7482735e44bd3b89919eacea6c2ea67e5d37d",
+    "auto-meshing/scripts/generate_fixture.py": "5ffcb63f75e0f6c3b0abd287d65f57e8df87e54fe490165cdc4d462c1071ef09",
+    "auto-meshing/scripts/generate_step_fixture.py": "ce3cc88dea4cbbb498684920bbe8c03c91df2f5433a57d0dc5930dcd50e0b8e4",
+    "auto-meshing/scripts/generate_surface_fixture.py": "1982084de2a133b202b958ea4988762dfffe9423e1f165d93d8ac0b6d82fe34f",
+    "auto-meshing/scripts/inspect_boundary_layers.py": "e5acb0f7ea965f5f51ddad08713d358c1758bf702d5eb7dd925cde0c4bea0d06",
+    "auto-meshing/scripts/inspect_cht_mesh.py": "6bce549144f248cf3a6b692aecc892b8531670fe38efdfda8d66cb7c88977757",
+    "auto-meshing/scripts/inspect_fluent_mesh.py": "883aa541493bcab724c32cfb67def165bf0424ba2e33cfd4070ae3be0f3a1c23",
+    "auto-meshing/scripts/plan_job.py": "3fc9a193e9145c19d6ea8380c7cd4393545dd42aedf1338c6007a4fe54248adb",
+    "auto-meshing/scripts/run_v221_benchmark.py": "fb0e9e9cfbfe4db917bc068f510610d203849ee6246a05dce1b7d9a1bffa3fe5",
+    "auto-meshing/scripts/run_v221_cht_benchmark.py": "8cca4be74081b4e6bb49197c0627c83a268a566cbd7833d155c76a959d48c35e"
+  },
+  "runs": [
+    {
+      "run": "layers-fixed-05",
+      "status": "needs_review",
+      "metrics": {
+        "cells": 63802,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.436697,
+        "maximum_aspect_ratio": 10.0305,
+        "minimum_volume_m3": 3.516517e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "checks": {
+        "topology": true,
+        "cell_limit": true,
+        "cell_count_agrees": true,
+        "encoded_hexahedra_present": true,
+        "quality": true,
+        "positive_volume": true,
+        "physical_volume": true
+      },
+      "topology": {
+        "scope": "Fluent 22.1 single-fluid 40x10x10 mm synthetic duct HDF5 structural and geometry inspection only",
+        "source": {
+          "path": "runs/layers-fixed-05/mesh.msh.h5",
+          "bytes": 7125341,
+          "sha256": "48c28ea9fe29e495f3cc7554519fe28548fab51b66d98508d9d3de4b10a9f7dd"
+        },
+        "units": {
+          "stored": "mm",
+          "meshing_to_solver_scale": 0.001,
+          "output": "m"
+        },
+        "counts": {
+          "stored_nodes": 182727,
+          "used_face_nodes": 173852,
+          "unused_stored_nodes": 8875,
+          "faces": 289186,
+          "boundary_faces": 9359,
+          "interior_faces": 279827,
+          "cells": 63802,
+          "encoded_cell_types": {
+            "4": 15093,
+            "7": 48709
+          }
+        },
+        "cell_type_labels": {
+          "2": "tetrahedron",
+          "4": "hexahedron",
+          "5": "pyramid",
+          "6": "wedge",
+          "7": "polyhedron"
+        },
+        "used_node_bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.04,
+            0.010000000000000002,
+            0.010000000000000002
+          ]
+        ],
+        "boundaries": {
+          "wall_zmax": {
+            "zone_id": 7,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1987,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.009999999999999998
+              ],
+              [
+                0.04,
+                0.010000000000000002,
+                0.010000000000000002
+              ]
+            ],
+            "area_m2": 0.0004000000000000001,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymax": {
+            "zone_id": 5,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1987,
+            "bounds_m": [
+              [
+                0.0,
+                0.009999999999999998,
+                0.0
+              ],
+              [
+                0.04,
+                0.010000000000000002,
+                0.010000000000000002
+              ]
+            ],
+            "area_m2": 0.0003999999999999999,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_ymin": {
+            "zone_id": 4,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1996,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.0,
+                0.010000000000000002
+              ]
+            ],
+            "area_m2": 0.00039999999999999953,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "wall_zmin": {
+            "zone_id": 6,
+            "zone_type": 3,
+            "face_type": 5,
+            "face_count": 1983,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.010000000000000002,
+                0.0
+              ]
+            ],
+            "area_m2": 0.0004000000000000011,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "inlet": {
+            "zone_id": 2,
+            "zone_type": 10,
+            "face_type": 5,
+            "face_count": 706,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00010000000000000002,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          },
+          "outlet": {
+            "zone_id": 3,
+            "zone_type": 5,
+            "face_type": 5,
+            "face_count": 700,
+            "bounds_m": [
+              [
+                0.04,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00010000000000000007,
+            "plane_matches": true,
+            "bounds_match": true,
+            "area_matches": true
+          }
+        },
+        "adjacency": {
+          "out_of_range_faces": 0,
+          "connected_components": 1,
+          "isolated_cells": 0
+        },
+        "checks": {
+          "finite_coordinates": true,
+          "face_node_ids_in_range": true,
+          "adjacency_ids_in_range": true,
+          "fixed_face_types_match_node_counts": true,
+          "boundary_names_exact": true,
+          "boundary_types_exact": true,
+          "one_interior_zone": true,
+          "boundary_one_sided": true,
+          "interior_two_distinct_cells": true,
+          "single_cell_component": true,
+          "no_isolated_cells": true,
+          "scale_and_units": true,
+          "used_node_bounds": true,
+          "boundary_planes_and_areas": true
+        },
+        "passed": true,
+        "limitations": [
+          "Does not establish cell quality, Fluent solver reopen, solver convergence, or physical validity."
+        ]
+      },
+      "source_files": {
+        "mesh.msh.h5": "48c28ea9fe29e495f3cc7554519fe28548fab51b66d98508d9d3de4b10a9f7dd",
+        "workflow.py": "b0f15942ed20de1b539d907b5abf1af9d00323fb27e8d9d2829487575f183de0",
+        "config.json": "b13492a4ea976c6f867dc506e5b1521af37acf5f58a6515a517c5d7bdd3cdd74",
+        "criteria.json": "48fdfcc0b7127eb73ce7b03f97e42d270f36aee3298008271525717398f93dc4",
+        "generation.trn": "bcfb6e5e46fd09901f2b916e63fe44700b33ae236dd4bbfb026e1d701ecba6ba",
+        "reopen.trn": "9fc301046eb929119e0504b9c04d8e64235a1ac130cde3eecba7e8178bddddc3",
+        "tasks.json": "2814c5d21a647cc486ce4c86749a8da1e3a63622f551f57748f0a58cf849c581"
+      },
+      "layers": {
+        "scope": "V221 planar 40x10x10 mm duct: conservative wall-normal prism-like topology inspection",
+        "source": {
+          "path": "runs/layers-fixed-05/mesh.msh.h5",
+          "bytes": 7125341,
+          "sha256": "48c28ea9fe29e495f3cc7554519fe28548fab51b66d98508d9d3de4b10a9f7dd"
+        },
+        "requested_layers": 3,
+        "walls": {
+          "wall_zmax": {
+            "wall_face_count": 1987,
+            "wall_area_m2": 0.0004000000000000001,
+            "identifiable_stack_face_count": 1987,
+            "identifiable_stack_face_fraction": 1.0,
+            "identifiable_stack_area_fraction": 1.0,
+            "face_count_by_identifiable_depth": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 1987
+            },
+            "area_m2_by_identifiable_depth": {
+              "0": 0,
+              "1": 0,
+              "2": 0,
+              "3": 0.0004000000000000001
+            },
+            "normal_height_m_by_layer": [
+              {
+                "min": 7.044353587108004e-05,
+                "median": 9.099033811857972e-05,
+                "max": 9.775653899164218e-05
+              },
+              {
+                "min": 8.306261462623261e-05,
+                "median": 0.00010827892065883402,
+                "max": 0.0001160075204229491
+              },
+              {
+                "min": 9.789550007930186e-05,
+                "median": 0.00012872558412465834,
+                "max": 0.00013822328259974147
+              }
+            ],
+            "successive_height_ratio_by_layer": [
+              {
+                "min": 1.1058035044829875,
+                "median": 1.1840324645987688,
+                "max": 1.1997683391219773
+              },
+              {
+                "min": 1.1610146788768372,
+                "median": 1.186955995314898,
+                "max": 1.2136894722616127
+              }
+            ],
+            "unresolved_face_count": 0,
+            "unresolved_face_examples": [],
+            "examples_truncated": false,
+            "termination_reasons": {}
+          },
+          "wall_ymax": {
+            "wall_face_count": 1987,
+            "wall_area_m2": 0.00039999999999999996,
+            "identifiable_stack_face_count": 1985,
+            "identifiable_stack_face_fraction": 0.9989934574735783,
+            "identifiable_stack_area_fraction": 0.9991004743238664,
+            "face_count_by_identifiable_depth": {
+              "0": 0,
+              "1": 0,
+              "2": 2,
+              "3": 1985
+            },
+            "area_m2_by_identifiable_depth": {
+              "0": 0,
+              "1": 0,
+              "2": 3.5981027045342914e-07,
+              "3": 0.0003996401897295465
+            },
+            "normal_height_m_by_layer": [
+              {
+                "min": 6.817519309416548e-05,
+                "median": 9.079444003254779e-05,
+                "max": 9.602895490562777e-05
+              },
+              {
+                "min": 8.062167797077864e-05,
+                "median": 0.00010808992838057367,
+                "max": 0.00011476731664330619
+              },
+              {
+                "min": 9.49194336771958e-05,
+                "median": 0.00012832413273312915,
+                "max": 0.00013707467023960635
+              }
+            ],
+            "successive_height_ratio_by_layer": [
+              {
+                "min": 1.1645204708576278,
+                "median": 1.1850606585852304,
+                "max": 1.2000263659832346
+              },
+              {
+                "min": 1.1610828012146976,
+                "median": 1.1861643922571747,
+                "max": 1.2004051122757784
+              }
+            ],
+            "unresolved_face_count": 2,
+            "unresolved_face_examples": [
+              {
+                "face_id": 3858,
+                "centroid_m": [
+                  0.01548033228132728,
+                  0.01,
+                  0.0056952121166678
+                ],
+                "identifiable_depth": 2,
+                "termination_reason": "no_unique_valid_prism_cap"
+              },
+              {
+                "face_id": 3911,
+                "centroid_m": [
+                  0.015498751029719112,
+                  0.01,
+                  0.005166260224899097
+                ],
+                "identifiable_depth": 2,
+                "termination_reason": "no_unique_valid_prism_cap"
+              }
+            ],
+            "examples_truncated": false,
+            "termination_reasons": {
+              "no_unique_valid_prism_cap": 2
+            }
+          },
+          "wall_ymin": {
+            "wall_face_count": 1996,
+            "wall_area_m2": 0.00039999999999999953,
+            "identifiable_stack_face_count": 1994,
+            "identifiable_stack_face_fraction": 0.998997995991984,
+            "identifiable_stack_area_fraction": 0.9996085146109276,
+            "face_count_by_identifiable_depth": {
+              "0": 2,
+              "1": 0,
+              "2": 0,
+              "3": 1994
+            },
+            "area_m2_by_identifiable_depth": {
+              "0": 1.5659415562895625e-07,
+              "1": 0,
+              "2": 0,
+              "3": 0.0003998434058443706
+            },
+            "normal_height_m_by_layer": [
+              {
+                "min": 6.80377979078884e-05,
+                "median": 9.078572336384478e-05,
+                "max": 9.702841998759325e-05
+              },
+              {
+                "min": 8.038841669420051e-05,
+                "median": 0.00010785110938680426,
+                "max": 0.00011602580152970307
+              },
+              {
+                "min": 9.46608585755449e-05,
+                "median": 0.00012803285383381936,
+                "max": 0.00013857576777995175
+              }
+            ],
+            "successive_height_ratio_by_layer": [
+              {
+                "min": 1.1169764422511548,
+                "median": 1.1845249011987726,
+                "max": 1.1995202448972984
+              },
+              {
+                "min": 1.1610618921450477,
+                "median": 1.186707528388575,
+                "max": 1.1995454021811638
+              }
+            ],
+            "unresolved_face_count": 2,
+            "unresolved_face_examples": [
+              {
+                "face_id": 4080,
+                "centroid_m": [
+                  0.039482688222220265,
+                  0.0,
+                  0.009920496654153187
+                ],
+                "identifiable_depth": 0,
+                "termination_reason": "no_unique_valid_prism_cap"
+              },
+              {
+                "face_id": 4081,
+                "centroid_m": [
+                  0.03899182388946787,
+                  0.0,
+                  0.009924145561235281
+                ],
+                "identifiable_depth": 0,
+                "termination_reason": "no_unique_valid_prism_cap"
+              }
+            ],
+            "examples_truncated": false,
+            "termination_reasons": {
+              "no_unique_valid_prism_cap": 2
+            }
+          },
+          "wall_zmin": {
+            "wall_face_count": 1983,
+            "wall_area_m2": 0.000400000000000001,
+            "identifiable_stack_face_count": 1977,
+            "identifiable_stack_face_fraction": 0.9969742813918305,
+            "identifiable_stack_area_fraction": 0.9976513881973241,
+            "face_count_by_identifiable_depth": {
+              "0": 2,
+              "1": 0,
+              "2": 4,
+              "3": 1977
+            },
+            "area_m2_by_identifiable_depth": {
+              "0": 1.5485300404182e-07,
+              "1": 0,
+              "2": 7.845917170285156e-07,
+              "3": 0.00039906055527893066
+            },
+            "normal_height_m_by_layer": [
+              {
+                "min": 6.698447676345283e-05,
+                "median": 9.077568690350705e-05,
+                "max": 0.0001007262550176953
+              },
+              {
+                "min": 7.942839246642928e-05,
+                "median": 0.00010781280078976426,
+                "max": 0.00012031506518048247
+              },
+              {
+                "min": 9.396378722921052e-05,
+                "median": 0.00012801143187432922,
+                "max": 0.00014355608636091886
+              }
+            ],
+            "successive_height_ratio_by_layer": [
+              {
+                "min": 1.164999225687584,
+                "median": 1.1851810793547841,
+                "max": 1.1995275100421068
+              },
+              {
+                "min": 1.1620263944203801,
+                "median": 1.1859929249355148,
+                "max": 1.2277600707818281
+              }
+            ],
+            "unresolved_face_count": 6,
+            "unresolved_face_examples": [
+              {
+                "face_id": 6116,
+                "centroid_m": [
+                  0.03948366186951709,
+                  7.76280342972968e-05,
+                  0.0
+                ],
+                "identifiable_depth": 0,
+                "termination_reason": "no_unique_valid_prism_cap"
+              },
+              {
+                "face_id": 6117,
+                "centroid_m": [
+                  0.038993185495505595,
+                  7.531720007663832e-05,
+                  0.0
+                ],
+                "identifiable_depth": 0,
+                "termination_reason": "no_unique_valid_prism_cap"
+              },
+              {
+                "face_id": 7049,
+                "centroid_m": [
+                  0.0004140701742264328,
+                  0.0004141459053526404,
+                  0.0
+                ],
+                "identifiable_depth": 2,
+                "termination_reason": "no_unique_valid_prism_cap"
+              },
+              {
+                "face_id": 7214,
+                "centroid_m": [
+                  0.0008423006653494844,
+                  0.0008427086010524888,
+                  0.0
+                ],
+                "identifiable_depth": 2,
+                "termination_reason": "no_unique_valid_prism_cap"
+              },
+              {
+                "face_id": 7772,
+                "centroid_m": [
+                  0.006789322274309512,
+                  0.004713567464355984,
+                  0.0
+                ],
+                "identifiable_depth": 2,
+                "termination_reason": "no_unique_valid_prism_cap"
+              },
+              {
+                "face_id": 7799,
+                "centroid_m": [
+                  0.006750116897602012,
+                  0.005243060436943524,
+                  0.0
+                ],
+                "identifiable_depth": 2,
+                "termination_reason": "no_unique_valid_prism_cap"
+              }
+            ],
+            "examples_truncated": false,
+            "termination_reasons": {
+              "no_unique_valid_prism_cap": 6
+            }
+          }
+        },
+        "interpretation": "Identifiable stacks alone do not establish generated inflation layers; compare a no-layer control and prescribed thickness/transition evidence.",
+        "limitations": [
+          "Collapsed, split-side and non-prismatic corner cells remain unclassified; zero identifiable is not proof that layers are absent.",
+          "Wall-normal heights are edge-projected means; cap-normal and edge-normal alignment thresholds are 0.8 and 0.5 respectively. They are not y+ or a quality check.",
+          "No claim of solver convergence or physical validity."
+        ]
+      },
+      "layer_assessment": {
+        "status": "needs_review",
+        "all_faces_have_identifiable_stacks": false,
+        "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+      },
+      "vs_no_layer_control": {
+        "left_dataset_count": 93,
+        "right_dataset_count": 92,
+        "different_datasets": [
+          "meshes/1/cells/ctype/1/cell-types",
+          "meshes/1/cells/partition/1/partition-ids",
+          "meshes/1/cells/zoneTopology/id",
+          "meshes/1/cells/zoneTopology/maxId",
+          "meshes/1/edges/nodes/7/nnodes",
+          "meshes/1/edges/nodes/7/nodes",
+          "meshes/1/edges/zoneTopology/id",
+          "meshes/1/edges/zoneTopology/maxId",
+          "meshes/1/edges/zoneTopology/name",
+          "meshes/1/faces/c0/1",
+          "meshes/1/faces/c0/2",
+          "meshes/1/faces/c0/3",
+          "meshes/1/faces/c0/4",
+          "meshes/1/faces/c0/5",
+          "meshes/1/faces/c0/6",
+          "meshes/1/faces/c0/7",
+          "meshes/1/faces/c1/2",
+          "meshes/1/faces/c1/3",
+          "meshes/1/faces/c1/4",
+          "meshes/1/faces/c1/5",
+          "meshes/1/faces/c1/6",
+          "meshes/1/faces/c1/7",
+          "meshes/1/faces/nodes/1/nnodes",
+          "meshes/1/faces/nodes/1/nodes",
+          "meshes/1/faces/nodes/2/nnodes",
+          "meshes/1/faces/nodes/2/nodes",
+          "meshes/1/faces/nodes/3/nnodes",
+          "meshes/1/faces/nodes/3/nodes",
+          "meshes/1/faces/nodes/4/nnodes",
+          "meshes/1/faces/nodes/4/nodes",
+          "meshes/1/faces/nodes/5/nnodes",
+          "meshes/1/faces/nodes/5/nodes",
+          "meshes/1/faces/nodes/6/nnodes",
+          "meshes/1/faces/nodes/6/nodes",
+          "meshes/1/faces/nodes/7/nnodes",
+          "meshes/1/faces/nodes/7/nodes",
+          "meshes/1/faces/zoneTopology/id",
+          "meshes/1/faces/zoneTopology/maxId",
+          "meshes/1/faces/zoneTopology/minId",
+          "meshes/1/faces/zoneTopology/name",
+          "meshes/1/faces/zoneTopology/zoneType",
+          "meshes/1/nodes/coords/7",
+          "meshes/1/nodes/coords/8",
+          "meshes/1/nodes/coords/9",
+          "meshes/1/nodes/zoneTopology/dimension",
+          "meshes/1/nodes/zoneTopology/id",
+          "meshes/1/nodes/zoneTopology/maxId",
+          "meshes/1/nodes/zoneTopology/minId",
+          "meshes/1/nodes/zoneTopology/name",
+          "meshes/1/nodes/zoneTopology/zoneType",
+          "settings/TGrid Variables",
+          "settings/Thread Variables"
+        ],
+        "mesh_datasets_identical": false,
+        "compared": "dataset values and shapes; HDF5 attributes are not compared here"
+      }
+    },
+    {
+      "run": "cht-shared-10",
+      "status": "validated",
+      "metrics": {
+        "cells": 8779,
+        "cell_zones": 2,
+        "minimum_orthogonal_quality": 0.512762,
+        "maximum_aspect_ratio": 4.83331,
+        "minimum_volume_m3": 7.821575e-11,
+        "total_volume_m3": 4.8e-06,
+        "mesh_check_completed": true
+      },
+      "checks": {
+        "topology": true,
+        "cell_limit": true,
+        "cell_count_agrees": true,
+        "two_cell_zones": true,
+        "quality": true,
+        "positive_volume": true,
+        "physical_total_volume": true,
+        "encoded_hexahedra_present": true,
+        "output_name_contract": true,
+        "region_name_type_contract": true
+      },
+      "topology": {
+        "scope": "V221 synthetic CHT HDF5 structural and geometry inspection only",
+        "source": {
+          "path": "runs/cht-shared-10/mesh.msh.h5",
+          "bytes": 1634363,
+          "sha256": "e907d49cf35e06466f3f224c5e67999dbeda122973074d6d42ef87b2d46a5c2b"
+        },
+        "units": {
+          "stored": "mm",
+          "meshing_to_solver_scale": 0.001,
+          "output": "m"
+        },
+        "counts": {
+          "nodes": 35987,
+          "used_face_nodes": 33133,
+          "faces": 46881,
+          "cells": 8779,
+          "surface_zones": 11,
+          "interior_zones": 2,
+          "encoded_cell_types": {
+            "4": 1632,
+            "7": 7147
+          }
+        },
+        "cell_type_labels": {
+          "2": "tetrahedron",
+          "4": "hexahedron",
+          "5": "pyramid",
+          "6": "wedge",
+          "7": "polyhedron"
+        },
+        "cell_regions": [
+          {
+            "zone_id": 448,
+            "name": "fluid",
+            "first": 1,
+            "last": 7233,
+            "type": "fluid",
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04000000000000001,
+                0.01,
+                0.010000000000000002
+              ]
+            ]
+          },
+          {
+            "zone_id": 499,
+            "name": "solid",
+            "first": 7234,
+            "last": 8779,
+            "type": "solid",
+            "bounds_m": [
+              [
+                0.0,
+                -0.002,
+                0.0
+              ],
+              [
+                0.04000000000000001,
+                0.0,
+                0.010000000000000002
+              ]
+            ]
+          }
+        ],
+        "surfaces": {
+          "fluid_solid_interface": {
+            "name": "fluid_solid_interface",
+            "zone_id": 12,
+            "zone_type": 3,
+            "face_count": 532,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04000000000000001,
+                0.0,
+                0.010000000000000002
+              ]
+            ],
+            "area_m2": 0.00039999999999999996,
+            "geometry_matches": true
+          },
+          "inlet": {
+            "name": "inlet",
+            "zone_id": 2,
+            "zone_type": 10,
+            "face_count": 143,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00010000000000000006,
+            "geometry_matches": true
+          },
+          "outlet": {
+            "name": "outlet",
+            "zone_id": 3,
+            "zone_type": 5,
+            "face_count": 144,
+            "bounds_m": [
+              [
+                0.039999999999999994,
+                0.0,
+                0.0
+              ],
+              [
+                0.04000000000000001,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.00010000000000000002,
+            "geometry_matches": true
+          },
+          "fluid_zmin": {
+            "name": "fluid_zmin",
+            "zone_id": 5,
+            "zone_type": 3,
+            "face_count": 534,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.0
+              ]
+            ],
+            "area_m2": 0.0004000000000000004,
+            "geometry_matches": true
+          },
+          "fluid_zmax": {
+            "name": "fluid_zmax",
+            "zone_id": 6,
+            "zone_type": 3,
+            "face_count": 533,
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.009999999999999997
+              ],
+              [
+                0.04,
+                0.01,
+                0.010000000000000002
+              ]
+            ],
+            "area_m2": 0.0004000000000000002,
+            "geometry_matches": true
+          },
+          "solid_xmin": {
+            "name": "solid_xmin",
+            "zone_id": 7,
+            "zone_type": 3,
+            "face_count": 34,
+            "bounds_m": [
+              [
+                0.0,
+                -0.002,
+                0.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.01
+              ]
+            ],
+            "area_m2": 2e-05,
+            "geometry_matches": true
+          },
+          "solid_xmax": {
+            "name": "solid_xmax",
+            "zone_id": 8,
+            "zone_type": 3,
+            "face_count": 34,
+            "bounds_m": [
+              [
+                0.039999999999999994,
+                -0.002,
+                0.0
+              ],
+              [
+                0.04000000000000001,
+                0.0,
+                0.01
+              ]
+            ],
+            "area_m2": 2e-05,
+            "geometry_matches": true
+          },
+          "solid_zmin": {
+            "name": "solid_zmin",
+            "zone_id": 10,
+            "zone_type": 3,
+            "face_count": 124,
+            "bounds_m": [
+              [
+                0.0,
+                -0.002,
+                0.0
+              ],
+              [
+                0.04,
+                0.0,
+                0.0
+              ]
+            ],
+            "area_m2": 7.999999999999998e-05,
+            "geometry_matches": true
+          },
+          "solid_zmax": {
+            "name": "solid_zmax",
+            "zone_id": 11,
+            "zone_type": 3,
+            "face_count": 124,
+            "bounds_m": [
+              [
+                0.0,
+                -0.002,
+                0.009999999999999997
+              ],
+              [
+                0.04,
+                0.0,
+                0.010000000000000002
+              ]
+            ],
+            "area_m2": 7.999999999999999e-05,
+            "geometry_matches": true
+          },
+          "fluid_ymax:1": {
+            "name": "fluid_ymax:1",
+            "zone_id": 4,
+            "zone_type": 3,
+            "face_count": 532,
+            "bounds_m": [
+              [
+                0.0,
+                0.01,
+                0.0
+              ],
+              [
+                0.04,
+                0.01,
+                0.01
+              ]
+            ],
+            "area_m2": 0.0004,
+            "geometry_matches": true
+          },
+          "solid_ymin:1": {
+            "name": "solid_ymin:1",
+            "zone_id": 9,
+            "zone_type": 3,
+            "face_count": 532,
+            "bounds_m": [
+              [
+                0.0,
+                -0.002,
+                0.0
+              ],
+              [
+                0.04,
+                -0.002,
+                0.01
+              ]
+            ],
+            "area_m2": 0.0004,
+            "geometry_matches": true
+          }
+        },
+        "interfaces": {
+          "zone": "fluid_solid_interface",
+          "faces": 532,
+          "cross_region_faces": 532,
+          "shared_node_count": 1066,
+          "per_region_components": {
+            "fluid": 1,
+            "solid": 1
+          },
+          "combined_components": 1
+        },
+        "checks": {
+          "scale_and_units": true,
+          "finite_coordinates": true,
+          "face_node_ids_in_range": true,
+          "adjacency_ids_in_range": true,
+          "cell_region_types_exact": true,
+          "distinct_face_node_ids": true,
+          "fixed_face_types_match_node_counts": true,
+          "surface_names_exact": true,
+          "two_interior_zones": true,
+          "surface_types_exact": true,
+          "surface_geometry": true,
+          "exterior_one_sided_and_correct_region": true,
+          "interior_same_region_two_cells": true,
+          "one_interior_zone_per_region": true,
+          "interface_two_distinct_cross_region_cells": true,
+          "no_other_cross_region_faces": true,
+          "cell_region_bounds": true,
+          "interface_nodes_shared_by_both_regions": true,
+          "no_duplicate_interface_coordinates": true,
+          "all_interface_plane_nodes_shared": true,
+          "each_region_one_component": true,
+          "combined_one_component": true
+        },
+        "passed": true,
+        "limitations": [
+          "Observed single shared face schema only; shadow pairs are unsupported.",
+          "Bounds do not establish individual cell volumes, mesh quality, solver reopen, convergence or physical validity."
+        ]
+      },
+      "source_files": {
+        "mesh.msh.h5": "e907d49cf35e06466f3f224c5e67999dbeda122973074d6d42ef87b2d46a5c2b",
+        "workflow.py": "b0f15942ed20de1b539d907b5abf1af9d00323fb27e8d9d2829487575f183de0",
+        "config.json": "f1b1678bd6fab630f98016ac468c3fc61abbe377618db8463cc219738eee6e67",
+        "criteria.json": "99a0c671100e73fdfe43abfcf3aced56ba655f38f1b63ce0668dde67578db8b4",
+        "generation.trn": "46ba66586ff9d4b490ada7e8ba0ca704b0772b3c3a1ea03b4e6a16586d79964d",
+        "reopen.trn": "5039ea6be24bd44760a87cc951105461eff9178cba9ecce364411def23770e6b",
+        "tasks.json": "bd220bd8feaf682e42a80e705718d52d4478cefbd12edacd50712eab9a1a7f3b"
+      }
+    }
+  ],
+  "verification_note": "Final parser and inspectors re-applied to unchanged saved meshes and logs; original run evidence not overwritten."
+}

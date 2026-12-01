@@ -1,0 +1,137 @@
+{
+  "date": "2026-11-26",
+  "milestone": "AM-03",
+  "status": "passed",
+  "scope": "Fixed planar 40 x 10 x 10 mm public CAD with end-mesh rediscretization; hexcore hybrid mesh qualification only, no CFD physics claims.",
+  "run": "runs/am03-generation-20261126/acceptance-native-cad-04",
+  "mesh": {
+    "path": "runs/am03-generation-20261126/acceptance-native-cad-04/mesh/final.msh.h5",
+    "bytes": 3411355,
+    "sha256": "401d03f4137a6a8edf6adee2f20f6e66d5324a94ce1019b57107c285984cfdc1"
+  },
+  "cad": {
+    "path": "runs/native-cad-layers-api-20261125/trial-02/cad/single_duct.scdoc",
+    "sha256": "1fa17c6778de28e38e8f67cf8d655532b2a989c4d8e3db29499e73dbf3ae5727"
+  },
+  "metrics": {
+    "cells": 137196,
+    "cell_zones": 1,
+    "minimum_orthogonal_quality": 0.111383,
+    "maximum_aspect_ratio": 21.5854,
+    "minimum_volume_m3": 2.731906e-12,
+    "total_volume_m3": 4e-06,
+    "mesh_check_completed": true
+  },
+  "structure_counts": {
+    "nodes": 59184,
+    "faces": 328573,
+    "cells": 137196,
+    "interior_faces": 311071,
+    "stored_nodes": 59184,
+    "used_face_nodes": 59184,
+    "unused_stored_nodes": 0,
+    "encoded_cell_types": {
+      "2": 71808,
+      "4": 14896,
+      "6": 45420,
+      "7": 5072
+    },
+    "cell_types": {
+      "2": 71808,
+      "4": 14896,
+      "6": 45420,
+      "7": 5072
+    }
+  },
+  "cell_components": 1,
+  "wall_statuses": {
+    "wall_ymin": {
+      "satisfied": 3792,
+      "violated": 0,
+      "unknown": 0
+    },
+    "wall_ymax": {
+      "satisfied": 3776,
+      "violated": 0,
+      "unknown": 0
+    },
+    "wall_zmin": {
+      "satisfied": 3794,
+      "violated": 0,
+      "unknown": 0
+    },
+    "wall_zmax": {
+      "satisfied": 3778,
+      "violated": 0,
+      "unknown": 0
+    }
+  },
+  "height_contract": {
+    "first_height_m": 0.0001,
+    "growth_rate": 1.2,
+    "total_height_m": 0.000364,
+    "relative_tolerance": 0.05
+  },
+  "incidence": {
+    "status": "passed",
+    "scope": "native affine layer lineage and final wedge, base wall, and shared cap incidence",
+    "face_incidence": {
+      "shared_layer_internal_faces": 98170,
+      "base_wall_owner_faces": 15140,
+      "unique_final_faces_and_exact_owner_pairs": true
+    },
+    "verifier_sha256": "c0bace0dbe387a18746952c9293f4a0f0a428e9b38c810c13fbdd831333455d6",
+    "preserved_native_wedges": 45420,
+    "preserved_wall_faces": 15140,
+    "shared_third_caps": 15140,
+    "all_caps_have_regenerated_core_neighbor": true,
+    "source_mesh_sha256": "6c2b5bb15ea21d3f8e83777f3aaf34ae3a523fa6cfb4d17eaca03bbaa5184bc3",
+    "shell_sha256": "f2663ba05e418460094a7cd9d08cd51479d64d7bd6b03bb1f02c9d792e82f01d",
+    "lineage_sha256": "d6bed54218f03dc1a16a7db75fe2140c210c3299b3d211916fa0dd227402471b",
+    "final_mesh_sha256": "401d03f4137a6a8edf6adee2f20f6e66d5324a94ce1019b57107c285984cfdc1",
+    "maximum_node_displacement_m": 0.0,
+    "unchanged_base_wall": true,
+    "graph_verified_by_inspector": true
+  },
+  "gates": {
+    "structure": true,
+    "walls": true,
+    "hexahedra": true,
+    "cell_count": true,
+    "total_volume": true,
+    "raw_orthogonal_quality": true,
+    "final_orthogonal_quality": true,
+    "exact_shell_paths": true
+  },
+  "source_freeze_verified": true,
+  "final_save_notices": [],
+  "final_reopen_notices": [],
+  "tests": "197 passed, 34 subtests passed",
+  "skill_validator": "passed",
+  "evidence_files": {
+    "result.json": {
+      "path": "runs/am03-generation-20261126/acceptance-native-cad-04/result.json",
+      "sha256": "055a23cf1cc4c16abf8f1ec6041e248dc09f14e7dae26d68e5093a119e182d91"
+    },
+    "independent-structure.json": {
+      "path": "runs/am03-generation-20261126/acceptance-native-cad-04/independent-structure.json",
+      "sha256": "e603f20cfa2278d9b9f7d37f668dabd130ee6cdcc2ace24d0537dd36a7822f2b"
+    },
+    "independent-layers.json": {
+      "path": "runs/am03-generation-20261126/acceptance-native-cad-04/independent-layers.json",
+      "sha256": "79f14e3e208418fb321be19e718bbc0e6fef6531624511a57ff7e2ab555e091e"
+    },
+    "independent-lineage.json": {
+      "path": "runs/am03-generation-20261126/acceptance-native-cad-04/independent-lineage.json",
+      "sha256": "5fcac0895c7324c81d2c113b4f22b22197b6ee21f586eb383ebf5997a6b983a0"
+    },
+    "source-hashes-before.json": {
+      "path": "runs/am03-generation-20261126/acceptance-native-cad-04/source-hashes-before.json",
+      "sha256": "697e443c02ececcaa00782b95684b378579b6a2f5ea121e0d49602e142334441"
+    },
+    "source-hashes-after.json": {
+      "path": "runs/am03-generation-20261126/acceptance-native-cad-04/source-hashes-after.json",
+      "sha256": "697e443c02ececcaa00782b95684b378579b6a2f5ea121e0d49602e142334441"
+    }
+  }
+}

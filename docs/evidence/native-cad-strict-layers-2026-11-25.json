@@ -1,0 +1,154 @@
+{
+  "status": "failed",
+  "date": "2026-11-25",
+  "scope": "public native single-fluid 40x10x10 mm duct; no coordinate repair",
+  "first_failed_gate": "quality_and_volume",
+  "stages": {
+    "setup": {
+      "status": "passed"
+    },
+    "cad_build": {
+      "status": "passed"
+    },
+    "cad_reopen": {
+      "status": "passed"
+    },
+    "native_generation": {
+      "status": "passed"
+    },
+    "surface_geometry": {
+      "status": "passed"
+    },
+    "final_preflight": {
+      "status": "passed"
+    },
+    "fresh_solver_reopen": {
+      "status": "passed"
+    },
+    "mesh_structure": {
+      "status": "passed"
+    },
+    "quality_and_volume": {
+      "status": "failed",
+      "error": "ValueError: Mesh count, hexcore, quality or volume rejected"
+    }
+  },
+  "artifacts": {
+    "cad/single_duct.scdoc": {
+      "path": "runs/native-cad-layers-api-20261125/trial-02/cad/single_duct.scdoc",
+      "bytes": 25010,
+      "sha256": "1fa17c6778de28e38e8f67cf8d655532b2a989c4d8e3db29499e73dbf3ae5727"
+    },
+    "cad-surface.msh.h5": {
+      "path": "runs/native-cad-layers-api-20261125/trial-02/cad-surface.msh.h5",
+      "bytes": 528487,
+      "sha256": "f763b202452d2a9125213762e47cb838f74fc85df5d773af8042a4b5c2fde038"
+    },
+    "mesh.msh.h5": {
+      "path": "runs/native-cad-layers-api-20261125/trial-02/mesh.msh.h5",
+      "bytes": 5103962,
+      "sha256": "8ef1ce3a10f242dbfacef5365569c7c9b4c9ca82fbc0328d3dd8e80d1e13b84b"
+    }
+  },
+  "metrics": {
+    "cells": 186168,
+    "cell_zones": 1,
+    "minimum_orthogonal_quality": 0.0401797,
+    "maximum_aspect_ratio": 58.3411,
+    "minimum_volume_m3": 2.480595e-13,
+    "total_volume_m3": 4e-06,
+    "mesh_check_completed": true,
+    "native_skewness": "unmeasured"
+  },
+  "counts": {
+    "stored_nodes": 79051,
+    "used_face_nodes": 78575,
+    "unused_stored_nodes": 476,
+    "faces": 442185,
+    "boundary_faces": 17210,
+    "interior_faces": 424975,
+    "cells": 186168,
+    "encoded_cell_types": {
+      "2": 111016,
+      "4": 19677,
+      "6": 45420,
+      "7": 10055
+    }
+  },
+  "connectivity": {
+    "out_of_range_faces": 0,
+    "connected_components": 1,
+    "isolated_cells": 0
+  },
+  "quality_and_volume_checks": {
+    "topology": true,
+    "cell_limit": true,
+    "cell_count_agrees": true,
+    "encoded_hexahedra_present": true,
+    "quality": false,
+    "positive_volume": true,
+    "physical_volume": true
+  },
+  "layer_diagnostic": {
+    "status": "diagnostic_only_quality_rejected",
+    "source": {
+      "path": "runs/native-cad-layers-api-20261125/trial-02/mesh.msh.h5",
+      "bytes": 5103962,
+      "sha256": "8ef1ce3a10f242dbfacef5365569c7c9b4c9ca82fbc0328d3dd8e80d1e13b84b"
+    },
+    "wall_coverage_passed": true,
+    "strict_paths_passed": false,
+    "walls": {
+      "wall_zmin": {
+        "satisfied": 3139,
+        "violated": 643,
+        "unknown": 12
+      },
+      "wall_zmax": {
+        "satisfied": 3134,
+        "violated": 627,
+        "unknown": 17
+      },
+      "wall_ymin": {
+        "satisfied": 3150,
+        "violated": 628,
+        "unknown": 14
+      },
+      "wall_ymax": {
+        "satisfied": 3136,
+        "violated": 629,
+        "unknown": 11
+      }
+    },
+    "layer_parent": {
+      "State": "Up-to-date",
+      "Errors": null,
+      "Arguments": {
+        "AddChild": "yes",
+        "BLControlName": "duct_layers",
+        "FaceScope": {
+          "GrowOn": "only-walls",
+          "RegionsType": "fluid-regions"
+        },
+        "FirstHeight": 0.1,
+        "NumberOfLayers": 3,
+        "OffsetMethodType": "uniform",
+        "Rate": 1.2
+      },
+      "TaskList": [
+        "TaskObject12"
+      ],
+      "InactiveTaskList": null
+    }
+  },
+  "source_unchanged": true,
+  "tests": "134 tests passed; see local tests-final.txt",
+  "api": {
+    "successes": 5,
+    "failed_requests": 1,
+    "successful_total_tokens": 161059,
+    "total_cost_usd": null,
+    "note": "Incomplete price support; final diagnosis request failed with APIConnectionError"
+  },
+  "accepted": false
+}

@@ -1,0 +1,5015 @@
+{
+  "date": "2026-10-31",
+  "scope": "public V221 native fixture and strict layer-height rejection",
+  "native_cad": {
+    "result": {
+      "status": "validated",
+      "scope": "public native two-body fixture; no general CAD or CFD claim",
+      "cad": {
+        "path": "runs/native-cad-end-to-end/cad/fluid_plate.scdoc",
+        "bytes": 38708,
+        "sha256": "a7950c60d3b1c05fb19c501e8b43a220c0db08c07d512f39c1af02ddcff68135"
+      },
+      "mesh": {
+        "path": "runs/native-cad-end-to-end/mesh.msh.h5",
+        "bytes": 1768845,
+        "sha256": "4f661e7919dcd0a608bc7e7a1334287603184c74da702f62f2fc3e3cac3aebec"
+      },
+      "cad_checks": {
+        "native_build": true,
+        "independent_native_reopen": true,
+        "two_body_geometry_contract": true,
+        "eleven_named_selections": true
+      },
+      "checks": {
+        "topology": true,
+        "cell_limit": true,
+        "cell_count_agrees": true,
+        "two_cell_zones": true,
+        "quality": true,
+        "positive_volume": true,
+        "physical_total_volume": true,
+        "encoded_hexahedra_present": true,
+        "output_name_contract": true,
+        "region_name_type_contract": true,
+        "source_unchanged": true
+      },
+      "metrics": {
+        "cells": 9238,
+        "cell_zones": 2,
+        "minimum_orthogonal_quality": 0.434104,
+        "maximum_aspect_ratio": 5.19775,
+        "minimum_volume_m3": 4.970322e-11,
+        "total_volume_m3": 4.8e-06,
+        "mesh_check_completed": true
+      },
+      "interfaces": {
+        "zone": "fluid_solid_interface",
+        "faces": 536,
+        "cross_region_faces": 536,
+        "shared_node_count": 1074,
+        "per_region_components": {
+          "fluid": 1,
+          "solid": 1
+        },
+        "combined_components": 1
+      },
+      "elapsed_seconds": 101.03100000001723
+    },
+    "criteria": {
+      "cell_limit_exclusive": 1000000,
+      "minimum_orthogonal_quality": 0.1,
+      "total_volume_m3": 4.8e-06,
+      "volume_relative_tolerance": 1e-06,
+      "native_bodies": 2,
+      "named_selections": [
+        "fluid_solid_interface",
+        "fluid_ymax",
+        "fluid_zmax",
+        "fluid_zmin",
+        "inlet",
+        "outlet",
+        "solid_xmax",
+        "solid_xmin",
+        "solid_ymin",
+        "solid_zmax",
+        "solid_zmin"
+      ],
+      "force_share_tolerance_m": 1e-06,
+      "exact_mesh_names": true,
+      "shared_interface_area_m2": 0.0004,
+      "layers": 0
+    },
+    "build": {
+      "force_share_tolerance_m": 1e-06,
+      "mesh_conformity": "not_tested",
+      "model": "runs/native-cad-end-to-end/cad/fluid_plate.scdoc",
+      "phase": "build",
+      "snapshot": {
+        "bodies": {
+          "fluid": {
+            "bbox_mm": [
+              0.0,
+              0.0,
+              0.0,
+              40.0,
+              10.0,
+              10.0
+            ],
+            "face_count": 6,
+            "volume_mm3": 4000.0000000000005
+          },
+          "solid": {
+            "bbox_mm": [
+              0.0,
+              -2.0,
+              0.0,
+              40.0,
+              0.0,
+              10.0
+            ],
+            "face_count": 6,
+            "volume_mm3": 800.0000000000001
+          }
+        },
+        "groups": {
+          "fluid_solid_interface": {
+            "count": 2,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                40.0,
+                0.0,
+                10.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                40.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "fluid_ymax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                10.0,
+                0.0,
+                40.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "fluid_zmax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                10.0,
+                40.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "fluid_zmin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                40.0,
+                10.0,
+                0.0
+              ]
+            ]
+          },
+          "inlet": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "outlet": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                40.0,
+                0.0,
+                0.0,
+                40.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_xmax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                40.0,
+                -2.0,
+                0.0,
+                40.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_xmin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_ymin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                0.0,
+                40.0,
+                -2.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_zmax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                10.0,
+                40.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_zmin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                0.0,
+                40.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      "status": "passed"
+    },
+    "independent_reopen": {
+      "force_share_tolerance_m": 1e-06,
+      "mesh_conformity": "not_tested",
+      "model": "runs/native-cad-end-to-end/cad/fluid_plate.scdoc",
+      "phase": "independent_reopen",
+      "snapshot": {
+        "bodies": {
+          "fluid": {
+            "bbox_mm": [
+              0.0,
+              0.0,
+              0.0,
+              40.0,
+              10.0,
+              10.0
+            ],
+            "face_count": 6,
+            "volume_mm3": 4000.0000000000005
+          },
+          "solid": {
+            "bbox_mm": [
+              0.0,
+              -2.0,
+              0.0,
+              40.0,
+              0.0,
+              10.0
+            ],
+            "face_count": 6,
+            "volume_mm3": 800.0000000000001
+          }
+        },
+        "groups": {
+          "fluid_solid_interface": {
+            "count": 2,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                40.0,
+                0.0,
+                10.0
+              ],
+              [
+                0.0,
+                0.0,
+                0.0,
+                40.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "fluid_ymax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                10.0,
+                0.0,
+                40.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "fluid_zmax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                10.0,
+                40.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "fluid_zmin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                40.0,
+                10.0,
+                0.0
+              ]
+            ]
+          },
+          "inlet": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                0.0,
+                0.0,
+                0.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "outlet": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                40.0,
+                0.0,
+                0.0,
+                40.0,
+                10.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_xmax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                40.0,
+                -2.0,
+                0.0,
+                40.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_xmin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                0.0,
+                0.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_ymin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                0.0,
+                40.0,
+                -2.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_zmax": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                10.0,
+                40.0,
+                0.0,
+                10.0
+              ]
+            ]
+          },
+          "solid_zmin": {
+            "count": 1,
+            "face_bbox_mm": [
+              [
+                0.0,
+                -2.0,
+                0.0,
+                40.0,
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        }
+      },
+      "status": "passed"
+    },
+    "topology": {
+      "scope": "V221 synthetic CHT HDF5 structural and geometry inspection only",
+      "source": {
+        "path": "runs/native-cad-end-to-end/mesh.msh.h5",
+        "bytes": 1768845,
+        "sha256": "4f661e7919dcd0a608bc7e7a1334287603184c74da702f62f2fc3e3cac3aebec"
+      },
+      "units": {
+        "stored": "mm",
+        "meshing_to_solver_scale": 0.001,
+        "output": "m"
+      },
+      "counts": {
+        "nodes": 39865,
+        "used_face_nodes": 36697,
+        "faces": 50811,
+        "cells": 9238,
+        "surface_zones": 11,
+        "interior_zones": 2,
+        "encoded_cell_types": {
+          "4": 1538,
+          "7": 7700
+        }
+      },
+      "cell_type_labels": {
+        "2": "tetrahedron",
+        "4": "hexahedron",
+        "5": "pyramid",
+        "6": "wedge",
+        "7": "polyhedron"
+      },
+      "cell_regions": [
+        {
+          "zone_id": 73,
+          "name": "fluid",
+          "first": 1,
+          "last": 7490,
+          "type": "fluid",
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.04000000000000001,
+              0.01,
+              0.010000000000000002
+            ]
+          ]
+        },
+        {
+          "zone_id": 121,
+          "name": "solid",
+          "first": 7491,
+          "last": 9238,
+          "type": "solid",
+          "bounds_m": [
+            [
+              0.0,
+              -0.002,
+              0.0
+            ],
+            [
+              0.04000000000000001,
+              0.0,
+              0.010000000000000002
+            ]
+          ]
+        }
+      ],
+      "surfaces": {
+        "solid_xmin": {
+          "name": "solid_xmin",
+          "zone_id": 66,
+          "zone_type": 3,
+          "face_count": 36,
+          "bounds_m": [
+            [
+              0.0,
+              -0.002,
+              0.0
+            ],
+            [
+              0.0,
+              0.0,
+              0.01
+            ]
+          ],
+          "area_m2": 1.9999999999999998e-05,
+          "geometry_matches": true
+        },
+        "solid_xmax": {
+          "name": "solid_xmax",
+          "zone_id": 65,
+          "zone_type": 3,
+          "face_count": 36,
+          "bounds_m": [
+            [
+              0.04,
+              -0.002,
+              0.0
+            ],
+            [
+              0.04000000000000001,
+              0.0,
+              0.01
+            ]
+          ],
+          "area_m2": 1.9999999999999998e-05,
+          "geometry_matches": true
+        },
+        "outlet": {
+          "name": "outlet",
+          "zone_id": 64,
+          "zone_type": 5,
+          "face_count": 144,
+          "bounds_m": [
+            [
+              0.04,
+              0.0,
+              0.0
+            ],
+            [
+              0.04000000000000001,
+              0.01,
+              0.01
+            ]
+          ],
+          "area_m2": 9.999999999999999e-05,
+          "geometry_matches": true
+        },
+        "inlet": {
+          "name": "inlet",
+          "zone_id": 63,
+          "zone_type": 10,
+          "face_count": 143,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.01,
+              0.01
+            ]
+          ],
+          "area_m2": 9.999999999999999e-05,
+          "geometry_matches": true
+        },
+        "fluid_zmin": {
+          "name": "fluid_zmin",
+          "zone_id": 62,
+          "zone_type": 3,
+          "face_count": 534,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.04,
+              0.01,
+              0.0
+            ]
+          ],
+          "area_m2": 0.00039999999999999996,
+          "geometry_matches": true
+        },
+        "fluid_zmax": {
+          "name": "fluid_zmax",
+          "zone_id": 61,
+          "zone_type": 3,
+          "face_count": 538,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.009999999999999998
+            ],
+            [
+              0.04,
+              0.01,
+              0.010000000000000002
+            ]
+          ],
+          "area_m2": 0.00039999999999999996,
+          "geometry_matches": true
+        },
+        "fluid_ymax": {
+          "name": "fluid_ymax",
+          "zone_id": 60,
+          "zone_type": 3,
+          "face_count": 533,
+          "bounds_m": [
+            [
+              0.0,
+              0.01,
+              0.0
+            ],
+            [
+              0.04,
+              0.01,
+              0.01
+            ]
+          ],
+          "area_m2": 0.00039999999999999996,
+          "geometry_matches": true
+        },
+        "fluid_solid_interface": {
+          "name": "fluid_solid_interface",
+          "zone_id": 59,
+          "zone_type": 3,
+          "face_count": 536,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.04000000000000001,
+              0.0,
+              0.010000000000000002
+            ]
+          ],
+          "area_m2": 0.00040000000000000013,
+          "geometry_matches": true
+        },
+        "solid_zmin": {
+          "name": "solid_zmin",
+          "zone_id": 58,
+          "zone_type": 3,
+          "face_count": 124,
+          "bounds_m": [
+            [
+              0.0,
+              -0.002,
+              0.0
+            ],
+            [
+              0.04,
+              0.0,
+              0.0
+            ]
+          ],
+          "area_m2": 7.999999999999999e-05,
+          "geometry_matches": true
+        },
+        "solid_zmax": {
+          "name": "solid_zmax",
+          "zone_id": 57,
+          "zone_type": 3,
+          "face_count": 124,
+          "bounds_m": [
+            [
+              0.0,
+              -0.002,
+              0.009999999999999998
+            ],
+            [
+              0.04,
+              0.0,
+              0.010000000000000002
+            ]
+          ],
+          "area_m2": 7.999999999999999e-05,
+          "geometry_matches": true
+        },
+        "solid_ymin": {
+          "name": "solid_ymin",
+          "zone_id": 56,
+          "zone_type": 3,
+          "face_count": 536,
+          "bounds_m": [
+            [
+              0.0,
+              -0.002,
+              0.0
+            ],
+            [
+              0.04,
+              -0.002,
+              0.01
+            ]
+          ],
+          "area_m2": 0.0004000000000000001,
+          "geometry_matches": true
+        }
+      },
+      "interfaces": {
+        "zone": "fluid_solid_interface",
+        "faces": 536,
+        "cross_region_faces": 536,
+        "shared_node_count": 1074,
+        "per_region_components": {
+          "fluid": 1,
+          "solid": 1
+        },
+        "combined_components": 1
+      },
+      "checks": {
+        "scale_and_units": true,
+        "finite_coordinates": true,
+        "face_node_ids_in_range": true,
+        "adjacency_ids_in_range": true,
+        "cell_region_types_exact": true,
+        "distinct_face_node_ids": true,
+        "fixed_face_types_match_node_counts": true,
+        "surface_names_exact": true,
+        "two_interior_zones": true,
+        "surface_types_exact": true,
+        "surface_geometry": true,
+        "exterior_one_sided_and_correct_region": true,
+        "interior_same_region_two_cells": true,
+        "one_interior_zone_per_region": true,
+        "interface_two_distinct_cross_region_cells": true,
+        "no_other_cross_region_faces": true,
+        "cell_region_bounds": true,
+        "interface_nodes_shared_by_both_regions": true,
+        "no_duplicate_interface_coordinates": true,
+        "all_interface_plane_nodes_shared": true,
+        "each_region_one_component": true,
+        "combined_one_component": true
+      },
+      "passed": true,
+      "limitations": [
+        "Observed single shared face schema only; shadow pairs are unsupported.",
+        "Bounds do not establish individual cell volumes, mesh quality, solver reopen, convergence or physical validity."
+      ]
+    },
+    "identity_revalidation": {
+      "sha256_before": "4f661e7919dcd0a608bc7e7a1334287603184c74da702f62f2fc3e3cac3aebec",
+      "sha256_after": "4f661e7919dcd0a608bc7e7a1334287603184c74da702f62f2fc3e3cac3aebec",
+      "matches_topology_source": true,
+      "metrics": {
+        "cells": 9238,
+        "cell_zones": 2,
+        "minimum_orthogonal_quality": 0.434104,
+        "maximum_aspect_ratio": 5.19775,
+        "minimum_volume_m3": 4.970322e-11,
+        "total_volume_m3": 4.8e-06,
+        "mesh_check_completed": true
+      },
+      "cad_source_unchanged": true
+    },
+    "artifact_hashes": {
+      "workflow.py": {
+        "sha256": "6566fe4a2c45fcd80e465e9c7319e8eb9a044d241167e1b505cf4fc0598a3864",
+        "bytes": 3350
+      },
+      "generate.jou": {
+        "sha256": "58dafa7c6968e08c161f4f00a72828ca54c509ec0516876b78257b799ff9ce92",
+        "bytes": 271
+      },
+      "reopen.jou": {
+        "sha256": "76ed20aec2371eae6298a31f1690bcf53e9df1dfdee5e5f2be2e4e0fdc846d71",
+        "bytes": 269
+      },
+      "generation.trn": {
+        "sha256": "5434352d26aeadeb561d240a594625acd9855999980c5d6073452df38a409a31",
+        "bytes": 18105
+      },
+      "reopen.trn": {
+        "sha256": "05151a021e92a2946cd04b2c61b63fe3d8255927d85f60273551fa006ec9ee2b",
+        "bytes": 6703
+      },
+      "generate-console.txt": {
+        "sha256": "bb8837777d2c10c7e165edfa9bd5b4925e6baae9f652cd85ee22a37222a3efbd",
+        "bytes": 19126
+      },
+      "reopen-console.txt": {
+        "sha256": "133d9204da42169cef41d41e22c007f7c1825105a8800bcd3d45b98147d4d733",
+        "bytes": 8228
+      },
+      "criteria.json": {
+        "sha256": "53ca3b80e1b65736104ade58ba6d8690d2ff10c84d88635c2bd6c8a3f0c697c1",
+        "bytes": 534
+      },
+      "config.json": {
+        "sha256": "08cdf9976b72c844c4bdfb8ccf448ebf19ffe6977a4d3fa74fd0f6e4ed40996e",
+        "bytes": 306
+      },
+      "tasks.json": {
+        "sha256": "36e3509856c0570d5cdd0553b94d118b649211ac983fd612a769d67fe3f55b92",
+        "bytes": 2410
+      },
+      "workflow-state.json": {
+        "sha256": "cf771530d1ec4319fb6d0bcd03ed70263960c5b9382656186d79115f7242b74a",
+        "bytes": 4730
+      },
+      "identity-reopen.jou": {
+        "sha256": "5d7a7e20a0b14d518836e3e8eb53fdee365e4f456f6779c957782291c263d0cc",
+        "bytes": 278
+      },
+      "identity-reopen-console.txt": {
+        "sha256": "fcdb1f243fb0e4c1da0561e63f6166342034112c6004ab6f1cb12e53c5c1d62c",
+        "bytes": 8257
+      },
+      "identity-reopen.trn": {
+        "sha256": "ef769a02f1f81e2e6e6c2a903627c9b02f9af346c6dc096a31648479bfaac41e",
+        "bytes": 6704
+      },
+      "identity-revalidation.json": {
+        "sha256": "21499629b757332ae5754e30277d3bcdfb2e88849940536ac5960a6f3bb9e901",
+        "bytes": 503
+      },
+      "topology.json": {
+        "sha256": "a9c94dc23ac6a2c2423cf20d6e656b82fd73032da5848298a0c747fe92a08a53",
+        "bytes": 7172
+      },
+      "result.json": {
+        "sha256": "a3b82d1b481ebabe58c19d5a4f12d2fbb1e12deb746b455ca6cc8393d6540ef3",
+        "bytes": 1634
+      },
+      "cad/build.py": {
+        "sha256": "80f6267fd87e27ecd0f632c01cd1e3c2cd37d94a157a005dfb8f4055f4304c1a",
+        "bytes": 6203
+      },
+      "cad/reopen.py": {
+        "sha256": "11b9f540a0115167f85b9733862751592ce7dca12e450e7266157b47d514042b",
+        "bytes": 4560
+      },
+      "cad/build-report.json": {
+        "sha256": "92d9396204d1ce530e4ea0750c3fd4a44f82f6123c4900c31204e6ec23932dda",
+        "bytes": 3511
+      },
+      "cad/reopen-report.json": {
+        "sha256": "b4eba0fb4dd8c1d8ead20a41d800ccc8ab0f0d0a5741981b4aa7671ad6c85bb9",
+        "bytes": 3524
+      }
+    }
+  },
+  "uniform_height_rejection": {
+    "result": {
+      "status": "failed",
+      "scope": "public single-fluid duct; no multi-region interface or CFD validation",
+      "mesh_path": "runs/uniform-height-contract-05/mesh.msh.h5",
+      "bytes": 7299120,
+      "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93",
+      "metrics": {
+        "cells": 68190,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.297518,
+        "maximum_aspect_ratio": 9.08589,
+        "minimum_volume_m3": 1.697325e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "checks": {
+        "topology": true,
+        "cell_limit": true,
+        "cell_count_agrees": true,
+        "encoded_hexahedra_present": true,
+        "quality": true,
+        "positive_volume": true,
+        "physical_volume": true
+      },
+      "elapsed_seconds": 65.5,
+      "boundary_layer_coverage": "partial identifiable stacks; unresolved faces retained",
+      "layer_inspection_file": "boundary-layers.json",
+      "layer_assessment": {
+        "status": "needs_review",
+        "all_faces_have_identifiable_stacks": false,
+        "reason": "Topology and a generation-start marker do not certify layer attribution or a prescribed height profile."
+      },
+      "height_contract_passed": false,
+      "failure_reason": "Measured boundary-layer heights violate the frozen contract"
+    },
+    "criteria": {
+      "cell_limit_exclusive": 1000000,
+      "minimum_orthogonal_quality": 0.1,
+      "positive_minimum_volume": true,
+      "expected_volume_m3": 4e-06,
+      "volume_relative_tolerance": 1e-06,
+      "connected_components": 1,
+      "requested_layers": 3,
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "layer_coverage_validation": "report identifiable stacks; inflation attribution/profile still needs_review even if all faces identifiable"
+    },
+    "topology": {
+      "scope": "Fluent 22.1 single-fluid 40x10x10 mm synthetic duct HDF5 structural and geometry inspection only",
+      "source": {
+        "path": "runs/uniform-height-contract-05/mesh.msh.h5",
+        "bytes": 7299120,
+        "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93"
+      },
+      "units": {
+        "stored": "mm",
+        "meshing_to_solver_scale": 0.001,
+        "output": "m"
+      },
+      "counts": {
+        "stored_nodes": 188347,
+        "used_face_nodes": 179485,
+        "unused_stored_nodes": 8862,
+        "faces": 303844,
+        "boundary_faces": 9346,
+        "interior_faces": 294498,
+        "cells": 68190,
+        "encoded_cell_types": {
+          "4": 18491,
+          "7": 49699
+        }
+      },
+      "cell_type_labels": {
+        "2": "tetrahedron",
+        "4": "hexahedron",
+        "5": "pyramid",
+        "6": "wedge",
+        "7": "polyhedron"
+      },
+      "used_node_bounds_m": [
+        [
+          0.0,
+          0.0,
+          0.0
+        ],
+        [
+          0.04,
+          0.010000000000000004,
+          0.010000000000000002
+        ]
+      ],
+      "boundaries": {
+        "wall_zmax": {
+          "zone_id": 7,
+          "zone_type": 3,
+          "face_type": 5,
+          "face_count": 1987,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.009999999999999998
+            ],
+            [
+              0.04,
+              0.010000000000000002,
+              0.010000000000000002
+            ]
+          ],
+          "area_m2": 0.0004000000000000003,
+          "plane_matches": true,
+          "bounds_match": true,
+          "area_matches": true
+        },
+        "wall_ymax": {
+          "zone_id": 5,
+          "zone_type": 3,
+          "face_type": 5,
+          "face_count": 1987,
+          "bounds_m": [
+            [
+              0.0,
+              0.009999999999999997,
+              0.0
+            ],
+            [
+              0.04,
+              0.010000000000000004,
+              0.010000000000000002
+            ]
+          ],
+          "area_m2": 0.0004,
+          "plane_matches": true,
+          "bounds_match": true,
+          "area_matches": true
+        },
+        "wall_ymin": {
+          "zone_id": 4,
+          "zone_type": 3,
+          "face_type": 5,
+          "face_count": 1996,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.04,
+              0.0,
+              0.010000000000000002
+            ]
+          ],
+          "area_m2": 0.00039999999999999953,
+          "plane_matches": true,
+          "bounds_match": true,
+          "area_matches": true
+        },
+        "wall_zmin": {
+          "zone_id": 6,
+          "zone_type": 3,
+          "face_type": 5,
+          "face_count": 1983,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.04,
+              0.010000000000000004,
+              0.0
+            ]
+          ],
+          "area_m2": 0.00040000000000000056,
+          "plane_matches": true,
+          "bounds_match": true,
+          "area_matches": true
+        },
+        "inlet": {
+          "zone_id": 2,
+          "zone_type": 10,
+          "face_type": 5,
+          "face_count": 701,
+          "bounds_m": [
+            [
+              0.0,
+              0.0,
+              0.0
+            ],
+            [
+              0.0,
+              0.01,
+              0.01
+            ]
+          ],
+          "area_m2": 0.00010000000000000007,
+          "plane_matches": true,
+          "bounds_match": true,
+          "area_matches": true
+        },
+        "outlet": {
+          "zone_id": 3,
+          "zone_type": 5,
+          "face_type": 5,
+          "face_count": 692,
+          "bounds_m": [
+            [
+              0.04,
+              0.0,
+              0.0
+            ],
+            [
+              0.04,
+              0.01,
+              0.01
+            ]
+          ],
+          "area_m2": 0.00010000000000000005,
+          "plane_matches": true,
+          "bounds_match": true,
+          "area_matches": true
+        }
+      },
+      "adjacency": {
+        "out_of_range_faces": 0,
+        "connected_components": 1,
+        "isolated_cells": 0
+      },
+      "checks": {
+        "finite_coordinates": true,
+        "face_node_ids_in_range": true,
+        "adjacency_ids_in_range": true,
+        "fixed_face_types_match_node_counts": true,
+        "boundary_names_exact": true,
+        "boundary_types_exact": true,
+        "one_interior_zone": true,
+        "boundary_one_sided": true,
+        "interior_two_distinct_cells": true,
+        "single_cell_component": true,
+        "no_isolated_cells": true,
+        "scale_and_units": true,
+        "used_node_bounds": true,
+        "boundary_planes_and_areas": true
+      },
+      "passed": true,
+      "limitations": [
+        "Does not establish cell quality, Fluent solver reopen, solver convergence, or physical validity."
+      ]
+    },
+    "boundary_layers": {
+      "scope": "V221 planar 40x10x10 mm duct: conservative wall-normal prism-like topology inspection",
+      "source": {
+        "path": "runs/uniform-height-contract-05/mesh.msh.h5",
+        "bytes": 7299120,
+        "sha256": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93"
+      },
+      "requested_layers": 3,
+      "walls": {
+        "wall_zmax": {
+          "wall_face_count": 1987,
+          "wall_area_m2": 0.00040000000000000024,
+          "identifiable_stack_face_count": 1983,
+          "identifiable_stack_face_fraction": 0.9979869149471565,
+          "identifiable_stack_area_fraction": 0.9980327177636964,
+          "face_count_by_identifiable_depth": {
+            "0": 0,
+            "1": 0,
+            "2": 4,
+            "3": 1983
+          },
+          "area_m2_by_identifiable_depth": {
+            "0": 0,
+            "1": 0,
+            "2": 7.869128945214288e-07,
+            "3": 0.0003992130871054788
+          },
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.963081117334133e-05,
+              "median": 9.848831162301661e-05,
+              "max": 9.999986643970029e-05
+            },
+            {
+              "min": 9.547529208782032e-05,
+              "median": 0.00011793833740334248,
+              "max": 0.00011999926524529775
+            },
+            {
+              "min": 0.00011457238089966383,
+              "median": 0.00014152325718469195,
+              "max": 0.00014399832002035367
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.125775612128877,
+              "median": 1.1991616756887151,
+              "max": 1.2038928036715204
+            },
+            {
+              "min": 1.185270456933578,
+              "median": 1.1997399400538198,
+              "max": 1.217430939894954
+            }
+          ],
+          "unresolved_face_count": 4,
+          "unresolved_face_examples": [
+            {
+              "face_id": 81,
+              "centroid_m": [
+                0.02176936643895883,
+                0.004746977206131328,
+                0.01
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 83,
+              "centroid_m": [
+                0.021733539296645014,
+                0.00527662124590286,
+                0.01
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 169,
+              "centroid_m": [
+                0.03958458718208014,
+                0.00041703000061009643,
+                0.01
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 293,
+              "centroid_m": [
+                0.03915537111994333,
+                0.0008519939318492758,
+                0.01
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            }
+          ],
+          "examples_truncated": false,
+          "termination_reasons": {
+            "no_unique_valid_prism_cap": 4
+          },
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1150,
+              "violated": 835,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00023963486677304355,
+              "violated": 0.0001600026367039109,
+              "unknown": 3.6249652304546503e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4298,
+              "layer_2_height": 4312,
+              "layer_3_height": 4292,
+              "total_height": 4289,
+              "layer_1_to_2_growth": 2,
+              "layer_2_to_3_growth": 2
+            },
+            "non_satisfied_face_examples": [
+              {
+                "face_id": 1,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "169519": [
+                    8.947420892002275e-05,
+                    0.00010574747350616115,
+                    0.00012481315951522534
+                  ],
+                  "173343": [
+                    8.709716407729641e-05,
+                    0.00010369831014509813,
+                    0.00012343780206564535
+                  ],
+                  "173344": [
+                    8.436855299468436e-05,
+                    0.00010026342096326399,
+                    0.00011911921476488903
+                  ],
+                  "173345": [
+                    8.71336196285738e-05,
+                    0.00010377484992162705,
+                    0.00012353762460957408
+                  ],
+                  "169517": [
+                    8.948541318595793e-05,
+                    0.0001057849205202896,
+                    0.00012486029316146653
+                  ]
+                }
+              },
+              {
+                "face_id": 2,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "169517": [
+                    8.948541318595793e-05,
+                    0.0001057849205202896,
+                    0.00012486029316146653
+                  ],
+                  "173345": [
+                    8.71336196285738e-05,
+                    0.00010377484992162705,
+                    0.00012353762460957408
+                  ],
+                  "173346": [
+                    8.446008334886748e-05,
+                    0.00010040013011091385,
+                    0.00011928030704799579
+                  ],
+                  "173347": [
+                    8.722578332095651e-05,
+                    0.0001039109458707884,
+                    0.00012371341562677704
+                  ],
+                  "169520": [
+                    8.953222357990093e-05,
+                    0.00010586629428083541,
+                    0.00012497223096254347
+                  ]
+                }
+              },
+              {
+                "face_id": 3,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "169530": [
+                    8.952841564434724e-05,
+                    0.00010576779241585135,
+                    0.00012483305341912283
+                  ],
+                  "173348": [
+                    8.712484875253966e-05,
+                    0.00010367351733573879,
+                    0.00012339987709183292
+                  ],
+                  "173349": [
+                    8.435698237024836e-05,
+                    0.00010017323445991357,
+                    0.000118988173981616
+                  ],
+                  "173350": [
+                    8.711316935529692e-05,
+                    0.00010368877650364199,
+                    0.00012342491603046547
+                  ],
+                  "169528": [
+                    8.949354726839678e-05,
+                    0.00010574840841669209,
+                    0.00012481327103860962
+                  ]
+                }
+              },
+              {
+                "face_id": 4,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "169528": [
+                    8.949354726839678e-05,
+                    0.00010574840841669209,
+                    0.00012481327103860962
+                  ],
+                  "173350": [
+                    8.711316935529692e-05,
+                    0.00010368877650364199,
+                    0.00012342491603046547
+                  ],
+                  "173351": [
+                    8.434822493614061e-05,
+                    0.00010019885423230741,
+                    0.00011902750272360998
+                  ],
+                  "173343": [
+                    8.709716407729641e-05,
+                    0.00010369831014509813,
+                    0.00012343780206564535
+                  ],
+                  "169519": [
+                    8.947420892002275e-05,
+                    0.00010574747350616115,
+                    0.00012481315951522534
+                  ]
+                }
+              },
+              {
+                "face_id": 5,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "169535": [
+                    8.956692163156026e-05,
+                    0.00010579964547586737,
+                    0.00012486679132448983
+                  ],
+                  "173353": [
+                    8.717825181120062e-05,
+                    0.00010372516181701187,
+                    0.00012346248177674303
+                  ],
+                  "173354": [
+                    8.438621785723452e-05,
+                    0.00010018205521369374,
+                    0.00011899444595637326
+                  ],
+                  "173348": [
+                    8.712484875253966e-05,
+                    0.00010367351733573879,
+                    0.00012339987709183292
+                  ],
+                  "169530": [
+                    8.952841564434724e-05,
+                    0.00010576779241585135,
+                    0.00012483305341912283
+                  ]
+                }
+              },
+              {
+                "face_id": 6,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "171425": [
+                    8.929974115139648e-05,
+                    0.00010560460847131199,
+                    0.00012469471888615358
+                  ],
+                  "173360": [
+                    8.704325026536938e-05,
+                    0.0001037041942531132,
+                    0.00012348895621538958
+                  ],
+                  "173361": [
+                    8.430422752193564e-05,
+                    0.00010025710063450884,
+                    0.00011915375502334624
+                  ],
+                  "173362": [
+                    8.690110246843165e-05,
+                    0.00010354184560498053,
+                    0.0001232953756949949
+                  ],
+                  "171423": [
+                    8.920039381823432e-05,
+                    0.00010549689785154491,
+                    0.00012457043345489444
+                  ]
+                }
+              },
+              {
+                "face_id": 7,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "171423": [
+                    8.920039381823432e-05,
+                    0.00010549689785154491,
+                    0.00012457043345489444
+                  ],
+                  "173362": [
+                    8.690110246843165e-05,
+                    0.00010354184560498053,
+                    0.0001232953756949949
+                  ],
+                  "173363": [
+                    8.415690624164439e-05,
+                    0.00010007675823984347,
+                    0.00011892992528655076
+                  ],
+                  "173357": [
+                    8.685926840849671e-05,
+                    0.00010347697202813845,
+                    0.00012319800075928124
+                  ],
+                  "171416": [
+                    8.919944514187983e-05,
+                    0.00010547912890689765,
+                    0.00012452985714836266
+                  ]
+                }
+              },
+              {
+                "face_id": 8,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "171438": [
+                    8.940020250180515e-05,
+                    0.0001057072858011987,
+                    0.00012479904088184314
+                  ],
+                  "173364": [
+                    8.70589277982281e-05,
+                    0.00010371218634002387,
+                    0.00012348824522437699
+                  ],
+                  "173365": [
+                    8.436092284527102e-05,
+                    0.00010030287825900201,
+                    0.00011918576729066065
+                  ],
+                  "173360": [
+                    8.704325026536938e-05,
+                    0.0001037041942531132,
+                    0.00012348895621538958
+                  ],
+                  "171425": [
+                    8.929974115139648e-05,
+                    0.00010560460847131199,
+                    0.00012469471888615358
+                  ]
+                }
+              },
+              {
+                "face_id": 9,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173366": [
+                    8.314729330661727e-05,
+                    9.967648728475414e-05,
+                    0.00011946897586210051
+                  ],
+                  "173363": [
+                    8.415690624164439e-05,
+                    0.00010007675823984347,
+                    0.00011892992528655076
+                  ],
+                  "173362": [
+                    8.690110246843165e-05,
+                    0.00010354184560498053,
+                    0.0001232953756949949
+                  ],
+                  "173361": [
+                    8.430422752193564e-05,
+                    0.00010025710063450884,
+                    0.00011915375502334624
+                  ],
+                  "173367": [
+                    8.338284410705499e-05,
+                    9.994408115777433e-05,
+                    0.00011976788688776094
+                  ],
+                  "173368": [
+                    8.47055131568894e-05,
+                    0.0001019247824954727,
+                    0.00012280624067708204
+                  ]
+                }
+              },
+              {
+                "face_id": 10,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173369": [
+                    8.348278513931572e-05,
+                    0.00010002901170840309,
+                    0.00011985678776491732
+                  ],
+                  "173346": [
+                    8.446008334886748e-05,
+                    0.00010040013011091385,
+                    0.00011928030704799579
+                  ],
+                  "173345": [
+                    8.71336196285738e-05,
+                    0.00010377484992162705,
+                    0.00012353762460957408
+                  ],
+                  "173344": [
+                    8.436855299468436e-05,
+                    0.00010026342096326399,
+                    0.00011911921476488903
+                  ],
+                  "173370": [
+                    8.331925993182096e-05,
+                    9.980145539400555e-05,
+                    0.00011960635813617476
+                  ],
+                  "173371": [
+                    8.484071963749812e-05,
+                    0.0001020109507162744,
+                    0.00012289018805845126
+                  ]
+                }
+              },
+              {
+                "face_id": 11,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173372": [
+                    8.32612878817092e-05,
+                    9.96771514533909e-05,
+                    0.00011946026792850582
+                  ],
+                  "173351": [
+                    8.434822493614061e-05,
+                    0.00010019885423230741,
+                    0.00011902750272360998
+                  ],
+                  "173350": [
+                    8.711316935529692e-05,
+                    0.00010368877650364199,
+                    0.00012342491603046547
+                  ],
+                  "173349": [
+                    8.435698237024836e-05,
+                    0.00010017323445991357,
+                    0.000118988173981616
+                  ],
+                  "173373": [
+                    8.323626440565925e-05,
+                    9.95944037413092e-05,
+                    0.0001193668829668846
+                  ],
+                  "173374": [
+                    8.462933537351641e-05,
+                    0.00010159084196495125,
+                    0.00012233561117211064
+                  ]
+                }
+              },
+              {
+                "face_id": 12,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173375": [
+                    8.470717409518776e-05,
+                    0.00010158695898870862,
+                    0.00012232163638483534
+                  ],
+                  "173376": [
+                    8.329959078207626e-05,
+                    9.96271508184772e-05,
+                    0.00011938815390005915
+                  ],
+                  "173354": [
+                    8.438621785723452e-05,
+                    0.00010018205521369374,
+                    0.00011899444595637326
+                  ],
+                  "173353": [
+                    8.717825181120062e-05,
+                    0.00010372516181701187,
+                    0.00012346248177674303
+                  ],
+                  "173352": [
+                    8.442124155796406e-05,
+                    0.00010021066951549848,
+                    0.00011902238615642442
+                  ],
+                  "173377": [
+                    8.331133881942648e-05,
+                    9.962674878608718e-05,
+                    0.00011939868040397421
+                  ]
+                }
+              },
+              {
+                "face_id": 13,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173378": [
+                    8.469036549988394e-05,
+                    0.00010175316724922272,
+                    0.0001225578519864299
+                  ],
+                  "173370": [
+                    8.331925993182096e-05,
+                    9.980145539400555e-05,
+                    0.00011960635813617476
+                  ],
+                  "173344": [
+                    8.436855299468436e-05,
+                    0.00010026342096326399,
+                    0.00011911921476488903
+                  ],
+                  "173343": [
+                    8.709716407729641e-05,
+                    0.00010369831014509813,
+                    0.00012343780206564535
+                  ],
+                  "173351": [
+                    8.434822493614061e-05,
+                    0.00010019885423230741,
+                    0.00011902750272360998
+                  ],
+                  "173372": [
+                    8.32612878817092e-05,
+                    9.96771514533909e-05,
+                    0.00011946026792850582
+                  ]
+                }
+              },
+              {
+                "face_id": 14,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173373": [
+                    8.323626440565925e-05,
+                    9.95944037413092e-05,
+                    0.0001193668829668846
+                  ],
+                  "173349": [
+                    8.435698237024836e-05,
+                    0.00010017323445991357,
+                    0.000118988173981616
+                  ],
+                  "173348": [
+                    8.712484875253966e-05,
+                    0.00010367351733573879,
+                    0.00012339987709183292
+                  ],
+                  "173354": [
+                    8.438621785723452e-05,
+                    0.00010018205521369374,
+                    0.00011899444595637326
+                  ],
+                  "173376": [
+                    8.329959078207626e-05,
+                    9.96271508184772e-05,
+                    0.00011938815390005915
+                  ],
+                  "173379": [
+                    8.464501619425552e-05,
+                    0.00010155069107995948,
+                    0.0001222884066175902
+                  ]
+                }
+              },
+              {
+                "face_id": 15,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173367": [
+                    8.338284410705499e-05,
+                    9.994408115777433e-05,
+                    0.00011976788688776094
+                  ],
+                  "173361": [
+                    8.430422752193564e-05,
+                    0.00010025710063450884,
+                    0.00011915375502334624
+                  ],
+                  "173360": [
+                    8.704325026536938e-05,
+                    0.0001037041942531132,
+                    0.00012348895621538958
+                  ],
+                  "173365": [
+                    8.436092284527102e-05,
+                    0.00010030287825900201,
+                    0.00011918576729066065
+                  ],
+                  "173382": [
+                    8.333976100669341e-05,
+                    9.99052618338523e-05,
+                    0.00011975455169558821
+                  ],
+                  "173383": [
+                    8.483004978183592e-05,
+                    0.00010206214513353365,
+                    0.00012295983865383102
+                  ]
+                }
+              },
+              {
+                "face_id": 16,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173384": [
+                    8.339158252906702e-05,
+                    9.995769505744684e-05,
+                    0.00011980197599005885
+                  ],
+                  "173385": [
+                    8.447585003655729e-05,
+                    0.00010043225286638334,
+                    0.00011931237349023342
+                  ],
+                  "173347": [
+                    8.722578332095651e-05,
+                    0.0001039109458707884,
+                    0.00012371341562677704
+                  ],
+                  "173346": [
+                    8.446008334886748e-05,
+                    0.00010040013011091385,
+                    0.00011928030704799579
+                  ],
+                  "173369": [
+                    8.348278513931572e-05,
+                    0.00010002901170840309,
+                    0.00011985678776491732
+                  ],
+                  "173386": [
+                    8.489006359379235e-05,
+                    0.00010210288776345798,
+                    0.0001229847314223268
+                  ]
+                }
+              },
+              {
+                "face_id": 17,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173387": [
+                    8.965847201694403e-05,
+                    0.00010783905514647786,
+                    0.00012981892773606882
+                  ],
+                  "173388": [
+                    8.769425026801739e-05,
+                    0.00010530379966161053,
+                    0.0001264728956823155
+                  ],
+                  "173368": [
+                    8.47055131568894e-05,
+                    0.0001019247824954727,
+                    0.00012280624067708204
+                  ],
+                  "173367": [
+                    8.338284410705499e-05,
+                    9.994408115777433e-05,
+                    0.00011976788688776094
+                  ],
+                  "173383": [
+                    8.483004978183592e-05,
+                    0.00010206214513353365,
+                    0.00012295983865383102
+                  ],
+                  "173389": [
+                    8.784620012680308e-05,
+                    0.00010545380723038164,
+                    0.0001266113216132781
+                  ]
+                }
+              },
+              {
+                "face_id": 18,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173390": [
+                    8.764439159558539e-05,
+                    0.00010483661932561388,
+                    0.00012591648342526011
+                  ],
+                  "173379": [
+                    8.464501619425552e-05,
+                    0.00010155069107995948,
+                    0.0001222884066175902
+                  ],
+                  "173376": [
+                    8.329959078207626e-05,
+                    9.96271508184772e-05,
+                    0.00011938815390005915
+                  ],
+                  "173375": [
+                    8.470717409518776e-05,
+                    0.00010158695898870862,
+                    0.00012232163638483534
+                  ],
+                  "173391": [
+                    8.770953186004217e-05,
+                    0.00010486181130492898,
+                    0.0001259429638012302
+                  ],
+                  "173392": [
+                    8.951632974423494e-05,
+                    0.00010713779179102705,
+                    0.00012896416781160193
+                  ]
+                }
+              },
+              {
+                "face_id": 19,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173393": [
+                    8.781979135353071e-05,
+                    0.00010536461684260492,
+                    0.00012655619665559968
+                  ],
+                  "173371": [
+                    8.484071963749812e-05,
+                    0.0001020109507162744,
+                    0.00012289018805845126
+                  ],
+                  "173370": [
+                    8.331925993182096e-05,
+                    9.980145539400555e-05,
+                    0.00011960635813617476
+                  ],
+                  "173378": [
+                    8.469036549988394e-05,
+                    0.00010175316724922272,
+                    0.0001225578519864299
+                  ],
+                  "173394": [
+                    8.768639735674995e-05,
+                    0.00010509402525394305,
+                    0.00012621412385401855
+                  ],
+                  "173395": [
+                    8.954198806919965e-05,
+                    0.00010753967176911627,
+                    0.00012947066037689685
+                  ]
+                }
+              },
+              {
+                "face_id": 20,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "173396": [
+                    8.944359291943212e-05,
+                    0.00010727815656942988,
+                    0.0001291504060415196
+                  ],
+                  "173394": [
+                    8.768639735674995e-05,
+                    0.00010509402525394305,
+                    0.00012621412385401855
+                  ],
+                  "173378": [
+                    8.469036549988394e-05,
+                    0.00010175316724922272,
+                    0.0001225578519864299
+                  ],
+                  "173372": [
+                    8.32612878817092e-05,
+                    9.96771514533909e-05,
+                    0.00011946026792850582
+                  ],
+                  "173374": [
+                    8.462933537351641e-05,
+                    0.00010159084196495125,
+                    0.00012233561117211064
+                  ],
+                  "173397": [
+                    8.758332692878137e-05,
+                    0.00010485962916772715,
+                    0.00012595405940437655
+                  ]
+                }
+              }
+            ],
+            "examples_truncated": true,
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymax": {
+          "wall_face_count": 1987,
+          "wall_area_m2": 0.0004000000000000001,
+          "identifiable_stack_face_count": 1985,
+          "identifiable_stack_face_fraction": 0.9989934574735783,
+          "identifiable_stack_area_fraction": 0.9989279358957928,
+          "face_count_by_identifiable_depth": {
+            "0": 0,
+            "1": 0,
+            "2": 2,
+            "3": 1985
+          },
+          "area_m2_by_identifiable_depth": {
+            "0": 0,
+            "1": 0,
+            "2": 4.2882564168292135e-07,
+            "3": 0.00039957117435831716
+          },
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.970119629740757e-05,
+              "median": 9.864010415437056e-05,
+              "max": 9.999974461779009e-05
+            },
+            {
+              "min": 9.547843674168575e-05,
+              "median": 0.00011806804653676992,
+              "max": 0.00011999885973503106
+            },
+            {
+              "min": 0.0001145418725698559,
+              "median": 0.00014146082391032315,
+              "max": 0.0001459415330785467
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1867035970697075,
+              "median": 1.1992080202842768,
+              "max": 1.2044717962615263
+            },
+            {
+              "min": 1.1854619797927175,
+              "median": 1.1997538145699602,
+              "max": 1.2162086644212304
+            }
+          ],
+          "unresolved_face_count": 2,
+          "unresolved_face_examples": [
+            {
+              "face_id": 3924,
+              "centroid_m": [
+                0.01825637335902324,
+                0.01,
+                0.00481398136622337
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 3936,
+              "centroid_m": [
+                0.017698941626687545,
+                0.01,
+                0.0048240953112025624
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            }
+          ],
+          "examples_truncated": false,
+          "termination_reasons": {
+            "no_unique_valid_prism_cap": 2
+          },
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1084,
+              "violated": 901,
+              "unknown": 2
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00022492567869664772,
+              "violated": 0.00017464549566166988,
+              "unknown": 4.2882564168292135e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4354,
+              "layer_2_height": 4480,
+              "layer_3_height": 4513,
+              "total_height": 4471,
+              "layer_2_to_3_growth": 3
+            },
+            "non_satisfied_face_examples": [
+              {
+                "face_id": 1988,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167549": [
+                    8.613347655613696e-05,
+                    0.00010192212730116869,
+                    0.0001204712073769338
+                  ],
+                  "171362": [
+                    8.393073674489542e-05,
+                    9.999899036244875e-05,
+                    0.00011910655876695361
+                  ],
+                  "171363": [
+                    8.186659108524313e-05,
+                    9.744995762545929e-05,
+                    0.00011602986170321586
+                  ],
+                  "171364": [
+                    8.491523859510512e-05,
+                    0.00010118770833548313,
+                    0.00012055412803462125
+                  ],
+                  "167545": [
+                    8.721934798394324e-05,
+                    0.00010324584613388699,
+                    0.0001220764336693457
+                  ]
+                }
+              },
+              {
+                "face_id": 1989,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167545": [
+                    8.721934798394324e-05,
+                    0.00010324584613388699,
+                    0.0001220764336693457
+                  ],
+                  "171364": [
+                    8.491523859510512e-05,
+                    0.00010118770833548313,
+                    0.00012055412803462125
+                  ],
+                  "171365": [
+                    8.281022697582095e-05,
+                    9.853970596327387e-05,
+                    0.00011727432339085457
+                  ],
+                  "171366": [
+                    8.568931660568081e-05,
+                    0.00010208453037733808,
+                    0.0001215833315594602
+                  ],
+                  "167560": [
+                    8.804058783495709e-05,
+                    0.00010417962043999217,
+                    0.0001231133027126078
+                  ]
+                }
+              },
+              {
+                "face_id": 1990,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167582": [
+                    8.855737030501708e-05,
+                    0.00010475149153950543,
+                    0.00012372379093827067
+                  ],
+                  "171367": [
+                    8.617279601999539e-05,
+                    0.00010263284069038196,
+                    0.00012219172403012644
+                  ],
+                  "171368": [
+                    8.379109437426681e-05,
+                    9.961756723464443e-05,
+                    0.00011841434156110477
+                  ],
+                  "171369": [
+                    8.646458496463193e-05,
+                    0.00010295742960388272,
+                    0.00012254486639823835
+                  ],
+                  "167580": [
+                    8.887366303617604e-05,
+                    0.0001050905820304468,
+                    0.0001240753650877998
+                  ]
+                }
+              },
+              {
+                "face_id": 1991,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167560": [
+                    8.804058783495709e-05,
+                    0.00010417962043999217,
+                    0.0001231133027126078
+                  ],
+                  "171366": [
+                    8.568931660568081e-05,
+                    0.00010208453037733808,
+                    0.0001215833315594602
+                  ],
+                  "171370": [
+                    8.342570596586198e-05,
+                    9.921426180130657e-05,
+                    0.00011798370575068912
+                  ],
+                  "171367": [
+                    8.617279601999539e-05,
+                    0.00010263284069038196,
+                    0.00012219172403012644
+                  ],
+                  "167582": [
+                    8.855737030501708e-05,
+                    0.00010475149153950543,
+                    0.00012372379093827067
+                  ]
+                }
+              },
+              {
+                "face_id": 1992,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167602": [
+                    8.983977718880591e-05,
+                    0.00010620748417680508,
+                    0.00012535983204270233
+                  ],
+                  "171371": [
+                    8.737719811623135e-05,
+                    0.00010406720873214897,
+                    0.0001238879304640162
+                  ],
+                  "171372": [
+                    8.452303017357325e-05,
+                    0.00010044592908104409,
+                    0.00011929081055105095
+                  ],
+                  "171373": [
+                    8.735949335601789e-05,
+                    0.00010404978398445737,
+                    0.00012386036428300648
+                  ],
+                  "167598": [
+                    8.983699040122743e-05,
+                    0.00010620692799032973,
+                    0.000125354239794543
+                  ]
+                }
+              },
+              {
+                "face_id": 1993,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167605": [
+                    8.973851437537629e-05,
+                    0.0001060842472291549,
+                    0.000125217836898419
+                  ],
+                  "171374": [
+                    8.727316907758062e-05,
+                    0.00010393239243986288,
+                    0.00012372169174840707
+                  ],
+                  "171375": [
+                    8.450704066616244e-05,
+                    0.00010042096434607212,
+                    0.00011926735359161535
+                  ],
+                  "171371": [
+                    8.737719811623135e-05,
+                    0.00010406720873214897,
+                    0.0001238879304640162
+                  ],
+                  "167602": [
+                    8.983977718880591e-05,
+                    0.00010620748417680508,
+                    0.00012535983204270233
+                  ]
+                }
+              },
+              {
+                "face_id": 1994,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167598": [
+                    8.983699040122743e-05,
+                    0.00010620692799032973,
+                    0.000125354239794543
+                  ],
+                  "171373": [
+                    8.735949335601789e-05,
+                    0.00010404978398445737,
+                    0.00012386036428300648
+                  ],
+                  "171376": [
+                    8.449423157359283e-05,
+                    0.00010041619497593718,
+                    0.00011925057698224106
+                  ],
+                  "171377": [
+                    8.732719775114174e-05,
+                    0.00010401495904390975,
+                    0.00012381602679097277
+                  ],
+                  "167626": [
+                    8.977826102758886e-05,
+                    0.00010613775151143215,
+                    0.0001252659977411339
+                  ]
+                }
+              },
+              {
+                "face_id": 1995,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167626": [
+                    8.977826102758886e-05,
+                    0.00010613775151143215,
+                    0.0001252659977411339
+                  ],
+                  "171377": [
+                    8.732719775114174e-05,
+                    0.00010401495904390975,
+                    0.00012381602679097277
+                  ],
+                  "171378": [
+                    8.443890433050723e-05,
+                    0.00010035555508399428,
+                    0.00011917775147286813
+                  ],
+                  "171379": [
+                    8.725327880504744e-05,
+                    0.00010392371691171284,
+                    0.00012369527166313649
+                  ],
+                  "167639": [
+                    8.971311738698376e-05,
+                    0.00010605800103786339,
+                    0.0001251637865571139
+                  ]
+                }
+              },
+              {
+                "face_id": 1996,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167639": [
+                    8.971311738698376e-05,
+                    0.00010605800103786339,
+                    0.0001251637865571139
+                  ],
+                  "171379": [
+                    8.725327880504744e-05,
+                    0.00010392371691171284,
+                    0.00012369527166313649
+                  ],
+                  "171380": [
+                    8.439243568826582e-05,
+                    0.00010030170191619066,
+                    0.00011911168869666901
+                  ],
+                  "171381": [
+                    8.723754496292244e-05,
+                    0.00010390455178992813,
+                    0.00012366900578846853
+                  ],
+                  "167662": [
+                    8.968591804346497e-05,
+                    0.00010602275683813979,
+                    0.0001251157629575672
+                  ]
+                }
+              },
+              {
+                "face_id": 1997,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167674": [
+                    8.909217989774496e-05,
+                    0.00010532305758334352,
+                    0.00012432027197641603
+                  ],
+                  "171382": [
+                    8.670111192663442e-05,
+                    0.00010322794160678474,
+                    0.00012285621365424639
+                  ],
+                  "171383": [
+                    8.411491708034194e-05,
+                    9.99579884011937e-05,
+                    0.00011875758351068307
+                  ],
+                  "171384": [
+                    8.688066616604866e-05,
+                    0.00010344078443466631,
+                    0.00012311169747991624
+                  ],
+                  "167672": [
+                    8.929950672564163e-05,
+                    0.00010555825823973727,
+                    0.0001245912649239008
+                  ]
+                }
+              },
+              {
+                "face_id": 1998,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167580": [
+                    8.887366303617604e-05,
+                    0.0001050905820304468,
+                    0.0001240753650877998
+                  ],
+                  "171369": [
+                    8.646458496463193e-05,
+                    0.00010295742960388272,
+                    0.00012254486639823835
+                  ],
+                  "171385": [
+                    8.399253285566385e-05,
+                    9.982972576858332e-05,
+                    0.00011862960136558437
+                  ],
+                  "171382": [
+                    8.670111192663442e-05,
+                    0.00010322794160678474,
+                    0.00012285621365424639
+                  ],
+                  "167674": [
+                    8.909217989774496e-05,
+                    0.00010532305758334352,
+                    0.00012432027197641603
+                  ]
+                }
+              },
+              {
+                "face_id": 1999,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167672": [
+                    8.929950672564163e-05,
+                    0.00010555825823973727,
+                    0.0001245912649239008
+                  ],
+                  "171384": [
+                    8.688066616604866e-05,
+                    0.00010344078443466631,
+                    0.00012311169747991624
+                  ],
+                  "171386": [
+                    8.426921655315354e-05,
+                    0.00010013536524627539,
+                    0.0001189533045346941
+                  ],
+                  "171387": [
+                    8.711886246256725e-05,
+                    0.00010373862670503414,
+                    0.00012348560650858945
+                  ],
+                  "167693": [
+                    8.953575652894535e-05,
+                    0.00010583986447929884,
+                    0.00012492793513779223
+                  ]
+                }
+              },
+              {
+                "face_id": 2000,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167693": [
+                    8.953575652894535e-05,
+                    0.00010583986447929884,
+                    0.00012492793513779223
+                  ],
+                  "171387": [
+                    8.711886246256725e-05,
+                    0.00010373862670503414,
+                    0.00012348560650858945
+                  ],
+                  "171388": [
+                    8.441579739626622e-05,
+                    0.00010031102221854174,
+                    0.00011914993741020223
+                  ],
+                  "171374": [
+                    8.727316907758062e-05,
+                    0.00010393239243986288,
+                    0.00012372169174840707
+                  ],
+                  "167605": [
+                    8.973851437537629e-05,
+                    0.0001060842472291549,
+                    0.000125217836898419
+                  ]
+                }
+              },
+              {
+                "face_id": 2001,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167662": [
+                    8.968591804346497e-05,
+                    0.00010602275683813979,
+                    0.0001251157629575672
+                  ],
+                  "171381": [
+                    8.723754496292244e-05,
+                    0.00010390455178992813,
+                    0.00012366900578846853
+                  ],
+                  "171389": [
+                    8.43809891832234e-05,
+                    0.00010028889822395574,
+                    0.0001190937868721445
+                  ],
+                  "171390": [
+                    8.726283199279178e-05,
+                    0.00010393426261439548,
+                    0.00012370137671844847
+                  ],
+                  "167722": [
+                    8.973639932139538e-05,
+                    0.00010608138162545612,
+                    0.00012518255653174055
+                  ]
+                }
+              },
+              {
+                "face_id": 2002,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167744": [
+                    8.98174194854575e-05,
+                    0.00010618059983608617,
+                    0.00012530373634079238
+                  ],
+                  "171391": [
+                    8.736482010036732e-05,
+                    0.00010406330897545085,
+                    0.0001238663977554625
+                  ],
+                  "171392": [
+                    8.452227033297309e-05,
+                    0.0001004596702153162,
+                    0.00011929453790494697
+                  ],
+                  "171393": [
+                    8.739687668230835e-05,
+                    0.00010410678945384048,
+                    0.00012392318102190727
+                  ],
+                  "167742": [
+                    8.985714313033966e-05,
+                    0.00010623452674616424,
+                    0.00012537494564454112
+                  ]
+                }
+              },
+              {
+                "face_id": 2003,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167722": [
+                    8.973639932139538e-05,
+                    0.00010608138162545612,
+                    0.00012518255653174055
+                  ],
+                  "171390": [
+                    8.726283199279178e-05,
+                    0.00010393426261439548,
+                    0.00012370137671844847
+                  ],
+                  "171394": [
+                    8.445201573591826e-05,
+                    0.0001003708331945314,
+                    0.00011918484262974337
+                  ],
+                  "171391": [
+                    8.736482010036732e-05,
+                    0.00010406330897545085,
+                    0.0001238663977554625
+                  ],
+                  "167744": [
+                    8.98174194854575e-05,
+                    0.00010618059983608617,
+                    0.00012530373634079238
+                  ]
+                }
+              },
+              {
+                "face_id": 2004,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167298": [
+                    8.458700530896042e-05,
+                    0.000100114507853407,
+                    0.00011837561711293756
+                  ],
+                  "167297": [
+                    8.122997859685149e-05,
+                    9.687616369366547e-05,
+                    0.00011555084522308669
+                  ],
+                  "171395": [
+                    8.059268761895048e-05,
+                    9.603389414723773e-05,
+                    0.00011445778541065155
+                  ],
+                  "171396": [
+                    8.345509429707153e-05,
+                    9.94636047067822e-05,
+                    0.00011851369724366276
+                  ],
+                  "167753": [
+                    8.506172117183838e-05,
+                    0.0001006378820862068,
+                    0.0001189397026713588
+                  ]
+                }
+              },
+              {
+                "face_id": 2005,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167753": [
+                    8.506172117183838e-05,
+                    0.0001006378820862068,
+                    0.0001189397026713588
+                  ],
+                  "171396": [
+                    8.345509429707153e-05,
+                    9.94636047067822e-05,
+                    0.00011851369724366276
+                  ],
+                  "171397": [
+                    8.092113904530074e-05,
+                    9.617958417561939e-05,
+                    0.00011431908673203983
+                  ],
+                  "171362": [
+                    8.393073674489542e-05,
+                    9.999899036244875e-05,
+                    0.00011910655876695361
+                  ],
+                  "167549": [
+                    8.613347655613696e-05,
+                    0.00010192212730116869,
+                    0.0001204712073769338
+                  ]
+                }
+              },
+              {
+                "face_id": 2006,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167768": [
+                    8.967588345050286e-05,
+                    0.00010605226880833381,
+                    0.00012519799885167895
+                  ],
+                  "171398": [
+                    8.73477953797757e-05,
+                    0.00010407052571767376,
+                    0.00012390621769148638
+                  ],
+                  "171399": [
+                    8.453102027732723e-05,
+                    0.00010050440018818246,
+                    0.00011939085168558711
+                  ],
+                  "171400": [
+                    8.724935013653366e-05,
+                    0.00010396810433747905,
+                    0.00012380546889902838
+                  ],
+                  "167766": [
+                    8.965653272598358e-05,
+                    0.00010604380936262044,
+                    0.0001252059073262434
+                  ]
+                }
+              },
+              {
+                "face_id": 2007,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167766": [
+                    8.965653272598358e-05,
+                    0.00010604380936262044,
+                    0.0001252059073262434
+                  ],
+                  "171400": [
+                    8.724935013653366e-05,
+                    0.00010396810433747905,
+                    0.00012380546889902838
+                  ],
+                  "171401": [
+                    8.443984165453118e-05,
+                    0.00010039287092813813,
+                    0.0001192513662029715
+                  ],
+                  "171402": [
+                    8.729941606857965e-05,
+                    0.00010403111353504343,
+                    0.00012388489635684063
+                  ],
+                  "167769": [
+                    8.976297383262409e-05,
+                    0.00010617158146094402,
+                    0.00012535846674904642
+                  ]
+                }
+              }
+            ],
+            "examples_truncated": true,
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_ymin": {
+          "wall_face_count": 1996,
+          "wall_area_m2": 0.0003999999999999996,
+          "identifiable_stack_face_count": 1986,
+          "identifiable_stack_face_fraction": 0.9949899799599199,
+          "identifiable_stack_area_fraction": 0.9959180490513931,
+          "face_count_by_identifiable_depth": {
+            "0": 2,
+            "1": 0,
+            "2": 8,
+            "3": 1986
+          },
+          "area_m2_by_identifiable_depth": {
+            "0": 1.5659415562890204e-07,
+            "1": 0,
+            "2": 1.4761862238138395e-06,
+            "3": 0.0003983672196205568
+          },
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.962973831502983e-05,
+              "median": 9.88278378985413e-05,
+              "max": 9.999973400389361e-05
+            },
+            {
+              "min": 9.541618290562661e-05,
+              "median": 0.00011837729476486973,
+              "max": 0.00011999887154460595
+            },
+            {
+              "min": 0.00011395068502531951,
+              "median": 0.00014178051833430564,
+              "max": 0.00014399766756189052
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.141564708971651,
+              "median": 1.1991926199541092,
+              "max": 1.2043290123335801
+            },
+            {
+              "min": 1.1822891526169883,
+              "median": 1.1997492831103207,
+              "max": 1.2059100385980543
+            }
+          ],
+          "unresolved_face_count": 10,
+          "unresolved_face_examples": [
+            {
+              "face_id": 4102,
+              "centroid_m": [
+                0.039482688222220265,
+                0.0,
+                0.009920496654153187
+              ],
+              "identifiable_depth": 0,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 4103,
+              "centroid_m": [
+                0.03899182388946786,
+                0.0,
+                0.009924145561235281
+              ],
+              "identifiable_depth": 0,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 4839,
+              "centroid_m": [
+                0.026764362883890527,
+                0.0,
+                0.0052786614969151805
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 4887,
+              "centroid_m": [
+                0.026761213836125213,
+                0.0,
+                0.004739742096281199
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 4889,
+              "centroid_m": [
+                0.027731387542198255,
+                0.0,
+                0.005278213704634871
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 4893,
+              "centroid_m": [
+                0.02773401393034843,
+                0.0,
+                0.004739599496599364
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 5912,
+              "centroid_m": [
+                0.015745189397290135,
+                0.0,
+                0.004735771897015678
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 5920,
+              "centroid_m": [
+                0.014764002950104018,
+                0.0,
+                0.004734316908581863
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 5922,
+              "centroid_m": [
+                0.01573965772271065,
+                0.0,
+                0.005280340900244304
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 5943,
+              "centroid_m": [
+                0.014766663396258333,
+                0.0,
+                0.005273193556581601
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            }
+          ],
+          "examples_truncated": false,
+          "termination_reasons": {
+            "no_unique_valid_prism_cap": 10
+          },
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1092,
+              "violated": 894,
+              "unknown": 10
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.0002255909307152488,
+              "violated": 0.00017277628890530831,
+              "unknown": 1.6327803794427415e-06
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4334,
+              "layer_2_height": 4464,
+              "layer_3_height": 4483,
+              "total_height": 4462,
+              "layer_1_to_2_growth": 2
+            },
+            "non_satisfied_face_examples": [
+              {
+                "face_id": 3975,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167541": [
+                    8.992550921349418e-05,
+                    0.00010631460451597581,
+                    0.00012546530014008136
+                  ],
+                  "169446": [
+                    8.744787134500914e-05,
+                    0.00010416857561104858,
+                    0.00012399635023853527
+                  ],
+                  "169447": [
+                    8.453223170827604e-05,
+                    0.000100469582381162,
+                    0.00011929952170280464
+                  ],
+                  "169448": [
+                    8.738908238902472e-05,
+                    0.00010409625812480766,
+                    0.00012390627272655658
+                  ],
+                  "167537": [
+                    8.987121781971838e-05,
+                    0.00010625080587977537,
+                    0.00012539105115729612
+                  ]
+                }
+              },
+              {
+                "face_id": 3976,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167544": [
+                    8.975618402206378e-05,
+                    0.00010611311429154887,
+                    0.00012522636687218184
+                  ],
+                  "169449": [
+                    8.731767343739461e-05,
+                    0.00010401098388903123,
+                    0.00012380491439712427
+                  ],
+                  "169450": [
+                    8.440721190756998e-05,
+                    0.00010032610282603088,
+                    0.00011913938707888624
+                  ],
+                  "169451": [
+                    8.722092496589586e-05,
+                    0.00010388962295937193,
+                    0.00012365039307974106
+                  ],
+                  "167542": [
+                    8.96635363823059e-05,
+                    0.00010600098412721062,
+                    0.00012509059005344627
+                  ]
+                }
+              },
+              {
+                "face_id": 3977,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167537": [
+                    8.987121781971838e-05,
+                    0.00010625080587977537,
+                    0.00012539105115729612
+                  ],
+                  "169448": [
+                    8.738908238902472e-05,
+                    0.00010409625812480766,
+                    0.00012390627272655658
+                  ],
+                  "169452": [
+                    8.448573161714293e-05,
+                    0.00010041644167466972,
+                    0.0001192408746801962
+                  ],
+                  "169449": [
+                    8.731767343739461e-05,
+                    0.00010401098388903123,
+                    0.00012380491439712427
+                  ],
+                  "167544": [
+                    8.975618402206378e-05,
+                    0.00010611311429154887,
+                    0.00012522636687218184
+                  ]
+                }
+              },
+              {
+                "face_id": 3978,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167564": [
+                    8.970057404707826e-05,
+                    0.00010604521597709926,
+                    0.00012514363025150819
+                  ],
+                  "169453": [
+                    8.726872005315533e-05,
+                    0.00010394937585552229,
+                    0.00012372719889823847
+                  ],
+                  "169454": [
+                    8.44515106318542e-05,
+                    0.00010037603931492376,
+                    0.0001191952464695238
+                  ],
+                  "169455": [
+                    8.738973860592661e-05,
+                    0.00010409580056450953,
+                    0.00012390532813867574
+                  ],
+                  "167562": [
+                    8.986412423870924e-05,
+                    0.00010624083624420131,
+                    0.00012537774230404167
+                  ]
+                }
+              },
+              {
+                "face_id": 3979,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167542": [
+                    8.96635363823059e-05,
+                    0.00010600098412721062,
+                    0.00012509059005344627
+                  ],
+                  "169451": [
+                    8.722092496589586e-05,
+                    0.00010388962295937193,
+                    0.00012365039307974106
+                  ],
+                  "169456": [
+                    8.438145992372578e-05,
+                    0.00010029501849346891,
+                    0.00011910320478315486
+                  ],
+                  "169453": [
+                    8.726872005315533e-05,
+                    0.00010394937585552229,
+                    0.00012372719889823847
+                  ],
+                  "167564": [
+                    8.970057404707826e-05,
+                    0.00010604521597709926,
+                    0.00012514363025150819
+                  ]
+                }
+              },
+              {
+                "face_id": 3980,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167562": [
+                    8.986412423870924e-05,
+                    0.00010624083624420131,
+                    0.00012537774230404167
+                  ],
+                  "169455": [
+                    8.738973860592661e-05,
+                    0.00010409580056450953,
+                    0.00012390532813867574
+                  ],
+                  "169457": [
+                    8.458408073513318e-05,
+                    0.00010052763115648372,
+                    0.00011936568103420881
+                  ],
+                  "169458": [
+                    8.756313240755217e-05,
+                    0.00010430946568808123,
+                    0.00012417245811771534
+                  ],
+                  "167565": [
+                    9.004552008543321e-05,
+                    0.00010645808355106096,
+                    0.00012563788991282467
+                  ]
+                }
+              },
+              {
+                "face_id": 3981,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167565": [
+                    9.004552008543321e-05,
+                    0.00010645808355106096,
+                    0.00012563788991282467
+                  ],
+                  "169458": [
+                    8.756313240755217e-05,
+                    0.00010430946568808123,
+                    0.00012417245811771534
+                  ],
+                  "169459": [
+                    8.469162080940052e-05,
+                    0.00010065348319267199,
+                    0.0001195103320004845
+                  ],
+                  "169460": [
+                    8.762401098915243e-05,
+                    0.00010438374676841016,
+                    0.00012426309961102592
+                  ],
+                  "167578": [
+                    9.01280817234611e-05,
+                    0.0001065580833054917,
+                    0.00012575903442735027
+                  ]
+                }
+              },
+              {
+                "face_id": 3982,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167578": [
+                    9.01280817234611e-05,
+                    0.0001065580833054917,
+                    0.00012575903442735027
+                  ],
+                  "169460": [
+                    8.762401098915243e-05,
+                    0.00010438374676841016,
+                    0.00012426309961102592
+                  ],
+                  "169461": [
+                    8.470769765769306e-05,
+                    0.0001006718801146756,
+                    0.00011953101048713346
+                  ],
+                  "169462": [
+                    8.757636287785888e-05,
+                    0.00010432569839346329,
+                    0.00012419299788889797
+                  ],
+                  "167583": [
+                    9.005406345377002e-05,
+                    0.00010646835907801347,
+                    0.00012565033011647237
+                  ]
+                }
+              },
+              {
+                "face_id": 3983,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167583": [
+                    9.005406345377002e-05,
+                    0.00010646835907801347,
+                    0.00012565033011647237
+                  ],
+                  "169462": [
+                    8.757636287785888e-05,
+                    0.00010432569839346329,
+                    0.00012419299788889797
+                  ],
+                  "169463": [
+                    8.459872099284192e-05,
+                    0.00010054349040021279,
+                    0.00011938170802693613
+                  ],
+                  "169464": [
+                    8.740331121723577e-05,
+                    0.00010410784306889121,
+                    0.00012391506056552728
+                  ],
+                  "167596": [
+                    8.988820761835089e-05,
+                    0.00010626552491433335,
+                    0.00012540265290970006
+                  ]
+                }
+              },
+              {
+                "face_id": 3984,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167610": [
+                    8.983978345348148e-05,
+                    0.0001062123780699787,
+                    0.00012534071823111845
+                  ],
+                  "169465": [
+                    8.735945353617005e-05,
+                    0.00010405849083400529,
+                    0.00012385481940302984
+                  ],
+                  "169466": [
+                    8.448999931105976e-05,
+                    0.00010042018635132993,
+                    0.00011924211796017969
+                  ],
+                  "169467": [
+                    8.737046178971901e-05,
+                    0.00010407237244537175,
+                    0.0001238738954221756
+                  ],
+                  "167606": [
+                    8.983873820822652e-05,
+                    0.0001062104022402828,
+                    0.00012533770327194588
+                  ]
+                }
+              },
+              {
+                "face_id": 3985,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167606": [
+                    8.983873820822652e-05,
+                    0.0001062104022402828,
+                    0.00012533770327194588
+                  ],
+                  "169467": [
+                    8.737046178971901e-05,
+                    0.00010407237244537175,
+                    0.0001238738954221756
+                  ],
+                  "169468": [
+                    8.449214995422733e-05,
+                    0.00010042333936553735,
+                    0.00011924697713827295
+                  ],
+                  "169469": [
+                    8.737068384772077e-05,
+                    0.00010407152393411841,
+                    0.0001238710684715151
+                  ],
+                  "167621": [
+                    8.985683618764617e-05,
+                    0.00010623272724663793,
+                    0.00012536572028199494
+                  ]
+                }
+              },
+              {
+                "face_id": 3986,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167625": [
+                    8.987206071243742e-05,
+                    0.00010625109169241589,
+                    0.00012538846478530566
+                  ],
+                  "169470": [
+                    8.740311641890637e-05,
+                    0.0001041122443897464,
+                    0.0001239247059419138
+                  ],
+                  "169471": [
+                    8.452875422541708e-05,
+                    0.00010046563264628891,
+                    0.00011929751068026235
+                  ],
+                  "169472": [
+                    8.738507277584816e-05,
+                    0.00010408834311310551,
+                    0.000123893123823375
+                  ],
+                  "167623": [
+                    8.986276361577555e-05,
+                    0.0001062397648802187,
+                    0.00012537548257895908
+                  ]
+                }
+              },
+              {
+                "face_id": 3987,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167621": [
+                    8.985683618764617e-05,
+                    0.00010623272724663793,
+                    0.00012536572028199494
+                  ],
+                  "169469": [
+                    8.737068384772077e-05,
+                    0.00010407152393411841,
+                    0.0001238710684715151
+                  ],
+                  "169473": [
+                    8.451689057698075e-05,
+                    0.00010045162040886347,
+                    0.00011928019864202111
+                  ],
+                  "169470": [
+                    8.740311641890637e-05,
+                    0.0001041122443897464,
+                    0.0001239247059419138
+                  ],
+                  "167625": [
+                    8.987206071243742e-05,
+                    0.00010625109169241589,
+                    0.00012538846478530566
+                  ]
+                }
+              },
+              {
+                "face_id": 3988,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167643": [
+                    8.98210866402773e-05,
+                    0.00010618755632072665,
+                    0.00012531102659803375
+                  ],
+                  "169474": [
+                    8.736398547436641e-05,
+                    0.00010406119619061591,
+                    0.00012386035078936668
+                  ],
+                  "169475": [
+                    8.447116049956081e-05,
+                    0.00010039272895462458,
+                    0.00011920958298465903
+                  ],
+                  "169476": [
+                    8.729030419434872e-05,
+                    0.0001039630008612211,
+                    0.0001237293281157141
+                  ],
+                  "167641": [
+                    8.976834922026945e-05,
+                    0.00010611838516146131,
+                    0.0001252217957972416
+                  ]
+                }
+              },
+              {
+                "face_id": 3989,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167623": [
+                    8.986276361577555e-05,
+                    0.0001062397648802187,
+                    0.00012537548257895908
+                  ],
+                  "169472": [
+                    8.738507277584816e-05,
+                    0.00010408834311310551,
+                    0.000123893123823375
+                  ],
+                  "169477": [
+                    8.452261406349552e-05,
+                    0.00010045641923543244,
+                    0.00011928590061386496
+                  ],
+                  "169474": [
+                    8.736398547436641e-05,
+                    0.00010406119619061591,
+                    0.00012386035078936668
+                  ],
+                  "167643": [
+                    8.98210866402773e-05,
+                    0.00010618755632072665,
+                    0.00012531102659803375
+                  ]
+                }
+              },
+              {
+                "face_id": 3990,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167641": [
+                    8.976834922026945e-05,
+                    0.00010611838516146131,
+                    0.0001252217957972416
+                  ],
+                  "169476": [
+                    8.729030419434872e-05,
+                    0.0001039630008612211,
+                    0.0001237293281157141
+                  ],
+                  "169478": [
+                    8.443480739259111e-05,
+                    0.00010034360097898223,
+                    0.00011914787865812798
+                  ],
+                  "169479": [
+                    8.729133100447272e-05,
+                    0.0001039578158637076,
+                    0.0001237180824994588
+                  ],
+                  "167644": [
+                    8.975006986479604e-05,
+                    0.00010608769997786556,
+                    0.0001251756442230345
+                  ]
+                }
+              },
+              {
+                "face_id": 3991,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167644": [
+                    8.975006986479604e-05,
+                    0.00010608769997786556,
+                    0.0001251756442230345
+                  ],
+                  "169479": [
+                    8.729133100447272e-05,
+                    0.0001039578158637076,
+                    0.0001237180824994588
+                  ],
+                  "169480": [
+                    8.443435916399813e-05,
+                    0.00010033417552170563,
+                    0.00011912951962094313
+                  ],
+                  "169481": [
+                    8.731724733623713e-05,
+                    0.00010397684922880109,
+                    0.00012372917600195104
+                  ],
+                  "167657": [
+                    8.980034627099553e-05,
+                    0.00010613601874515194,
+                    0.000125221592280323
+                  ]
+                }
+              },
+              {
+                "face_id": 3992,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167671": [
+                    8.974800090534238e-05,
+                    0.0001060957503735097,
+                    0.0001251981077499261
+                  ],
+                  "169482": [
+                    8.729185783416847e-05,
+                    0.0001039709045341501,
+                    0.00012374676385304705
+                  ],
+                  "169483": [
+                    8.439367497274057e-05,
+                    0.000100304917480185,
+                    0.00011911033445600211
+                  ],
+                  "169484": [
+                    8.722455834556633e-05,
+                    0.00010388969226785695,
+                    0.0001236475914312723
+                  ],
+                  "167669": [
+                    8.968317773608189e-05,
+                    0.00010602057377643906,
+                    0.00012511225913894322
+                  ]
+                }
+              },
+              {
+                "face_id": 3993,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167669": [
+                    8.968317773608189e-05,
+                    0.00010602057377643906,
+                    0.00012511225913894322
+                  ],
+                  "169484": [
+                    8.722455834556633e-05,
+                    0.00010388969226785695,
+                    0.0001236475914312723
+                  ],
+                  "169485": [
+                    8.438383868563927e-05,
+                    0.00010029656805676465,
+                    0.0001191056657952367
+                  ],
+                  "169486": [
+                    8.723649561720466e-05,
+                    0.00010390822171309565,
+                    0.00012367647659170778
+                  ],
+                  "167675": [
+                    8.967373932267992e-05,
+                    0.0001060120289641438,
+                    0.00012510572361718763
+                  ]
+                }
+              },
+              {
+                "face_id": 3994,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167675": [
+                    8.967373932267992e-05,
+                    0.0001060120289641438,
+                    0.00012510572361718763
+                  ],
+                  "169486": [
+                    8.723649561720466e-05,
+                    0.00010390822171309565,
+                    0.00012367647659170778
+                  ],
+                  "169487": [
+                    8.4387100031235e-05,
+                    0.00010030265744774985,
+                    0.00011911471903748637
+                  ],
+                  "169488": [
+                    8.723733869056903e-05,
+                    0.00010390834163847181,
+                    0.00012367359425624464
+                  ],
+                  "167688": [
+                    8.969720024430863e-05,
+                    0.00010604061321888411,
+                    0.00012513981519111155
+                  ]
+                }
+              }
+            ],
+            "examples_truncated": true,
+            "all_faces_satisfied": false
+          }
+        },
+        "wall_zmin": {
+          "wall_face_count": 1983,
+          "wall_area_m2": 0.00040000000000000045,
+          "identifiable_stack_face_count": 1977,
+          "identifiable_stack_face_fraction": 0.9969742813918305,
+          "identifiable_stack_area_fraction": 0.997572616481925,
+          "face_count_by_identifiable_depth": {
+            "0": 2,
+            "1": 0,
+            "2": 4,
+            "3": 1977
+          },
+          "area_m2_by_identifiable_depth": {
+            "0": 1.5485300404182e-07,
+            "1": 0,
+            "2": 8.161004031881849e-07,
+            "3": 0.00039902904659277046
+          },
+          "normal_height_m_by_layer": [
+            {
+              "min": 7.524837172299304e-05,
+              "median": 9.848329339507755e-05,
+              "max": 9.999974672712981e-05
+            },
+            {
+              "min": 9.05141407003991e-05,
+              "median": 0.00011783654062832149,
+              "max": 0.00011999894276865934
+            },
+            {
+              "min": 0.00010905915285317081,
+              "median": 0.00014074398830572662,
+              "max": 0.00014399779821709294
+            }
+          ],
+          "successive_height_ratio_by_layer": [
+            {
+              "min": 1.1883845285799637,
+              "median": 1.1993555899540322,
+              "max": 1.2075689343809237
+            },
+            {
+              "min": 1.1878790741674057,
+              "median": 1.1998895269440888,
+              "max": 1.2106022519884552
+            }
+          ],
+          "unresolved_face_count": 6,
+          "unresolved_face_examples": [
+            {
+              "face_id": 6300,
+              "centroid_m": [
+                0.0389931854955056,
+                7.531720007663832e-05,
+                0.0
+              ],
+              "identifiable_depth": 0,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 6301,
+              "centroid_m": [
+                0.03948366186951709,
+                7.76280342972968e-05,
+                0.0
+              ],
+              "identifiable_depth": 0,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 6521,
+              "centroid_m": [
+                0.03604383220309615,
+                0.002632123344286166,
+                0.0
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 6590,
+              "centroid_m": [
+                0.0365121980699584,
+                0.003015395613099759,
+                0.0
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 7929,
+              "centroid_m": [
+                0.007745675677613961,
+                0.004730084351880671,
+                0.0
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            },
+            {
+              "face_id": 7934,
+              "centroid_m": [
+                0.00772909410435318,
+                0.005266635693026758,
+                0.0
+              ],
+              "identifiable_depth": 2,
+              "termination_reason": "no_unique_valid_prism_cap"
+            }
+          ],
+          "examples_truncated": false,
+          "termination_reasons": {
+            "no_unique_valid_prism_cap": 6
+          },
+          "height_contract": {
+            "face_count_by_status": {
+              "satisfied": 1016,
+              "violated": 961,
+              "unknown": 6
+            },
+            "area_m2_by_status": {
+              "satisfied": 0.00021107651417227798,
+              "violated": 0.00018795253242049153,
+              "unknown": 9.709534072300048e-07
+            },
+            "violation_counts_by_vertex_path": {
+              "layer_1_height": 4392,
+              "layer_2_height": 4629,
+              "layer_3_height": 4698,
+              "total_height": 4626
+            },
+            "non_satisfied_face_examples": [
+              {
+                "face_id": 5971,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167531": [
+                    8.07066019540362e-05,
+                    9.70107779970616e-05,
+                    0.0001166251752820729
+                  ],
+                  "167532": [
+                    8.09939886989759e-05,
+                    9.674891920929767e-05,
+                    0.00011559719661133984
+                  ],
+                  "167533": [
+                    8.293246095335984e-05,
+                    9.905812771153976e-05,
+                    0.00011825367732832764
+                  ],
+                  "167534": [
+                    8.114393324397551e-05,
+                    9.69249802288661e-05,
+                    0.00011580183980276803
+                  ],
+                  "167535": [
+                    8.085729334359036e-05,
+                    9.718844787640195e-05,
+                    0.00011683259364528713
+                  ],
+                  "167536": [
+                    8.222180137809387e-05,
+                    9.91774994563575e-05,
+                    0.00011980835938085955
+                  ]
+                }
+              },
+              {
+                "face_id": 5972,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167537": [
+                    8.434885952679947e-05,
+                    0.00010012458040954347,
+                    0.00011872339807722997
+                  ],
+                  "167538": [
+                    8.275923562769318e-05,
+                    9.884639979699952e-05,
+                    0.0001179933481772562
+                  ],
+                  "167539": [
+                    8.087524569663363e-05,
+                    9.660714055579159e-05,
+                    0.00011542861491409693
+                  ],
+                  "167540": [
+                    8.26857004733574e-05,
+                    9.875582537013302e-05,
+                    0.00011788179757117034
+                  ],
+                  "167541": [
+                    8.426239033451768e-05,
+                    0.0001000206352227384,
+                    0.00011859901064985222
+                  ]
+                }
+              },
+              {
+                "face_id": 5973,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167542": [
+                    8.463963602889276e-05,
+                    0.0001004749343180615,
+                    0.00011914614285494571
+                  ],
+                  "167543": [
+                    8.303659319765768e-05,
+                    9.918639346614618e-05,
+                    0.00011841330324793248
+                  ],
+                  "167534": [
+                    8.114393324397551e-05,
+                    9.69249802288661e-05,
+                    0.00011580183980276803
+                  ],
+                  "167533": [
+                    8.293246095335984e-05,
+                    9.905812771153976e-05,
+                    0.00011825367732832764
+                  ],
+                  "167544": [
+                    8.451557289854543e-05,
+                    0.00010032591110370793,
+                    0.0001189665613067659
+                  ]
+                }
+              },
+              {
+                "face_id": 5974,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167544": [
+                    8.451557289854543e-05,
+                    0.00010032591110370793,
+                    0.0001189665613067659
+                  ],
+                  "167533": [
+                    8.293246095335984e-05,
+                    9.905812771153976e-05,
+                    0.00011825367732832764
+                  ],
+                  "167532": [
+                    8.09939886989759e-05,
+                    9.674891920929767e-05,
+                    0.00011559719661133984
+                  ],
+                  "167538": [
+                    8.275923562769318e-05,
+                    9.884639979699952e-05,
+                    0.0001179933481772562
+                  ],
+                  "167537": [
+                    8.434885952679947e-05,
+                    0.00010012458040954347,
+                    0.00011872339807722997
+                  ]
+                }
+              },
+              {
+                "face_id": 5975,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167545": [
+                    8.553628068708012e-05,
+                    0.00010139503493978528,
+                    0.00012010575682016553
+                  ],
+                  "167546": [
+                    8.357719152684959e-05,
+                    9.970184954463198e-05,
+                    0.0001189354774858946
+                  ],
+                  "167547": [
+                    8.131893348213616e-05,
+                    9.692093586846436e-05,
+                    0.00011554997093118804
+                  ],
+                  "167548": [
+                    8.322316377829695e-05,
+                    9.919628577808488e-05,
+                    0.00011821051057336082
+                  ],
+                  "167549": [
+                    8.534099522201743e-05,
+                    0.0001010687096038741,
+                    0.00011958874632763276
+                  ]
+                }
+              },
+              {
+                "face_id": 5976,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167550": [
+                    8.018044058849864e-05,
+                    9.629371452583968e-05,
+                    0.00011573238141218768
+                  ],
+                  "167547": [
+                    8.131893348213616e-05,
+                    9.692093586846436e-05,
+                    0.00011554997093118804
+                  ],
+                  "167546": [
+                    8.357719152684959e-05,
+                    9.970184954463198e-05,
+                    0.0001189354774858946
+                  ],
+                  "167551": [
+                    8.15552053209876e-05,
+                    9.72328164235925e-05,
+                    0.00011597623182923092
+                  ],
+                  "167552": [
+                    8.077845031403405e-05,
+                    9.698815807741211e-05,
+                    0.00011652496283391856
+                  ],
+                  "167553": [
+                    8.157353936046344e-05,
+                    9.821680155698802e-05,
+                    0.00011843401631005695
+                  ]
+                }
+              },
+              {
+                "face_id": 5977,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167554": [
+                    8.091757937573067e-05,
+                    9.725438539893817e-05,
+                    0.00011690151589404483
+                  ],
+                  "167555": [
+                    8.118193102466931e-05,
+                    9.69700665984228e-05,
+                    0.0001158563554230691
+                  ],
+                  "167556": [
+                    8.300825904955321e-05,
+                    9.915032241524684e-05,
+                    0.0001183683059354728
+                  ],
+                  "167557": [
+                    8.10720078359742e-05,
+                    9.683884829438487e-05,
+                    0.000115701752578138
+                  ],
+                  "167558": [
+                    8.078059947467728e-05,
+                    9.709722536184752e-05,
+                    0.00011672800462808578
+                  ],
+                  "167559": [
+                    8.231636496054547e-05,
+                    9.929090860357101e-05,
+                    0.00011994710863320727
+                  ]
+                }
+              },
+              {
+                "face_id": 5978,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167560": [
+                    8.553227591062328e-05,
+                    0.00010141302481175064,
+                    0.00012017511685723269
+                  ],
+                  "167561": [
+                    8.36699107093148e-05,
+                    9.982964265400485e-05,
+                    0.0001191243624950465
+                  ],
+                  "167551": [
+                    8.15552053209876e-05,
+                    9.72328164235925e-05,
+                    0.00011597623182923092
+                  ],
+                  "167546": [
+                    8.357719152684959e-05,
+                    9.970184954463198e-05,
+                    0.0001189354774858946
+                  ],
+                  "167545": [
+                    8.553628068708012e-05,
+                    0.00010139503493978528,
+                    0.00012010575682016553
+                  ]
+                }
+              },
+              {
+                "face_id": 5979,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167562": [
+                    8.439645371062827e-05,
+                    0.00010018073997894488,
+                    0.00011879226058699087
+                  ],
+                  "167563": [
+                    8.28045786937487e-05,
+                    9.89003656853099e-05,
+                    0.00011806091554868566
+                  ],
+                  "167557": [
+                    8.10720078359742e-05,
+                    9.683884829438487e-05,
+                    0.000115701752578138
+                  ],
+                  "167556": [
+                    8.300825904955321e-05,
+                    9.915032241524684e-05,
+                    0.0001183683059354728
+                  ],
+                  "167564": [
+                    8.459411244720977e-05,
+                    0.00010041976026973976,
+                    0.00011908035968589742
+                  ]
+                }
+              },
+              {
+                "face_id": 5980,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167564": [
+                    8.459411244720977e-05,
+                    0.00010041976026973976,
+                    0.00011908035968589742
+                  ],
+                  "167556": [
+                    8.300825904955321e-05,
+                    9.915032241524684e-05,
+                    0.0001183683059354728
+                  ],
+                  "167555": [
+                    8.118193102466931e-05,
+                    9.69700665984228e-05,
+                    0.0001158563554230691
+                  ],
+                  "167543": [
+                    8.303659319765768e-05,
+                    9.918639346614618e-05,
+                    0.00011841330324793248
+                  ],
+                  "167542": [
+                    8.463963602889276e-05,
+                    0.0001004749343180615,
+                    0.00011914614285494571
+                  ]
+                }
+              },
+              {
+                "face_id": 5981,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167565": [
+                    8.419758211743121e-05,
+                    9.994172102549095e-05,
+                    0.00011850555638204767
+                  ],
+                  "167566": [
+                    8.263548442312796e-05,
+                    9.869208429522904e-05,
+                    0.00011780313434247216
+                  ],
+                  "167567": [
+                    8.088313551378638e-05,
+                    9.661656845404032e-05,
+                    0.00011544439478927888
+                  ],
+                  "167563": [
+                    8.28045786937487e-05,
+                    9.89003656853099e-05,
+                    0.00011806091554868566
+                  ],
+                  "167562": [
+                    8.439645371062827e-05,
+                    0.00010018073997894488,
+                    0.00011879226058699087
+                  ]
+                }
+              },
+              {
+                "face_id": 5982,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167568": [
+                    8.059719411896643e-05,
+                    9.68795023423778e-05,
+                    0.00011647308692573131
+                  ],
+                  "167567": [
+                    8.088313551378638e-05,
+                    9.661656845404032e-05,
+                    0.00011544439478927888
+                  ],
+                  "167566": [
+                    8.263548442312796e-05,
+                    9.869208429522904e-05,
+                    0.00011780313434247216
+                  ],
+                  "167569": [
+                    8.078766725391175e-05,
+                    9.6506369852063e-05,
+                    0.00011531947609801817
+                  ],
+                  "167570": [
+                    8.049968486242329e-05,
+                    9.676832885045286e-05,
+                    0.00011635045671916017
+                  ],
+                  "167571": [
+                    8.192641716156013e-05,
+                    9.881572542842268e-05,
+                    0.00011936654385782952
+                  ]
+                }
+              },
+              {
+                "face_id": 5983,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167572": [
+                    8.166786090137143e-05,
+                    9.73918547547136e-05,
+                    0.00011622592289569104
+                  ],
+                  "167573": [
+                    8.368687938755106e-05,
+                    9.985817995207278e-05,
+                    0.00011919000491216662
+                  ],
+                  "167574": [
+                    8.167359226720525e-05,
+                    9.740878403477478e-05,
+                    0.00011628151299585953
+                  ],
+                  "167575": [
+                    8.121792124010078e-05,
+                    9.74933392170486e-05,
+                    0.00011713781681105194
+                  ],
+                  "167576": [
+                    8.253434280567198e-05,
+                    9.942392579870395e-05,
+                    0.00012000786172118808
+                  ],
+                  "167577": [
+                    8.113977747615205e-05,
+                    9.743209204987879e-05,
+                    0.00011708979861388335
+                  ]
+                }
+              },
+              {
+                "face_id": 5984,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167578": [
+                    8.413233139786438e-05,
+                    9.986791082971574e-05,
+                    0.00011842302679387697
+                  ],
+                  "167579": [
+                    8.257352806276434e-05,
+                    9.862027321561089e-05,
+                    0.00011771974868071957
+                  ],
+                  "167569": [
+                    8.078766725391175e-05,
+                    9.6506369852063e-05,
+                    0.00011531947609801817
+                  ],
+                  "167566": [
+                    8.263548442312796e-05,
+                    9.869208429522904e-05,
+                    0.00011780313434247216
+                  ],
+                  "167565": [
+                    8.419758211743121e-05,
+                    9.994172102549095e-05,
+                    0.00011850555638204767
+                  ]
+                }
+              },
+              {
+                "face_id": 5985,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167580": [
+                    8.536500315944233e-05,
+                    0.00010123583524490167,
+                    0.00012002327351325241
+                  ],
+                  "167581": [
+                    8.363555820140016e-05,
+                    9.980464902841579e-05,
+                    0.00011914683878552337
+                  ],
+                  "167574": [
+                    8.167359226720525e-05,
+                    9.740878403477478e-05,
+                    0.00011628151299585953
+                  ],
+                  "167573": [
+                    8.368687938755106e-05,
+                    9.985817995207278e-05,
+                    0.00011919000491216662
+                  ],
+                  "167582": [
+                    8.546256627351062e-05,
+                    0.00010134384078124582,
+                    0.00012013080150236117
+                  ]
+                }
+              },
+              {
+                "face_id": 5986,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167582": [
+                    8.546256627351062e-05,
+                    0.00010134384078124582,
+                    0.00012013080150236117
+                  ],
+                  "167573": [
+                    8.368687938755106e-05,
+                    9.985817995207278e-05,
+                    0.00011919000491216662
+                  ],
+                  "167572": [
+                    8.166786090137143e-05,
+                    9.73918547547136e-05,
+                    0.00011622592289569104
+                  ],
+                  "167561": [
+                    8.36699107093148e-05,
+                    9.982964265400485e-05,
+                    0.0001191243624950465
+                  ],
+                  "167560": [
+                    8.553227591062328e-05,
+                    0.00010141302481175064,
+                    0.00012017511685723269
+                  ]
+                }
+              },
+              {
+                "face_id": 5987,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167583": [
+                    8.422300057451695e-05,
+                    9.998133683172086e-05,
+                    0.00011856467294445058
+                  ],
+                  "167584": [
+                    8.268213539445665e-05,
+                    9.875614029444425e-05,
+                    0.00011788981527216451
+                  ],
+                  "167585": [
+                    8.082021903007476e-05,
+                    9.655174634395518e-05,
+                    0.00011538315059404566
+                  ],
+                  "167579": [
+                    8.257352806276434e-05,
+                    9.862027321561089e-05,
+                    0.00011771974868071957
+                  ],
+                  "167578": [
+                    8.413233139786438e-05,
+                    9.986791082971574e-05,
+                    0.00011842302679387697
+                  ]
+                }
+              },
+              {
+                "face_id": 5988,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167586": [
+                    8.05843811533662e-05,
+                    9.686565468884242e-05,
+                    0.00011645790160384498
+                  ],
+                  "167585": [
+                    8.082021903007476e-05,
+                    9.655174634395518e-05,
+                    0.00011538315059404566
+                  ],
+                  "167584": [
+                    8.268213539445665e-05,
+                    9.875614029444425e-05,
+                    0.00011788981527216451
+                  ],
+                  "167587": [
+                    8.093405148784557e-05,
+                    9.668538782959572e-05,
+                    0.00011553643884573843
+                  ],
+                  "167588": [
+                    8.069388639766867e-05,
+                    9.699188811854594e-05,
+                    0.00011659863745807646
+                  ],
+                  "167589": [
+                    8.207742285045918e-05,
+                    9.900502341111219e-05,
+                    0.00011960658183102782
+                  ]
+                }
+              },
+              {
+                "face_id": 5989,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 6,
+                  "layer_2_height": 6,
+                  "layer_3_height": 6,
+                  "total_height": 6
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167590": [
+                    8.101884370861974e-05,
+                    9.678140716072405e-05,
+                    0.00011564083981830547
+                  ],
+                  "167591": [
+                    8.291192961157896e-05,
+                    9.903631206731617e-05,
+                    0.0001182318529712687
+                  ],
+                  "167592": [
+                    8.108404932532048e-05,
+                    9.685501251836267e-05,
+                    0.0001157195251478821
+                  ],
+                  "167593": [
+                    8.079384210396133e-05,
+                    9.711145028168679e-05,
+                    0.00011673844522822093
+                  ],
+                  "167594": [
+                    8.218770141343148e-05,
+                    9.913648526657183e-05,
+                    0.00011975891727008481
+                  ],
+                  "167595": [
+                    8.072292593042203e-05,
+                    9.703621618898212e-05,
+                    0.00011666706484375809
+                  ]
+                }
+              },
+              {
+                "face_id": 5990,
+                "status": "violated",
+                "identifiable_depth": 3,
+                "violations_by_vertex_path": {
+                  "layer_1_height": 5,
+                  "layer_2_height": 5,
+                  "layer_3_height": 5,
+                  "total_height": 5
+                },
+                "normal_heights_m_by_wall_node": {
+                  "167596": [
+                    8.437772651907885e-05,
+                    0.00010016680735137505,
+                    0.00011878560805375497
+                  ],
+                  "167597": [
+                    8.279558532393114e-05,
+                    9.889578105089178e-05,
+                    0.00011806247123927153
+                  ],
+                  "167587": [
+                    8.093405148784557e-05,
+                    9.668538782959572e-05,
+                    0.00011553643884573843
+                  ],
+                  "167584": [
+                    8.268213539445665e-05,
+                    9.875614029444425e-05,
+                    0.00011788981527216451
+                  ],
+                  "167583": [
+                    8.422300057451695e-05,
+                    9.998133683172086e-05,
+                    0.00011856467294445058
+                  ]
+                }
+              }
+            ],
+            "examples_truncated": true,
+            "all_faces_satisfied": false
+          }
+        }
+      },
+      "height_contract": {
+        "first_height_m": 0.0001,
+        "growth_rate": 1.2,
+        "total_height_m": 0.000364,
+        "relative_tolerance": 0.05
+      },
+      "interpretation": "Identifiable stacks alone do not establish generated inflation layers; compare a no-layer control and prescribed thickness/transition evidence.",
+      "limitations": [
+        "Collapsed, split-side and non-prismatic corner cells remain unclassified; zero identifiable is not proof that layers are absent.",
+        "Wall-normal heights are edge-projected means; cap-normal and edge-normal alignment thresholds are 0.8 and 0.5 respectively. They are not y+ or a quality check.",
+        "No claim of solver convergence or physical validity."
+      ]
+    },
+    "identity_revalidation": {
+      "sha256_before": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93",
+      "sha256_after": "34d404b857e316a0051059eea025bded77b2154e3b3f84746e03b86a9f8eed93",
+      "matches_topology_source": true,
+      "metrics": {
+        "cells": 68190,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.297518,
+        "maximum_aspect_ratio": 9.08589,
+        "minimum_volume_m3": 1.697325e-12,
+        "total_volume_m3": 4e-06,
+        "mesh_check_completed": true
+      },
+      "matches_layer_source": true
+    },
+    "artifact_hashes": {
+      "workflow.py": {
+        "sha256": "ede4e5a5bc0d05a45b64297fe82ca3fec9011f78810bf4c2d85384d188249d57",
+        "bytes": 3438
+      },
+      "generate.jou": {
+        "sha256": "f9ee11d69965c05f8451087dd947ee880284aca7cae72fe8456609b3e81e7321",
+        "bytes": 281
+      },
+      "reopen.jou": {
+        "sha256": "348e407484289cde2a61203d377e90dfa610d5d278b6f18574e986382656bf30",
+        "bytes": 279
+      },
+      "generation.trn": {
+        "sha256": "4b4f87348ac33efb7b31937982e3152fa5f9ce52599a0c802389e8630ae81336",
+        "bytes": 7404
+      },
+      "reopen.trn": {
+        "sha256": "6d4cafedf8aa6a03b90cbac3c17ff983142d7509a0092d460756af585548545a",
+        "bytes": 4738
+      },
+      "generate-console.txt": {
+        "sha256": "c8a48eeb030dc11ed82ae1bb0b1085cefe789439cd89a687849ab9a02e455815",
+        "bytes": 8654
+      },
+      "reopen-console.txt": {
+        "sha256": "9ff97c23057e65b07c4c1180b24713b82249799a2c1adbbcbfe0cc407b69483c",
+        "bytes": 6315
+      },
+      "criteria.json": {
+        "sha256": "0f3ea65abe4926f8dd241ebbd7d016985667631ced2d8d93fbb859dfc7f910c4",
+        "bytes": 536
+      },
+      "config.json": {
+        "sha256": "eff41e2a31a7657b82b8dce339e73fb2b196ec7724fcd8fd8f5d56ab3e6ade43",
+        "bytes": 221
+      },
+      "tasks.json": {
+        "sha256": "e00d9bd905d72815e1388b00ef3df450c3e5b06c36c0c635359169dc9d5265cd",
+        "bytes": 2498
+      },
+      "workflow-state.json": {
+        "sha256": "7a71128d1b9ea74a2b218f34ff5214287f39655c0a94ca08b45b17a80d1500cb",
+        "bytes": 5555
+      },
+      "identity-reopen.jou": {
+        "sha256": "766b2d5a0ec24606eb90c55d78b65ef3792888d65393b7352a4d84658b913fbc",
+        "bytes": 288
+      },
+      "identity-reopen-console.txt": {
+        "sha256": "d29dbcf3c2cfcc523c0fbc6e38ca073b3283dc9f8f165335c4278e526ceb6167",
+        "bytes": 6334
+      },
+      "identity-reopen.trn": {
+        "sha256": "79cf554ad3a34c58be4aeb339ea8b08dc71bad7bb65c1a1347024218fee55d8b",
+        "bytes": 4736
+      },
+      "identity-revalidation.json": {
+        "sha256": "bf065918e0db88aff405b3f66f773438535523553b9527ea01f9a8ecc9e6d1d8",
+        "bytes": 502
+      },
+      "topology.json": {
+        "sha256": "c7e4993050fbc39115f5ed9b43b8119f86d7e7236dcedb52a02b29a335f59092",
+        "bytes": 4497
+      },
+      "result.json": {
+        "sha256": "af1d6e3afb8b938bf2a5ce1f5f3f61acc2a763554b14e9b0ed6cb7904c233b74",
+        "bytes": 1314
+      },
+      "boundary-layers.json": {
+        "sha256": "c706ebe1a3b641ba47c54349ec4ac7d83e07e4cc98579f66eb33933dec73546c",
+        "bytes": 116985
+      }
+    }
+  },
+  "old_unresolved_diagnosis": {
+    "mesh_sha256": "48c28ea9fe29e495f3cc7554519fe28548fab51b66d98508d9d3de4b10a9f7dd",
+    "face_count": 10,
+    "merges": [
+      {
+        "face_id": 3858,
+        "layer": 3,
+        "merged_edge_length_m": 4.4473113129973006e-05
+      },
+      {
+        "face_id": 3911,
+        "layer": 3,
+        "merged_edge_length_m": 4.4473113129973006e-05
+      },
+      {
+        "face_id": 4080,
+        "layer": 1,
+        "merged_edge_length_m": 3.709189748154866e-05
+      },
+      {
+        "face_id": 4081,
+        "layer": 1,
+        "merged_edge_length_m": 3.709189748154866e-05
+      },
+      {
+        "face_id": 6116,
+        "layer": 1,
+        "merged_edge_length_m": 3.343731109513808e-05
+      },
+      {
+        "face_id": 6117,
+        "layer": 1,
+        "merged_edge_length_m": 3.343731109513808e-05
+      },
+      {
+        "face_id": 7049,
+        "layer": 3,
+        "merged_edge_length_m": 4.3108699236805896e-05
+      },
+      {
+        "face_id": 7214,
+        "layer": 3,
+        "merged_edge_length_m": 4.3108699236805896e-05
+      },
+      {
+        "face_id": 7772,
+        "layer": 3,
+        "merged_edge_length_m": 4.7225435315149036e-05
+      },
+      {
+        "face_id": 7799,
+        "layer": 3,
+        "merged_edge_length_m": 4.7225435315149036e-05
+      }
+    ],
+    "strict_prism_acceptance_unchanged": true,
+    "detailed_evidence": "docs/evidence/layer-local-diagnostics-2026-10-31.json"
+  },
+  "host_validation": {
+    "unittest_count": 52,
+    "unittest_status": "passed",
+    "official_skill_validator": "passed"
+  },
+  "source_sha256": {
+    "auto-meshing/scripts/diagnose_layer_cells.py": "cab4cfc4ce33e05b25292053cd10acb28567f164cb6b690345811988a8fcbef8",
+    "auto-meshing/scripts/generate_cht_fixture.py": "188abb84c6dc982ca3a8b5e33bc7482735e44bd3b89919eacea6c2ea67e5d37d",
+    "auto-meshing/scripts/generate_fixture.py": "5ffcb63f75e0f6c3b0abd287d65f57e8df87e54fe490165cdc4d462c1071ef09",
+    "auto-meshing/scripts/generate_scdoc_fixture.py": "567c75df2b2415f553b6078f2ad88e18cbd4e3df954301029127e898c3abbe7f",
+    "auto-meshing/scripts/generate_step_fixture.py": "ce3cc88dea4cbbb498684920bbe8c03c91df2f5433a57d0dc5930dcd50e0b8e4",
+    "auto-meshing/scripts/generate_surface_fixture.py": "1982084de2a133b202b958ea4988762dfffe9423e1f165d93d8ac0b6d82fe34f",
+    "auto-meshing/scripts/inspect_boundary_layers.py": "a6cc378fd16d62a3828eeb8bd4604c2490a066b030ba2429acebd3c038f7cc39",
+    "auto-meshing/scripts/inspect_cht_mesh.py": "6bce549144f248cf3a6b692aecc892b8531670fe38efdfda8d66cb7c88977757",
+    "auto-meshing/scripts/inspect_fluent_mesh.py": "883aa541493bcab724c32cfb67def165bf0424ba2e33cfd4070ae3be0f3a1c23",
+    "auto-meshing/scripts/plan_job.py": "3fc9a193e9145c19d6ea8380c7cd4393545dd42aedf1338c6007a4fe54248adb",
+    "auto-meshing/scripts/run_v221_benchmark.py": "506e8c3d25b80d303fd3c3e48075d2f7c420f2e43bc30ffc08cf6d3c95d6ed05",
+    "auto-meshing/scripts/run_v221_cht_benchmark.py": "3772bf1ff90bba775934fc8129c8ef46f3daaa1c8728d558ed606d6b8a4ff1a9",
+    "auto-meshing/scripts/run_v221_native_cad_benchmark.py": "92f78564acc2676d4c326be0aa90778bc6cb3552fa2aeca05bc98714975c6a9b"
+  },
+  "execution_revision_notes": [
+    "Native CAD run used the captured workflow.py. Final embedded script additionally closes JSON file streams.",
+    "After original runs, mesh identity checks were added; supplemental fresh solver sessions verified unchanged bytes before and after reopening.",
+    "Uniform-height rejection is a failed mesh contract; no tolerance was relaxed.",
+    "Initial CAD probe had a relative output-path failure; it is retained locally and not counted as the accepted end-to-end run."
+  ]
+}
