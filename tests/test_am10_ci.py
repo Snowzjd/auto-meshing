@@ -36,6 +36,13 @@ class CIWorkflowTests(unittest.TestCase):
                 self.assertIn(expected, offline_commands)
         self.assertNotIn("requirements-gmsh.txt", offline_commands)
         self.assertIn("tools/prepare_release.py --output-dir ", offline_commands)
+        self.assertEqual(
+            {part for part in offline_commands.split() if part.startswith("--deselect=")},
+            {
+                "--deselect=tests/test_am05_legacy_entry.py::test_nested_legacy_cleanup_deferred_to_owned_job",
+                "--deselect=tests/test_am05_legacy_entry.py::test_scoped_ssd_override_rebinds_only_the_private_child",
+            },
+        )
         for commands in (offline_commands, native_commands):
             install = [line for line in commands.splitlines() if "pip install" in line]
             self.assertTrue(any("psutil==" in line for line in install))
