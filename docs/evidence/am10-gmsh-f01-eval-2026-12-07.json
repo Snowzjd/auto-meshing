@@ -1,0 +1,260 @@
+{
+  "schema": "am10-gmsh-f01-comparison/v1",
+  "case": "F01",
+  "status": "accepted",
+  "field_method": "Gmsh BoundaryLayer field, three target increments, unstructured triangular core",
+  "fitted_method": "Mitered three-layer quadrilateral wall strips, unstructured triangular core",
+  "attempts": [
+    {
+      "schema": "am10-gmsh-f01-evaluation/v1",
+      "case": "F01",
+      "geometry": {
+        "section_mm": [
+          10,
+          10
+        ],
+        "trunk_length_mm": 20,
+        "branch_length_mm": 20,
+        "branch_angles_deg": [
+          -45,
+          45
+        ],
+        "integrated_mesh_volume_m3": 5.542893218813431e-06,
+        "analytic_union_volume_m3": 5.542893218813453e-06
+      },
+      "route": "field",
+      "mesh_family": "hybrid_hex8_prism6",
+      "core_characteristic_size_m": 0.0007,
+      "gmsh_version": "4.15.2",
+      "msh_version": "4.1",
+      "saved_sha256": "f291b198049ab5362df6f7a5ab02ab4078b5f8689d422f6f2e8750f0c473cbec",
+      "read_sha256": "f291b198049ab5362df6f7a5ab02ab4078b5f8689d422f6f2e8750f0c473cbec",
+      "node_count": 39249,
+      "cell_count": 62040,
+      "cell_families": {
+        "hex8": 8520,
+        "prism6": 53520
+      },
+      "topology": {
+        "fluid_components": 1,
+        "exterior_faces": 10364,
+        "interior_paired_faces": 154178,
+        "named_boundary_faces": 10364
+      },
+      "port_face_counts": {
+        "inlet": 400,
+        "outlet_lower": 400,
+        "outlet_upper": 400
+      },
+      "quality_floor": 0.2,
+      "native_quality": {
+        "minSJ": {
+          "minimum": 0.9239317121210168,
+          "below_threshold_cells": 0,
+          "worst_cell": 15104,
+          "worst_family": "hex8",
+          "centroid_m": [
+            0.027002416726930604,
+            0.00034326949301365236,
+            0.00995
+          ]
+        },
+        "minSICN": {
+          "minimum": 0.2152687863462126,
+          "below_threshold_cells": 0,
+          "worst_cell": 22724,
+          "worst_family": "prism6",
+          "centroid_m": [
+            0.026761649103649376,
+            0.0005660919881091848,
+            0.00995
+          ]
+        }
+      },
+      "wall_layers": {
+        "target_heights_m": [
+          0.0001,
+          0.00012,
+          0.000144
+        ],
+        "relative_tolerance": 0.05,
+        "target_faces": 9164,
+        "verified": 9044,
+        "violated": 120,
+        "unknown": 0,
+        "coverage_fraction": 0.986905281536447,
+        "max_layer_relative_errors": [
+          0.0024937192545107997,
+          0.0021735783633193306,
+          0.0018838296352745088
+        ],
+        "max_total_height_relative_error": 0.0021469032871673497,
+        "measured_layers_per_face_histogram": {
+          "0": 120,
+          "3": 9044
+        },
+        "issue_occurrences": {
+          "core_reached_early": 120
+        },
+        "by_wall": {
+          "trunk_lower": {
+            "violated": 20,
+            "verified": 500
+          },
+          "outer_lower": {
+            "verified": 500,
+            "violated": 20
+          },
+          "inner_lower": {
+            "violated": 20,
+            "verified": 420
+          },
+          "inner_upper": {
+            "verified": 420,
+            "violated": 20
+          },
+          "outer_upper": {
+            "violated": 20,
+            "verified": 500
+          },
+          "trunk_upper": {
+            "verified": 500,
+            "violated": 20
+          },
+          "floor": {
+            "verified": 3102
+          },
+          "ceiling": {
+            "verified": 3102
+          }
+        }
+      },
+      "status": "limited",
+      "failed_gates": [
+        "incomplete_strict_wall_coverage"
+      ],
+      "independent_process_reopen_verified": true,
+      "evaluation_code_sha256": "0606a2c905cf82c0dc71ba9bf99cb30da926f952722f71cbc4efbe99ba67d57c"
+    },
+    {
+      "schema": "am10-gmsh-f01-evaluation/v1",
+      "case": "F01",
+      "geometry": {
+        "section_mm": [
+          10,
+          10
+        ],
+        "trunk_length_mm": 20,
+        "branch_length_mm": 20,
+        "branch_angles_deg": [
+          -45,
+          45
+        ],
+        "integrated_mesh_volume_m3": 5.542893218813431e-06,
+        "analytic_union_volume_m3": 5.542893218813453e-06
+      },
+      "route": "fitted",
+      "mesh_family": "hybrid_hex8_prism6",
+      "core_characteristic_size_m": 0.0007,
+      "gmsh_version": "4.15.2",
+      "msh_version": "4.1",
+      "saved_sha256": "2493c0fcabd37374bed5135beda6f8b6ba18d0de4aff15ac17865e5245c6eb0e",
+      "read_sha256": "2493c0fcabd37374bed5135beda6f8b6ba18d0de4aff15ac17865e5245c6eb0e",
+      "node_count": 38724,
+      "cell_count": 60680,
+      "cell_families": {
+        "hex8": 8880,
+        "prism6": 51800
+      },
+      "topology": {
+        "fluid_components": 1,
+        "exterior_faces": 10228,
+        "interior_paired_faces": 151026,
+        "named_boundary_faces": 10228
+      },
+      "port_face_counts": {
+        "inlet": 400,
+        "outlet_lower": 400,
+        "outlet_upper": 400
+      },
+      "quality_floor": 0.2,
+      "native_quality": {
+        "minSJ": {
+          "minimum": 0.9952916557608809,
+          "below_threshold_cells": 0,
+          "worst_cell": 14788,
+          "worst_family": "hex8",
+          "centroid_m": [
+            0.02739537269481073,
+            0.0007372552430354479,
+            0.00995
+          ]
+        },
+        "minSICN": {
+          "minimum": 0.25922151648205227,
+          "below_threshold_cells": 0,
+          "worst_cell": 19168,
+          "worst_family": "prism6",
+          "centroid_m": [
+            0.004703300773038978,
+            0.0033083866129809437,
+            0.00995
+          ]
+        }
+      },
+      "wall_layers": {
+        "target_heights_m": [
+          0.0001,
+          0.00012,
+          0.000144
+        ],
+        "relative_tolerance": 0.05,
+        "target_faces": 9028,
+        "verified": 9028,
+        "violated": 0,
+        "unknown": 0,
+        "coverage_fraction": 1.0,
+        "max_layer_relative_errors": [
+          1.9944358393541445e-09,
+          2.181154675457165e-09,
+          1.2064011688018125e-09
+        ],
+        "max_total_height_relative_error": 3.2622868939965623e-12,
+        "measured_layers_per_face_histogram": {
+          "3": 9028
+        },
+        "issue_occurrences": {},
+        "by_wall": {
+          "trunk_lower": {
+            "verified": 520
+          },
+          "outer_lower": {
+            "verified": 520
+          },
+          "inner_lower": {
+            "verified": 440
+          },
+          "inner_upper": {
+            "verified": 440
+          },
+          "outer_upper": {
+            "verified": 520
+          },
+          "trunk_upper": {
+            "verified": 520
+          },
+          "floor": {
+            "verified": 3034
+          },
+          "ceiling": {
+            "verified": 3034
+          }
+        }
+      },
+      "status": "accepted",
+      "failed_gates": [],
+      "independent_process_reopen_verified": true,
+      "evaluation_code_sha256": "0606a2c905cf82c0dc71ba9bf99cb30da926f952722f71cbc4efbe99ba67d57c"
+    }
+  ]
+}

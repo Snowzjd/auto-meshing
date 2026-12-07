@@ -1,0 +1,389 @@
+{
+  "schema": "am09-gci-triad-evidence/v1",
+  "observed_on": "2026-12-06",
+  "status": "pass",
+  "native_triad": {
+    "case": "MC-CHT",
+    "dimension": 3,
+    "gmsh_version": "4.15.2",
+    "mesh_format": "gmsh-msh-4.1",
+    "r21": 1.3968693500007237,
+    "r32": 1.3629842345011607,
+    "elapsed_s": 12.29700000000048,
+    "status": "pass",
+    "first_cell_height_m": 1.2459619727032035e-05,
+    "first_height_definition": "design setpoint; measured normal thickness statistics retained separately",
+    "first_height_cross_grid_drift": {
+      "min_m": 0.0,
+      "mean_m": 0.0,
+      "max_m": 0.0
+    },
+    "first_height_drift_definition": "cross-grid spread of corresponding measured extrema and means",
+    "target_heights_m": [
+      1.2459619727032035e-05,
+      1.3456389305194599e-05,
+      1.4532900449610167e-05,
+      1.569553248557898e-05,
+      1.69511750844253e-05,
+      1.8307269091179328e-05
+    ],
+    "refinement_basis": "equal-domain total cell count, N^(-1/3), with fixed wall-normal targets",
+    "minimum_refinement_ratio": 1.3,
+    "geometry_text_sha256": "64ad973ae87c1d6dc64c2a6d0bb439981e02cb45f1f74d82474e775f68f66673",
+    "adapter_code_sha256": "0ca8f39bffb47143ef54d33b4298d43ba046d6f06f8a3ca6989a72087d54ae25",
+    "grids": {
+      "coarse": {
+        "label": "coarse",
+        "status": "pass",
+        "dimension": 3,
+        "pitch_in_first_heights": 8.0,
+        "node_count": 3544,
+        "cell_count": 2496,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "cold_fluid": 975,
+          "hot_fluid": 1443,
+          "solid_wall": 78
+        },
+        "n_layers": 6,
+        "target_wall_faces": 234,
+        "verified_faces": 234,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 1.233751892104923e-14,
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "paired_interface_faces": 78,
+        "matched_periodic_faces": 75,
+        "max_periodic_vertex_error_m": 0.0,
+        "max_periodic_area_relative_error": 0.0,
+        "minSJ": 0.9823203837486749,
+        "minSICN": 0.2940788077497696,
+        "port_count": 4,
+        "mesh_sha256": "e8fcc4d440a07c9101ff32dd7bc06e2b2235d5fb58d87540072891131c3caa6c",
+        "contract_sha256": "68f0f3be0280664278ad4fe91ec816de69ac0b61f4543ed63c56de1d6fff09d8",
+        "first_cell_height_m": 1.2459619727032035e-05,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "measured_layers": [
+          {
+            "min_m": 1.2459619727032035e-05,
+            "mean_m": 1.2459619727032077e-05,
+            "max_m": 1.24596197270321e-05,
+            "faces": 234
+          },
+          {
+            "min_m": 1.3456389305194433e-05,
+            "mean_m": 1.3456389305194525e-05,
+            "max_m": 1.345638930519465e-05,
+            "faces": 234
+          },
+          {
+            "min_m": 1.45329004496101e-05,
+            "mean_m": 1.4532900449610233e-05,
+            "max_m": 1.4532900449610317e-05,
+            "faces": 234
+          },
+          {
+            "min_m": 1.5695532485578883e-05,
+            "mean_m": 1.569553248557895e-05,
+            "max_m": 1.56955324855791e-05,
+            "faces": 234
+          },
+          {
+            "min_m": 1.6951175084425115e-05,
+            "mean_m": 1.6951175084425284e-05,
+            "max_m": 1.6951175084425332e-05,
+            "faces": 234
+          },
+          {
+            "min_m": 1.8307269091179338e-05,
+            "mean_m": 1.8307269091179392e-05,
+            "max_m": 1.830726909117942e-05,
+            "faces": 234
+          }
+        ],
+        "measured_first_height_max_relative_error": 5.166650780814902e-15,
+        "distinct_worker_processes": true,
+        "saved_and_reopened_hash_verified": true
+      },
+      "medium": {
+        "label": "medium",
+        "status": "pass",
+        "dimension": 3,
+        "pitch_in_first_heights": 5.0,
+        "node_count": 8280,
+        "cell_count": 6320,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "cold_fluid": 2560,
+          "hot_fluid": 3520,
+          "solid_wall": 240
+        },
+        "n_layers": 6,
+        "target_wall_faces": 480,
+        "verified_faces": 480,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 1.233751892104923e-14,
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "paired_interface_faces": 160,
+        "matched_periodic_faces": 128,
+        "max_periodic_vertex_error_m": 0.0,
+        "max_periodic_area_relative_error": 0.0,
+        "minSJ": 0.9823203837486726,
+        "minSICN": 0.40585812965330736,
+        "port_count": 4,
+        "mesh_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+        "contract_sha256": "68f0f3be0280664278ad4fe91ec816de69ac0b61f4543ed63c56de1d6fff09d8",
+        "first_cell_height_m": 1.2459619727032035e-05,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "measured_layers": [
+          {
+            "min_m": 1.2459619727032035e-05,
+            "mean_m": 1.2459619727032077e-05,
+            "max_m": 1.24596197270321e-05,
+            "faces": 480
+          },
+          {
+            "min_m": 1.3456389305194433e-05,
+            "mean_m": 1.3456389305194525e-05,
+            "max_m": 1.345638930519465e-05,
+            "faces": 480
+          },
+          {
+            "min_m": 1.45329004496101e-05,
+            "mean_m": 1.4532900449610231e-05,
+            "max_m": 1.4532900449610317e-05,
+            "faces": 480
+          },
+          {
+            "min_m": 1.5695532485578883e-05,
+            "mean_m": 1.569553248557895e-05,
+            "max_m": 1.56955324855791e-05,
+            "faces": 480
+          },
+          {
+            "min_m": 1.6951175084425115e-05,
+            "mean_m": 1.6951175084425284e-05,
+            "max_m": 1.6951175084425332e-05,
+            "faces": 480
+          },
+          {
+            "min_m": 1.8307269091179338e-05,
+            "mean_m": 1.830726909117939e-05,
+            "max_m": 1.830726909117942e-05,
+            "faces": 480
+          }
+        ],
+        "measured_first_height_max_relative_error": 5.166650780814902e-15,
+        "distinct_worker_processes": true,
+        "saved_and_reopened_hash_verified": true
+      },
+      "fine": {
+        "label": "fine",
+        "status": "pass",
+        "dimension": 3,
+        "pitch_in_first_heights": 3.4,
+        "node_count": 20832,
+        "cell_count": 17226,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "cold_fluid": 7134,
+          "hot_fluid": 9222,
+          "solid_wall": 870
+        },
+        "n_layers": 6,
+        "target_wall_faces": 1044,
+        "verified_faces": 1044,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 1.233751892104923e-14,
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "paired_interface_faces": 348,
+        "matched_periodic_faces": 246,
+        "max_periodic_vertex_error_m": 0.0,
+        "max_periodic_area_relative_error": 0.0,
+        "minSJ": 0.9823203837486678,
+        "minSICN": 0.5492647896065317,
+        "port_count": 4,
+        "mesh_sha256": "79a95dbad5fd7ba5c82822857e5048fd1dc5bcdc4df7a0734acd30ac549f3d71",
+        "contract_sha256": "68f0f3be0280664278ad4fe91ec816de69ac0b61f4543ed63c56de1d6fff09d8",
+        "first_cell_height_m": 1.2459619727032035e-05,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "measured_layers": [
+          {
+            "min_m": 1.2459619727032035e-05,
+            "mean_m": 1.2459619727032077e-05,
+            "max_m": 1.24596197270321e-05,
+            "faces": 1044
+          },
+          {
+            "min_m": 1.3456389305194433e-05,
+            "mean_m": 1.3456389305194525e-05,
+            "max_m": 1.345638930519465e-05,
+            "faces": 1044
+          },
+          {
+            "min_m": 1.45329004496101e-05,
+            "mean_m": 1.4532900449610231e-05,
+            "max_m": 1.4532900449610317e-05,
+            "faces": 1044
+          },
+          {
+            "min_m": 1.5695532485578883e-05,
+            "mean_m": 1.569553248557895e-05,
+            "max_m": 1.56955324855791e-05,
+            "faces": 1044
+          },
+          {
+            "min_m": 1.6951175084425115e-05,
+            "mean_m": 1.6951175084425284e-05,
+            "max_m": 1.6951175084425332e-05,
+            "faces": 1044
+          },
+          {
+            "min_m": 1.8307269091179338e-05,
+            "mean_m": 1.8307269091179392e-05,
+            "max_m": 1.830726909117942e-05,
+            "faces": 1044
+          }
+        ],
+        "measured_first_height_max_relative_error": 5.166650780814902e-15,
+        "distinct_worker_processes": true,
+        "saved_and_reopened_hash_verified": true
+      }
+    }
+  },
+  "synthetic_metric_generation": {
+    "relative_size": "h/h_fine = (N_fine/N)^(1/3)",
+    "synthetic_nusselt_number": "6.8 + 0.06*(h/h_fine)^2",
+    "synthetic_pressure_drop_pa": "1500.0 + 12.0*(h/h_fine)^1.75"
+  },
+  "gci_verification": {
+    "schema": "am09-gci-report/v1",
+    "metric_origin": "synthetic_verification_only",
+    "status": "pass",
+    "status_scope": "Pass means the numerical calculation completed. Assess grid independence from the convergence and asymptotic-range results.",
+    "dimension": 3,
+    "domain_volume_m3": null,
+    "equivalent_h_units": "dimensionless",
+    "r21": 1.3968693500007237,
+    "r32": 1.362984234501161,
+    "safety_factor": 1.25,
+    "grids": {
+      "fine": {
+        "label": "fine",
+        "cell_count": 17226,
+        "dimension": 3,
+        "mesh_sha256": "79a95dbad5fd7ba5c82822857e5048fd1dc5bcdc4df7a0734acd30ac549f3d71",
+        "first_cell_height_m": 1.2459619727032035e-05,
+        "metrics": {
+          "synthetic_nusselt_number": 6.859999999999999,
+          "synthetic_pressure_drop_pa": 1512.0
+        },
+        "equivalent_h": 0.03872028266183511
+      },
+      "medium": {
+        "label": "medium",
+        "cell_count": 6320,
+        "dimension": 3,
+        "mesh_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+        "first_cell_height_m": 1.2459619727032035e-05,
+        "metrics": {
+          "synthetic_nusselt_number": 6.917074638858287,
+          "synthetic_pressure_drop_pa": 1521.5379257479326
+        },
+        "equivalent_h": 0.054087176073681895
+      },
+      "coarse": {
+        "label": "coarse",
+        "cell_count": 2496,
+        "dimension": 3,
+        "mesh_sha256": "e8fcc4d440a07c9101ff32dd7bc06e2b2235d5fb58d87540072891131c3caa6c",
+        "first_cell_height_m": 1.2459619727032035e-05,
+        "metrics": {
+          "synthetic_nusselt_number": 7.017492603298753,
+          "synthetic_pressure_drop_pa": 1537.0307776300442
+        },
+        "equivalent_h": 0.07371996827711684
+      }
+    },
+    "metrics": {
+      "synthetic_nusselt_number": {
+        "values": {
+          "fine": 6.859999999999999,
+          "medium": 6.917074638858287,
+          "coarse": 7.017492603298753
+        },
+        "epsilon_21": 0.05707463885828723,
+        "epsilon_32": 0.10041796444046636,
+        "classification": "monotonic_convergence",
+        "status": "computed",
+        "apparent_order_p": 1.9999999999999665,
+        "equation_residual": 4.440892098500626e-16,
+        "celik_branch": "positive",
+        "richardson_extrapolated_21": 6.799999999999997,
+        "relative_error_21": 0.008319918200916506,
+        "relative_error_32": 0.014517403625565195,
+        "extrapolated_relative_error_21": 0.008823529411765044,
+        "gci_fine_21": 0.01093294460641436,
+        "gci_medium_32": 0.02115681935116672,
+        "asymptotic_ratio": 0.9917487316765882,
+        "warnings": []
+      },
+      "synthetic_pressure_drop_pa": {
+        "values": {
+          "fine": 1512.0,
+          "medium": 1521.5379257479326,
+          "coarse": 1537.0307776300442
+        },
+        "epsilon_21": 9.537925747932604,
+        "epsilon_32": 15.492851882111609,
+        "classification": "monotonic_convergence",
+        "status": "computed",
+        "apparent_order_p": 1.7500000000000362,
+        "equation_residual": 4.440892098500626e-16,
+        "celik_branch": "positive",
+        "richardson_extrapolated_21": 1500.0000000000005,
+        "relative_error_21": 0.006308151949690876,
+        "relative_error_32": 0.01018236326544137,
+        "extrapolated_relative_error_21": 0.007999999999999695,
+        "gci_fine_21": 0.009920634920634589,
+        "gci_medium_32": 0.01769420711066481,
+        "asymptotic_ratio": 0.99373139138596,
+        "warnings": []
+      }
+    },
+    "warnings": [],
+    "binding": {
+      "triad_manifest_sha256": "6cdbcca38cc04c6226edc7578bcdfd25b4d74aa83e66b9f8ed329a7d6136c387",
+      "observations_sha256": "f0849c104ebd2980ea72ebaa496f7870da4408f9a2ba69e5dfe675e1ed8a2db6",
+      "mesh_files_verified": true
+    }
+  },
+  "validation_scope": [
+    "Three independently reopened native grids share one six-layer target geometry. Refinement changes tangential and core resolutions.",
+    "h is an effective size from cell count. Fixed near-wall spacing does not imply uniform spatial refinement.",
+    "GCI uses analytically synthesized metrics bound to measured grid identities. No CFD solution, observed wall y+, or physical grid independence is established."
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "schema": "am08-bl-request/v1",
+  "description": "Illustrative supercritical nitrogen microchannel sensitivity case. Rounded constant-property samples represent liquid-like and gas-like states above the critical pressure. They are sizing inputs, not a property database.",
+  "states": [
+    {
+      "label": "liquid_like_bulk",
+      "density_kg_m3": 690.0,
+      "dynamic_viscosity_pa_s": 0.000088
+    },
+    {
+      "label": "gas_like_near_wall",
+      "density_kg_m3": 160.0,
+      "dynamic_viscosity_pa_s": 0.000014
+    }
+  ],
+  "velocity_m_s": 12.0,
+  "hydraulic_diameter_m": 0.0018,
+  "min_gap_m": 0.001,
+  "target_y_plus": 1.0,
+  "layer_count": 12,
+  "growth_ratio": 1.15,
+  "correlation": "petukhov",
+  "core_cell_size_m": 0.00001
+}

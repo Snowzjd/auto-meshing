@@ -1,0 +1,1582 @@
+{
+  "schema": "am11-01-airfoil-step-gmsh-evidence/v1",
+  "observed_on": "2026-12-07",
+  "status": "limited",
+  "failed_gates": [
+    "native_quality"
+  ],
+  "backend": {
+    "native": "gmsh",
+    "gmsh_version": "4.15.2",
+    "cad_kernel": "OpenCASCADE",
+    "native_mesh_format": "MSH 4.1",
+    "solver": "pending Fluent V221 stage"
+  },
+  "elapsed_s": 10.13529180000478,
+  "stage_elapsed_s": {
+    "export": 0.438,
+    "diagnose": 0.407,
+    "producer": 1.015,
+    "reader": 8.25
+  },
+  "separate_export_diagnostics_mesh_and_reopen_workers": true,
+  "sources_sha256": {
+    "am11_airfoil_fin.py": "0742ee1e360cf89a126c69269e1729f15dfc0a76198ffda4ff3e62e202febfcb",
+    "am11_airfoil_geometry.py": "50a338fc4a9665e0447105e0ddb690409466ef56ead7b8971ab2521d3bafb6a8",
+    "am11_airfoil_inspector.py": "1a1ed308ca056232578412cf4a12e27c1fa5862e87f35e21d10bf04de97734a1",
+    "am11_cad_diagnostics.py": "508004bd0733cc1830b55bd33744fd1a08f90d748aee26c84f5fbd8e33faa157",
+    "am11_phase_bl.py": "386522ede7b2a097e9c3e28b57d84e76ba71dd225ef9dc929a3db15066d12d14",
+    "am08_bl_physics.py": "41a42a89bbe19f10d36c29da848a870844a4d7f761c788430ebb0a543895c16f",
+    "am08_nlayer_inspector.py": "3ebdea7e494f31f3749ce342475f2a0c4425c98391c7aff7003a072d841c95d1",
+    "am08_multidomain_inspector.py": "75d90132f9cacedb5a2e43fa4d36f3393b9ccad296b3678ba7cd397319c0389e",
+    "am08_runner.py": "e77412cb61e26103ef8606cf7800f331ccd46dd178660b7fb6de5a2c9672c924",
+    "am05_process.py": "9c5644b8bbb3dfa523e6e958fb2840d88f1b08ca82942f7a50b65a6f671a8fae",
+    "am06_gmsh_producer.py": "d917d3ca8f33d5d17a0fcfb76d6dc9b318e2084d0649edf2e556efdd1e24322d"
+  },
+  "step_sha256": "2ce9b1bf53d62ea8b6e092f6105626afdd78b250ab38f9e2e0f567f679db7342",
+  "mesh_sha256": "760c43bd0e13ea0a7ee67f6a4a17aa4eb495a0f0e0ed729430648319547e189e",
+  "nominal_geometry": {
+    "profile": "NACA 0020 closed trailing edge",
+    "step_unit": "mm",
+    "mesh_unit": "m",
+    "chord_mm": 3.0,
+    "thickness_ratio": 0.2,
+    "channel_dimensions_mm": [
+      8.0,
+      2.4,
+      1.0
+    ],
+    "leading_edge_xy_mm": [
+      2.5,
+      1.2
+    ],
+    "trailing_edge_xy_mm": [
+      5.5,
+      1.2
+    ],
+    "leading_edge_radius_mm": 0.132224415,
+    "trailing_edge_wedge_deg": 27.235130556166062,
+    "boundary_names": [
+      "inlet",
+      "outlet",
+      "airfoil_wall",
+      "top_bottom_wall",
+      "side_walls"
+    ]
+  },
+  "step_boundary_semantics": {
+    "schema": "am11-airfoil-boundary-semantics/v1",
+    "step_file": "NACA0020-fin.step",
+    "step_sha256": "2ce9b1bf53d62ea8b6e092f6105626afdd78b250ab38f9e2e0f567f679db7342",
+    "source_unit": "mm",
+    "inlet": {
+      "planar": true,
+      "axis": "x",
+      "coordinate_mm": 0.0
+    },
+    "outlet": {
+      "planar": true,
+      "axis": "x",
+      "coordinate_mm": 8.0
+    },
+    "top_bottom_wall": {
+      "planar": true,
+      "axis": "z",
+      "coordinates_mm": [
+        0.0,
+        1.0
+      ]
+    },
+    "side_walls": {
+      "planar": true,
+      "axis": "y",
+      "coordinates_mm": [
+        0.0,
+        2.4
+      ]
+    },
+    "airfoil_wall": {
+      "nonplanar": true,
+      "axis_extent_mm": {
+        "x": [
+          2.5,
+          5.5
+        ],
+        "z": [
+          0.0,
+          1.0
+        ]
+      }
+    },
+    "leading_edge_mm": [
+      2.5,
+      1.2
+    ],
+    "trailing_edge_mm": [
+      5.5,
+      1.2
+    ],
+    "scope": "Declare the inlet and outlet and retain wall boundaries. Recheck zone census after any new CAD import.",
+    "step_face_entity_ids": {
+      "inlet": [
+        284
+      ],
+      "outlet": [
+        137
+      ],
+      "airfoil_wall": [
+        331,
+        476
+      ],
+      "top_bottom_wall": [
+        547,
+        558
+      ],
+      "side_walls": [
+        17,
+        213
+      ]
+    }
+  },
+  "cad_diagnostics": {
+    "schema": "am11-cad-diagnostics/v1",
+    "gmsh_version": "4.15.2",
+    "bbox_m": [
+      -1e-10,
+      -1e-10,
+      -1e-10,
+      0.0080000001,
+      0.0024000001,
+      0.0010000001
+    ],
+    "total_volume_m3": 1.7974410000000547e-08,
+    "entity_counts": {
+      "vertices": 12,
+      "edges": 18,
+      "faces": 8,
+      "volumes": 1
+    },
+    "volumes": [
+      {
+        "tag": 1,
+        "volume_m3": 1.7974410000000547e-08
+      }
+    ],
+    "minimum_curvature_radius_m": 0.00012911991856399296,
+    "minimum_curvature_face_tag": 7,
+    "minimum_edge_angle_deg": 27.23513055616604,
+    "minimum_angle_edge_tag": 17,
+    "faces": [
+      {
+        "tag": 1,
+        "surface_type": "Plane",
+        "boundary_edge_tags": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "status": "planar",
+        "minimum_curvature_radius_m": null,
+        "at_point_m": null,
+        "principal_curvatures_per_m": null,
+        "inspected_samples": 0,
+        "outside_trim_samples": 0,
+        "failed_samples": 0
+      },
+      {
+        "tag": 2,
+        "surface_type": "Plane",
+        "boundary_edge_tags": [
+          3,
+          5,
+          6,
+          7
+        ],
+        "status": "planar",
+        "minimum_curvature_radius_m": null,
+        "at_point_m": null,
+        "principal_curvatures_per_m": null,
+        "inspected_samples": 0,
+        "outside_trim_samples": 0,
+        "failed_samples": 0
+      },
+      {
+        "tag": 3,
+        "surface_type": "Plane",
+        "boundary_edge_tags": [
+          6,
+          8,
+          9,
+          10
+        ],
+        "status": "planar",
+        "minimum_curvature_radius_m": null,
+        "at_point_m": null,
+        "principal_curvatures_per_m": null,
+        "inspected_samples": 0,
+        "outside_trim_samples": 0,
+        "failed_samples": 0
+      },
+      {
+        "tag": 4,
+        "surface_type": "Plane",
+        "boundary_edge_tags": [
+          1,
+          9,
+          11,
+          12
+        ],
+        "status": "planar",
+        "minimum_curvature_radius_m": null,
+        "at_point_m": null,
+        "principal_curvatures_per_m": null,
+        "inspected_samples": 0,
+        "outside_trim_samples": 0,
+        "failed_samples": 0
+      },
+      {
+        "tag": 5,
+        "surface_type": "Plane",
+        "boundary_edge_tags": [
+          4,
+          7,
+          10,
+          12,
+          13,
+          14
+        ],
+        "status": "planar",
+        "minimum_curvature_radius_m": null,
+        "at_point_m": null,
+        "principal_curvatures_per_m": null,
+        "inspected_samples": 0,
+        "outside_trim_samples": 0,
+        "failed_samples": 0
+      },
+      {
+        "tag": 6,
+        "surface_type": "Unknown",
+        "boundary_edge_tags": [
+          13,
+          15,
+          16,
+          17
+        ],
+        "status": "sampled",
+        "minimum_curvature_radius_m": 0.0001291199185639933,
+        "at_point_m": [
+          0.002500980523986743,
+          0.0012159790870903313,
+          3.1250000000000006e-06
+        ],
+        "principal_curvatures_per_m": [
+          0.0,
+          -7744.738465772719
+        ],
+        "inspected_samples": 565,
+        "outside_trim_samples": 0,
+        "failed_samples": 0,
+        "parametric_coordinates": [
+          0.01807875352213277,
+          -0.0031250000000000006
+        ]
+      },
+      {
+        "tag": 7,
+        "surface_type": "Unknown",
+        "boundary_edge_tags": [
+          14,
+          15,
+          17,
+          18
+        ],
+        "status": "sampled",
+        "minimum_curvature_radius_m": 0.00012911991856399296,
+        "at_point_m": [
+          0.002500980523986743,
+          0.0011840209129096687,
+          3.1250000000000006e-06
+        ],
+        "principal_curvatures_per_m": [
+          7744.73846577274,
+          0.0
+        ],
+        "inspected_samples": 565,
+        "outside_trim_samples": 0,
+        "failed_samples": 0,
+        "parametric_coordinates": [
+          0.01807875352213277,
+          -0.0031250000000000006
+        ]
+      },
+      {
+        "tag": 8,
+        "surface_type": "Plane",
+        "boundary_edge_tags": [
+          2,
+          5,
+          8,
+          11,
+          16,
+          18
+        ],
+        "status": "planar",
+        "minimum_curvature_radius_m": null,
+        "at_point_m": null,
+        "principal_curvatures_per_m": null,
+        "inspected_samples": 0,
+        "outside_trim_samples": 0,
+        "failed_samples": 0
+      }
+    ],
+    "edges": [
+      {
+        "tag": 1,
+        "adjacent_face_tags": [
+          1,
+          4
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              1,
+              4
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0,
+              0.0,
+              3.846153846153846e-05
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0,
+          0.0,
+          3.846153846153846e-05
+        ],
+        "face_tags_at_minimum": [
+          1,
+          4
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 2,
+        "adjacent_face_tags": [
+          1,
+          8
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              1,
+              8
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0003076923076923077,
+              0.0,
+              0.001
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0003076923076923077,
+          0.0,
+          0.001
+        ],
+        "face_tags_at_minimum": [
+          1,
+          8
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 3,
+        "adjacent_face_tags": [
+          1,
+          2
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              1,
+              2
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.008,
+              0.0,
+              3.846153846153846e-05
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.008,
+          0.0,
+          3.846153846153846e-05
+        ],
+        "face_tags_at_minimum": [
+          1,
+          2
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 4,
+        "adjacent_face_tags": [
+          1,
+          5
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              1,
+              5
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0003076923076923077,
+              0.0,
+              0.0
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0003076923076923077,
+          0.0,
+          0.0
+        ],
+        "face_tags_at_minimum": [
+          1,
+          5
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 5,
+        "adjacent_face_tags": [
+          2,
+          8
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              2,
+              8
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.008,
+              9.23076923076923e-05,
+              0.001
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.008,
+          9.23076923076923e-05,
+          0.001
+        ],
+        "face_tags_at_minimum": [
+          2,
+          8
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 6,
+        "adjacent_face_tags": [
+          2,
+          3
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              2,
+              3
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.008,
+              0.0024,
+              3.846153846153846e-05
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.008,
+          0.0024,
+          3.846153846153846e-05
+        ],
+        "face_tags_at_minimum": [
+          2,
+          3
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 7,
+        "adjacent_face_tags": [
+          2,
+          5
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              2,
+              5
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.008,
+              9.23076923076923e-05,
+              0.0
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.008,
+          9.23076923076923e-05,
+          0.0
+        ],
+        "face_tags_at_minimum": [
+          2,
+          5
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 8,
+        "adjacent_face_tags": [
+          3,
+          8
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              3,
+              8
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.007692307692307693,
+              0.0024,
+              0.001
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.007692307692307693,
+          0.0024,
+          0.001
+        ],
+        "face_tags_at_minimum": [
+          3,
+          8
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 9,
+        "adjacent_face_tags": [
+          3,
+          4
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              3,
+              4
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0,
+              0.0024,
+              3.846153846153846e-05
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0,
+          0.0024,
+          3.846153846153846e-05
+        ],
+        "face_tags_at_minimum": [
+          3,
+          4
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 10,
+        "adjacent_face_tags": [
+          3,
+          5
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              3,
+              5
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.007692307692307693,
+              0.0024,
+              0.0
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.007692307692307693,
+          0.0024,
+          0.0
+        ],
+        "face_tags_at_minimum": [
+          3,
+          5
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 11,
+        "adjacent_face_tags": [
+          4,
+          8
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              4,
+              8
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0,
+              0.0023076923076923075,
+              0.001
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0,
+          0.0023076923076923075,
+          0.001
+        ],
+        "face_tags_at_minimum": [
+          4,
+          8
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 12,
+        "adjacent_face_tags": [
+          4,
+          5
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              4,
+              5
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0,
+              0.0023076923076923075,
+              0.0
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0,
+          0.0023076923076923075,
+          0.0
+        ],
+        "face_tags_at_minimum": [
+          4,
+          5
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 13,
+        "adjacent_face_tags": [
+          5,
+          6
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              5,
+              6
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.002504437869822491,
+              0.0012336962152520183,
+              0.0
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.002504437869822491,
+          0.0012336962152520183,
+          0.0
+        ],
+        "face_tags_at_minimum": [
+          5,
+          6
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 14,
+        "adjacent_face_tags": [
+          5,
+          7
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              5,
+              7
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.002504437869822491,
+              0.0011663037847479817,
+              0.0
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.002504437869822491,
+          0.0011663037847479817,
+          0.0
+        ],
+        "face_tags_at_minimum": [
+          5,
+          7
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 15,
+        "adjacent_face_tags": [
+          6,
+          7
+        ],
+        "minimum_edge_angle_deg": 179.99999999999991,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              6,
+              7
+            ],
+            "min_deg": 179.99999999999991,
+            "max_deg": 179.99999999999991,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0025,
+              0.0012,
+              3.846153846153846e-05
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0025,
+          0.0012,
+          3.846153846153846e-05
+        ],
+        "face_tags_at_minimum": [
+          6,
+          7
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 16,
+        "adjacent_face_tags": [
+          6,
+          8
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              6,
+              8
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.002504437869822491,
+              0.0012336962152520183,
+              0.001
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.002504437869822491,
+          0.0012336962152520183,
+          0.001
+        ],
+        "face_tags_at_minimum": [
+          6,
+          8
+        ],
+        "sharp_edge": false
+      },
+      {
+        "tag": 17,
+        "adjacent_face_tags": [
+          6,
+          7
+        ],
+        "minimum_edge_angle_deg": 27.23513055616604,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              6,
+              7
+            ],
+            "min_deg": 27.23513055616604,
+            "max_deg": 27.23513055616604,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.0055,
+              0.0012,
+              3.846153846153846e-05
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.0055,
+          0.0012,
+          3.846153846153846e-05
+        ],
+        "face_tags_at_minimum": [
+          6,
+          7
+        ],
+        "sharp_edge": true
+      },
+      {
+        "tag": 18,
+        "adjacent_face_tags": [
+          7,
+          8
+        ],
+        "minimum_edge_angle_deg": 90.0,
+        "status": "sampled",
+        "sampled_pairs": 13,
+        "failed_samples": 0,
+        "face_pair_angles": [
+          {
+            "face_tags": [
+              7,
+              8
+            ],
+            "min_deg": 90.0,
+            "max_deg": 90.0,
+            "sample_count": 13,
+            "failed_samples": 0,
+            "at_point_m": [
+              0.002504437869822491,
+              0.0011663037847479817,
+              0.001
+            ]
+          }
+        ],
+        "at_point_m": [
+          0.002504437869822491,
+          0.0011663037847479817,
+          0.001
+        ],
+        "face_tags_at_minimum": [
+          7,
+          8
+        ],
+        "sharp_edge": false
+      }
+    ],
+    "coverage": {
+      "status": "sampled",
+      "nonplanar_faces_sampled": 2,
+      "nonplanar_faces_total": 2,
+      "shared_edges_sampled": 18,
+      "shared_edges_total": 18,
+      "failed_curvature_samples": 0,
+      "failed_edge_face_pair_samples": 0,
+      "excluded_unshared_or_seam_edges": 0,
+      "face_grid_points_per_parameter": 21,
+      "edge_points_per_curve": 13
+    },
+    "assumptions": [
+      "Coordinates are converted from OpenCASCADE target millimetres to SI.",
+      "Total volume sums the reported native body volumes; no union of overlapping bodies is assumed.",
+      "The radius is sampled using valid trimmed parameter-domain locations, projected edge samples and local refinement.",
+      "The edge angle is the smaller opening of the two interior face tangents, including the minor opening of a concave fluid edge.",
+      "Only shared topological edges are paired. A coincident geometric edge does not certify topological sharing."
+    ],
+    "step_sha256": "2ce9b1bf53d62ea8b6e092f6105626afdd78b250ab38f9e2e0f567f679db7342",
+    "coordinate_unit": "m",
+    "import_target_unit": "mm",
+    "phase_coupling": {
+      "status": "evaluated",
+      "geometry_inputs": {
+        "min_curvature_radius_m": {
+          "declared": 0.00013222800000000005,
+          "step_sampled": 0.00012911991856399296,
+          "used": 0.00012911991856399296
+        },
+        "min_edge_angle_deg": {
+          "declared": 27.235130556166055,
+          "step_sampled": 27.23513055616604,
+          "used": 27.23513055616604
+        }
+      },
+      "unavailable_geometry_inputs": []
+    },
+    "elapsed_s": 0.15653000000020256
+  },
+  "phase_bl": {
+    "schema": "am11-phase-bl-result/v1",
+    "status": "warning",
+    "correlation": "petukhov",
+    "correlation_formula": "f_D = (0.790 ln(Re) - 1.64)^-2; smooth internal flow",
+    "target_y_plus": 1.0,
+    "hydraulic_diameter_m": 0.001411764705882353,
+    "min_gap_m": 0.0008999,
+    "states": [
+      {
+        "label": "subcooled_liquid",
+        "density_kg_m3": 720.0,
+        "dynamic_viscosity_pa_s": 0.0001,
+        "velocity_m_s": 0.3472222222222222,
+        "reynolds_number": 3529.4117647058824,
+        "friction_model": "petukhov",
+        "darcy_friction_factor": 0.04316109196116236,
+        "fanning_skin_friction_cf": 0.01079027299029059,
+        "wall_shear_stress_pa": 0.46832782075914015,
+        "friction_velocity_m_s": 0.025504025302095293,
+        "first_cell_centroid_m": 5.445763452778508e-06,
+        "first_cell_height_m": 1.0891526905557017e-05,
+        "velocity_source": "mass_flux",
+        "resolved_mass_flux_kg_m2_s": 250.0
+      },
+      {
+        "label": "pseudocritical_or_two_phase",
+        "density_kg_m3": 120.0,
+        "dynamic_viscosity_pa_s": 2.4e-05,
+        "velocity_m_s": 2.0833333333333335,
+        "reynolds_number": 14705.88235294118,
+        "friction_model": "petukhov",
+        "darcy_friction_factor": 0.028333743529559433,
+        "fanning_skin_friction_cf": 0.007083435882389858,
+        "wall_shear_stress_pa": 1.8446447610390257,
+        "friction_velocity_m_s": 0.12398402992049103,
+        "first_cell_centroid_m": 1.6131109799242436e-06,
+        "first_cell_height_m": 3.226221959848487e-06,
+        "velocity_source": "mass_flux",
+        "resolved_mass_flux_kg_m2_s": 250.0
+      },
+      {
+        "label": "superheated_vapor",
+        "density_kg_m3": 18.0,
+        "dynamic_viscosity_pa_s": 1.25e-05,
+        "velocity_m_s": 13.88888888888889,
+        "reynolds_number": 28235.29411764706,
+        "friction_model": "petukhov",
+        "darcy_friction_factor": 0.02399102780149118,
+        "fanning_skin_friction_cf": 0.005997756950372795,
+        "wall_shear_stress_pa": 10.412772483286103,
+        "friction_velocity_m_s": 0.7605835655485604,
+        "first_cell_centroid_m": 9.130416115993592e-07,
+        "first_cell_height_m": 1.8260832231987184e-06,
+        "velocity_source": "mass_flux",
+        "resolved_mass_flux_kg_m2_s": 250.0
+      }
+    ],
+    "governing_state_index": 2,
+    "governing_state_label": "superheated_vapor",
+    "reynolds_number": 28235.29411764706,
+    "darcy_friction_factor": 0.02399102780149118,
+    "fanning_skin_friction_cf": 0.005997756950372795,
+    "first_cell_centroid_m": 9.130416115993592e-07,
+    "first_cell_height_m": 1.8260832231987184e-06,
+    "layer_count": 6,
+    "growth_ratio": 1.15,
+    "target_heights_m": [
+      1.8260832231987184e-06,
+      2.099995706678526e-06,
+      2.4149950626803045e-06,
+      2.77724432208235e-06,
+      3.1938309703947022e-06,
+      3.672905615953908e-06
+    ],
+    "top_layer_height_m": 3.672905615953908e-06,
+    "total_bl_thickness_m": 1.598505490098851e-05,
+    "gap_occupancy_ratio": 0.03552629159015115,
+    "remaining_core_gap_m": 0.000867929890198023,
+    "core_cell_size_m": null,
+    "core_to_top_ratio": null,
+    "warnings": [
+      "subcooled_liquid: Re is outside the nominal petukhov range [10000, 5000000]; the estimate is extrapolated."
+    ],
+    "assumptions": [
+      "Steady smooth-wall sizing from constant-property states; the limiting height is the smallest across the supplied states.",
+      "The first-cell centroid is assumed to be halfway through the cell height.",
+      "Laminar states use f_D = 64/Re and C_f = 16/Re as the smooth circular pipe approximation.",
+      "The wall shear stress uses tau_w = C_f*rho*U^2/2 with the Fanning coefficient C_f = f_D/4.",
+      "The gap screen assumes equal layer stacks advancing from two facing walls.",
+      "For states without an explicit velocity, U = G / rho at fixed assumed mass flux and local area.",
+      "At fixed G and viscosity the smooth-wall model's first height is independent of density. Viscosity and Reynolds-dependent friction distinguish the state estimates.",
+      "Phase states are planning surrogates. Slip and phase-change transport are outside this model."
+    ],
+    "recommendation": null,
+    "physics_regime": "phase_change_vof_or_boiling",
+    "mass_flux_kg_m2_s": 250.0,
+    "am08_boundary_layer": {
+      "schema": "am08-bl-result/v1",
+      "status": "pass",
+      "correlation": "petukhov",
+      "correlation_formula": "f_D = (0.790 ln(Re) - 1.64)^-2; smooth internal flow",
+      "target_y_plus": 1.0,
+      "hydraulic_diameter_m": 0.001411764705882353,
+      "min_gap_m": 0.0008999,
+      "states": [
+        {
+          "label": "subcooled_liquid",
+          "density_kg_m3": 720.0,
+          "dynamic_viscosity_pa_s": 0.0001,
+          "velocity_m_s": 0.3472222222222222,
+          "reynolds_number": 3529.4117647058824,
+          "friction_model": "petukhov",
+          "darcy_friction_factor": 0.04316109196116236,
+          "fanning_skin_friction_cf": 0.01079027299029059,
+          "wall_shear_stress_pa": 0.46832782075914015,
+          "friction_velocity_m_s": 0.025504025302095293,
+          "first_cell_centroid_m": 5.445763452778508e-06,
+          "first_cell_height_m": 1.0891526905557017e-05
+        },
+        {
+          "label": "pseudocritical_or_two_phase",
+          "density_kg_m3": 120.0,
+          "dynamic_viscosity_pa_s": 2.4e-05,
+          "velocity_m_s": 2.0833333333333335,
+          "reynolds_number": 14705.88235294118,
+          "friction_model": "petukhov",
+          "darcy_friction_factor": 0.028333743529559433,
+          "fanning_skin_friction_cf": 0.007083435882389858,
+          "wall_shear_stress_pa": 1.8446447610390257,
+          "friction_velocity_m_s": 0.12398402992049103,
+          "first_cell_centroid_m": 1.6131109799242436e-06,
+          "first_cell_height_m": 3.226221959848487e-06
+        },
+        {
+          "label": "superheated_vapor",
+          "density_kg_m3": 18.0,
+          "dynamic_viscosity_pa_s": 1.25e-05,
+          "velocity_m_s": 13.88888888888889,
+          "reynolds_number": 28235.29411764706,
+          "friction_model": "petukhov",
+          "darcy_friction_factor": 0.02399102780149118,
+          "fanning_skin_friction_cf": 0.005997756950372795,
+          "wall_shear_stress_pa": 10.412772483286103,
+          "friction_velocity_m_s": 0.7605835655485604,
+          "first_cell_centroid_m": 9.130416115993592e-07,
+          "first_cell_height_m": 1.8260832231987184e-06
+        }
+      ],
+      "governing_state_index": 2,
+      "governing_state_label": "superheated_vapor",
+      "reynolds_number": 28235.29411764706,
+      "darcy_friction_factor": 0.02399102780149118,
+      "fanning_skin_friction_cf": 0.005997756950372795,
+      "first_cell_centroid_m": 9.130416115993592e-07,
+      "first_cell_height_m": 1.8260832231987184e-06,
+      "layer_count": 6,
+      "growth_ratio": 1.15,
+      "target_heights_m": [
+        1.8260832231987184e-06,
+        2.099995706678526e-06,
+        2.4149950626803045e-06,
+        2.77724432208235e-06,
+        3.1938309703947022e-06,
+        3.672905615953908e-06
+      ],
+      "top_layer_height_m": 3.672905615953908e-06,
+      "total_bl_thickness_m": 1.598505490098851e-05,
+      "gap_occupancy_ratio": 0.03552629159015115,
+      "remaining_core_gap_m": 0.000867929890198023,
+      "core_cell_size_m": null,
+      "core_to_top_ratio": null,
+      "warnings": [
+        "subcooled_liquid: Re is outside the nominal petukhov range [10000, 5000000]; the estimate is extrapolated."
+      ],
+      "assumptions": [
+        "Steady smooth-wall sizing from constant-property states; the limiting height is the smallest across the supplied states.",
+        "The first-cell centroid is assumed to be halfway through the cell height.",
+        "Laminar states use f_D = 64/Re and C_f = 16/Re as the smooth circular pipe approximation.",
+        "The wall shear stress uses tau_w = C_f*rho*U^2/2 with the Fanning coefficient C_f = f_D/4.",
+        "The gap screen assumes equal layer stacks advancing from two facing walls."
+      ],
+      "recommendation": null
+    },
+    "curvature_check": {
+      "status": "pass",
+      "min_curvature_radius_m": 0.00012911991856399296,
+      "thickness_to_radius": 0.12380006956917478,
+      "thresholds": {
+        "pass_at_or_below": 0.25,
+        "risk_at_or_above": 0.5,
+        "ideal_concave_offset_focal_limit": 1.0
+      },
+      "fluent_curvature_normal_angle_deg_range": [
+        8.0,
+        12.0
+      ],
+      "recommended_min_surface_size_m": 3.227997964099824e-05,
+      "interpretation": "Conservative size-only rule for a radius without curvature orientation. Concave normal offsets may collapse; on a convex wall a small radius calls for extra geometric resolution. Full offset validity also depends on topology."
+    },
+    "sharp_edge_check": {
+      "status": "sharp_edge_stair_step_risk",
+      "min_edge_angle_deg": 27.23513055616604,
+      "risk_below_deg": 45.0,
+      "recommended_min_proximity_cells_per_gap": 4,
+      "recommended_local_monitoring": [
+        "orthogonal_quality",
+        "skewness",
+        "layer_coverage"
+      ]
+    },
+    "fluent_quality_gates": {
+      "status": "requires_native_validation",
+      "backend": "fluent",
+      "min_orthogonal_quality": 0.15,
+      "hard_min_orthogonal_quality": 0.1,
+      "max_skewness": 0.85,
+      "max_core_to_top_ratio": 2.5,
+      "growth_ratio_range": [
+        1.08,
+        1.2
+      ],
+      "observed_input_settings": {
+        "growth_ratio": 1.15,
+        "growth_ratio_status": "within_range",
+        "core_to_top_ratio": null,
+        "core_to_top_status": "not_supplied"
+      },
+      "scope": "Targets for native Fluent metrics. Gmsh Jacobian metrics are distinct; flow stability and measured wall y+ require solver-side verification."
+    },
+    "issues": [
+      "sharp_edge_stair_step_risk"
+    ]
+  },
+  "mesh_generation": {
+    "method": "OCC imported trimmed cap swept through measured STEP height",
+    "step_volume_m3": 1.7974410000000547e-08,
+    "step_height_m": 0.001,
+    "curvature_elements_per_circle": 40,
+    "bulk_size_m": 0.00032,
+    "airfoil_wall_size_m": 6e-05,
+    "leading_trailing_edge_size_m": 1.6e-05,
+    "spanwise_cell_heights_m": [
+      1.8260832231987184e-06,
+      2.099995706678526e-06,
+      2.4149950626803045e-06,
+      2.77724432208235e-06,
+      3.1938309703947022e-06,
+      3.672905615953908e-06,
+      3.1279239116151837e-06,
+      3.7535086939382205e-06,
+      4.504210432725864e-06,
+      5.405052519271037e-06,
+      6.486063023125244e-06,
+      7.783275627750292e-06,
+      9.339930753300351e-06,
+      1.120791690396042e-05,
+      1.3449500284752504e-05,
+      1.6139400341703e-05,
+      1.9367280410043603e-05,
+      2.3240736492052323e-05,
+      2.7888883790462788e-05,
+      3.346666054855534e-05,
+      4.015999265826641e-05,
+      4.819199118991969e-05,
+      5.783038942790362e-05,
+      6.939646731348435e-05,
+      8.327576077618122e-05,
+      8.327576077618122e-05,
+      6.939646731348435e-05,
+      5.783038942790362e-05,
+      4.819199118991969e-05,
+      4.015999265826641e-05,
+      3.346666054855534e-05,
+      2.7888883790462788e-05,
+      2.3240736492052323e-05,
+      1.9367280410043603e-05,
+      1.6139400341703e-05,
+      1.3449500284752504e-05,
+      1.120791690396042e-05,
+      9.339930753300351e-06,
+      7.783275627750292e-06,
+      6.486063023125244e-06,
+      5.405052519271037e-06,
+      4.504210432725864e-06,
+      3.7535086939382205e-06,
+      3.1279239116151837e-06,
+      3.672905615953908e-06,
+      3.1938309703947022e-06,
+      2.77724432208235e-06,
+      2.4149950626803045e-06,
+      2.099995706678526e-06,
+      1.8260832231987184e-06
+    ],
+    "airfoil_boundary_layer": "Gmsh BoundaryLayer quads",
+    "trailing_edge_fan_elements": 12,
+    "side_wall_boundary_layer": "Gmsh BoundaryLayer quads"
+  },
+  "native_reopen": {
+    "status": "limited",
+    "failed_gates": [
+      "native_quality"
+    ],
+    "node_count": 87720,
+    "cell_count": 108450,
+    "cell_families": {
+      "hex8": 53150,
+      "prism6": 55300
+    },
+    "native_quality": {
+      "minSJ": {
+        "minimum": 0.6349206349201617,
+        "below_gate_cells": 0,
+        "evaluated_cells": 108450,
+        "threshold": 0.2
+      },
+      "minSICN": {
+        "minimum": 0.00980836800014167,
+        "below_gate_cells": 77846,
+        "evaluated_cells": 108450,
+        "threshold": 0.2
+      },
+      "volume": {
+        "minimum": 7.311758806394392e-19,
+        "below_gate_cells": 0,
+        "evaluated_cells": 108450,
+        "threshold": 0.0,
+        "total": 1.7975044302598617e-08
+      }
+    },
+    "mesh_bbox_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.008,
+        0.0024,
+        0.001
+      ]
+    ],
+    "fluid_components": 1,
+    "boundary_faces": {
+      "inlet": 1000,
+      "outlet": 1000,
+      "airfoil_wall": 5900,
+      "top_bottom_wall": 4338,
+      "side_walls": 2500
+    },
+    "wall_sequence_check": {
+      "targets_m": [
+        1.8260832231987184e-06,
+        2.099995706678526e-06,
+        2.4149950626803045e-06,
+        2.77724432208235e-06,
+        3.1938309703947022e-06,
+        3.672905615953908e-06
+      ],
+      "relative_tolerance": 0.05,
+      "scope": "Opposite-face normal-distance sequences with a next connected cell. No Fluent boundary layer evidence.",
+      "groups": {
+        "airfoil_wall": {
+          "faces": 5900,
+          "verified_full_stack_faces": 5900,
+          "reasons": {
+            "verified": 5900
+          },
+          "matching_prefix_histogram": {
+            "6": 5900
+          },
+          "maximum_measured_relative_errors": [
+            1.9382685426005963e-05,
+            1.9382240141530005e-05,
+            1.9381743211033253e-05,
+            1.9381191018075228e-05,
+            1.9380580103867118e-05,
+            1.9379907330918655e-05
+          ],
+          "owner_minSJ": 0.9928293233727618,
+          "owner_minSICN": 0.05345064645542457,
+          "coverage": 1.0
+        },
+        "top_bottom_wall": {
+          "faces": 4338,
+          "verified_full_stack_faces": 4338,
+          "reasons": {
+            "verified": 4338
+          },
+          "matching_prefix_histogram": {
+            "6": 4338
+          },
+          "maximum_measured_relative_errors": [
+            7.72715225139109e-14,
+            1.021405182655144e-14,
+            5.995204332975845e-15,
+            1.7763568394002505e-15,
+            4.241051954068098e-14,
+            4.107825191113079e-15
+          ],
+          "owner_minSJ": 0.6349206349201802,
+          "owner_minSICN": 0.00980836800014167,
+          "coverage": 1.0
+        },
+        "side_walls": {
+          "faces": 2500,
+          "verified_full_stack_faces": 2500,
+          "reasons": {
+            "verified": 2500
+          },
+          "matching_prefix_histogram": {
+            "6": 2500
+          },
+          "maximum_measured_relative_errors": [
+            4.141131881851834e-14,
+            1.13464793116691e-13,
+            1.7363888105137448e-13,
+            1.7763568394002505e-15,
+            1.6120438317557273e-13,
+            1.2223555501122974e-13
+          ],
+          "owner_minSJ": 0.9999999999998419,
+          "owner_minSICN": 0.012104843179590112,
+          "coverage": 1.0
+        },
+        "leading_edge": {
+          "faces": 800,
+          "verified_full_stack_faces": 800,
+          "reasons": {
+            "verified": 800
+          },
+          "matching_prefix_histogram": {
+            "6": 800
+          },
+          "maximum_measured_relative_errors": [
+            1.9382685426005963e-05,
+            1.9382240141530005e-05,
+            1.9381743211033253e-05,
+            1.9381191018075228e-05,
+            1.9380580103867118e-05,
+            1.9379907330918655e-05
+          ],
+          "owner_minSJ": 0.9928293233727618,
+          "owner_minSICN": 0.05345064645542457,
+          "coverage": 1.0
+        },
+        "trailing_edge": {
+          "faces": 500,
+          "verified_full_stack_faces": 500,
+          "reasons": {
+            "verified": 500
+          },
+          "matching_prefix_histogram": {
+            "6": 500
+          },
+          "maximum_measured_relative_errors": [
+            5.404896752381205e-09,
+            5.404580782908397e-09,
+            5.403962499705983e-09,
+            5.4034152707771455e-09,
+            5.4027102791565085e-09,
+            5.401853964137615e-09
+          ],
+          "owner_minSJ": 0.9999070105695841,
+          "owner_minSICN": 0.057041189545883726,
+          "coverage": 1.0
+        },
+        "mid_chord": {
+          "faces": 4600,
+          "verified_full_stack_faces": 4600,
+          "reasons": {
+            "verified": 4600
+          },
+          "matching_prefix_histogram": {
+            "6": 4600
+          },
+          "maximum_measured_relative_errors": [
+            2.3831731510437493e-06,
+            2.380041219329776e-06,
+            2.3764594215824886e-06,
+            2.37236598321644e-06,
+            2.367692448990155e-06,
+            2.3623621924206972e-06
+          ],
+          "owner_minSJ": 0.998734117606884,
+          "owner_minSICN": 0.053462741237239465,
+          "coverage": 1.0
+        }
+      }
+    },
+    "geometry_fidelity": {
+      "max_node_to_step_m": 1.7381083054899885e-18,
+      "max_facet_center_to_step_m": 1.0134990965884327e-06,
+      "mesh_to_cad_volume_relative_error": 3.5289202709343215e-05,
+      "local": {
+        "leading_edge": {
+          "face_centers": 800,
+          "max_center_to_step_m": 1.0134990965884327e-06,
+          "nearest_feature_vertex_distance_m": 0.0
+        },
+        "trailing_edge": {
+          "face_centers": 500,
+          "max_center_to_step_m": 2.549137806592608e-08,
+          "nearest_feature_vertex_distance_m": 0.0
+        },
+        "mid_chord": {
+          "face_centers": 4600,
+          "max_center_to_step_m": 5.918109149526648e-07
+        }
+      },
+      "status": "pass"
+    },
+    "schema": "am11-airfoil-mesh-inspection/v1",
+    "read_sha256": "760c43bd0e13ea0a7ee67f6a4a17aa4eb495a0f0e0ed729430648319547e189e",
+    "step_sha256": "2ce9b1bf53d62ea8b6e092f6105626afdd78b250ab38f9e2e0f567f679db7342",
+    "elapsed_s": 7.9849503000004916
+  },
+  "scope": [
+    "CAD curvature and edge angles are finite samples of the imported STEP, with coverage reported separately.",
+    "The imported trimmed cap and measured height drive the Gmsh mesh. Physical names are recovered by geometry and saved in MSH.",
+    "STEP face labels are present. Native Fluent CAD label preservation, Watertight Poly-Hexcore and OQ are pending the next stage.",
+    "The fixed-mass-flux homogeneous wall law estimates geometry sizing. It does not resolve boiling film thickness, phase slip, surface tension or measured wall y+."
+  ]
+}

@@ -1,0 +1,586 @@
+{
+  "schema": "am11-03-gmsh-to-fluent-airfoil/v1",
+  "backend": "Ansys Fluent 2022 R1 (V221)",
+  "status": "accepted",
+  "source_mesh_sha256": "760c43bd0e13ea0a7ee67f6a4a17aa4eb495a0f0e0ed729430648319547e189e",
+  "conversion": {
+    "schema": "am11-gmsh-fluent-bridge-conversion/v1",
+    "status": "pass",
+    "source_file": "airfoil.msh",
+    "fluent_file": "bridge-ascii.msh",
+    "source_sha256": "760c43bd0e13ea0a7ee67f6a4a17aa4eb495a0f0e0ed729430648319547e189e",
+    "fluent_sha256": "bb3d9e3e61c1691e011f0159b52e21730d8a06f5097025d2a18231b3e7c63b5c",
+    "coordinate_unit": "m",
+    "source_gmsh_volume_m3": 1.7975044302598617e-08,
+    "node_count": 87720,
+    "cell_count": 108450,
+    "cell_families": {
+      "hex8": 53150,
+      "prism6": 55300
+    },
+    "boundary_faces": {
+      "inlet": 1000,
+      "outlet": 1000,
+      "airfoil_wall": 5900,
+      "top_bottom_wall": 4338,
+      "side_walls": 2500
+    },
+    "source_volume_m3": 1.7975044302598697e-08,
+    "target_volume_m3": 1.7975044302598697e-08,
+    "topology_audit": {
+      "status": "pass",
+      "mesh_sha256": "bb3d9e3e61c1691e011f0159b52e21730d8a06f5097025d2a18231b3e7c63b5c",
+      "node_count": 87720,
+      "cell_count": 108450,
+      "cell_families": {
+        "hex8": 53150,
+        "prism6": 55300
+      },
+      "boundary_faces": {
+        "inlet": 1000,
+        "outlet": 1000,
+        "airfoil_wall": 5900,
+        "top_bottom_wall": 4338,
+        "side_walls": 2500
+      },
+      "interior_faces": 290331,
+      "face_count": 305069,
+      "source_volume_m3": 1.7975044302598697e-08,
+      "target_volume_m3": 1.7975044302598697e-08
+    }
+  },
+  "solver_import": {
+    "mesh_check_completed": true,
+    "cells": 108450,
+    "face_zones": {
+      "interior": {
+        "id": 3,
+        "type": "interior",
+        "entity": "face"
+      },
+      "inlet": {
+        "id": 4,
+        "type": "velocity-inlet",
+        "entity": "face"
+      },
+      "outlet": {
+        "id": 5,
+        "type": "pressure-outlet",
+        "entity": "face"
+      },
+      "airfoil_wall": {
+        "id": 6,
+        "type": "wall",
+        "entity": "face"
+      },
+      "top_bottom_wall": {
+        "id": 7,
+        "type": "wall",
+        "entity": "face"
+      },
+      "side_walls": {
+        "id": 8,
+        "type": "wall",
+        "entity": "face"
+      }
+    },
+    "native_case_sha256": "83987a8d2882b3d1ef4ea4cd6a8fb520fc628aa9ae3f686de6a750bebdb2f157"
+  },
+  "meshing_mesh_only_export": {
+    "writer": "Fluent V221 Meshing",
+    "mesh_sha256": "c59ae46454f1c86079d31d4eac15ddd00e5d20375b540bf511869d00e5b1b4c0",
+    "source_case_sha256": "83987a8d2882b3d1ef4ea4cd6a8fb520fc628aa9ae3f686de6a750bebdb2f157",
+    "mesh_only_export": true,
+    "case_solution_settings_carried_over": false
+  },
+  "solver_reopen": {
+    "version": "2022 R1",
+    "mesh_path_verified": true,
+    "cells": 108450,
+    "cell_zones": 1,
+    "minimum_orthogonal_quality": 0.231594,
+    "maximum_aspect_ratio": 284.959,
+    "maximum_skewness": 0.76840599,
+    "minimum_volume_m3": 7.311759e-19,
+    "total_volume_m3": 1.797504e-08,
+    "mesh_check_completed": true,
+    "face_zones": {
+      "interior": {
+        "id": 3,
+        "type": "interior",
+        "entity": "face"
+      },
+      "inlet": {
+        "id": 4,
+        "type": "velocity-inlet",
+        "entity": "face"
+      },
+      "outlet": {
+        "id": 5,
+        "type": "pressure-outlet",
+        "entity": "face"
+      },
+      "airfoil_wall": {
+        "id": 6,
+        "type": "wall",
+        "entity": "face"
+      },
+      "top_bottom_wall": {
+        "id": 7,
+        "type": "wall",
+        "entity": "face"
+      },
+      "side_walls": {
+        "id": 8,
+        "type": "wall",
+        "entity": "face"
+      }
+    },
+    "maximum_skewness_source": "V221 Meshing native fluid volume skewness on saved HDF5"
+  },
+  "final_hdf5_sha256": "c59ae46454f1c86079d31d4eac15ddd00e5d20375b540bf511869d00e5b1b4c0",
+  "hdf_inspection": {
+    "schema": "am11-bridge-hdf-inspection/v1",
+    "status": "pass",
+    "failed_gates": [],
+    "mesh_sha256": "c59ae46454f1c86079d31d4eac15ddd00e5d20375b540bf511869d00e5b1b4c0",
+    "source_mesh_sha256": "760c43bd0e13ea0a7ee67f6a4a17aa4eb495a0f0e0ed729430648319547e189e",
+    "topology_identity": {
+      "status": "pass",
+      "node_count": 87720,
+      "cell_count": 108450,
+      "face_count": 305069,
+      "interior_face_count": 290331,
+      "boundary_faces": {
+        "inlet": 1000,
+        "outlet": 1000,
+        "airfoil_wall": 5900,
+        "top_bottom_wall": 4338,
+        "side_walls": 2500
+      },
+      "cell_families": {
+        "hex": 53150,
+        "prism": 55300
+      },
+      "verified_face_owner_incidence_count": 595400,
+      "maximum_coordinate_delta_m": 0.0,
+      "native_writer": "ANSYS_FLUENT_MESHING",
+      "native_coordinate_unit": "m",
+      "unit_evidence": "untagged_raw_coordinates_exactly_matched_to_SI_source",
+      "source_native_volume_m3": 1.7975044302598617e-08,
+      "hdf_closed_boundary_volume_m3": 1.7975044302598697e-08,
+      "volume_relative_error": 4.440892098500626e-15,
+      "volume_relative_tolerance": 1e-12,
+      "method": "Exact SI coordinate bijection, oriented cell-side cycles, distinct shared faces and exact named exterior face sets; independent closed-boundary volume integral."
+    },
+    "native_format": "ANSYS_FLUENT_MESHING",
+    "native_coordinate_unit": "m",
+    "mesh_bbox_m": [
+      [
+        0.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.008,
+        0.0024,
+        0.001
+      ]
+    ],
+    "node_count": 87720,
+    "cell_count": 108450,
+    "face_count": 305069,
+    "cell_families": {
+      "hex": 53150,
+      "prism": 55300
+    },
+    "fluid_zone": {
+      "id": 2,
+      "name": "fluid"
+    },
+    "fluid_components": 1,
+    "boundary_faces": {
+      "side_walls": 2500,
+      "top_bottom_wall": 4338,
+      "airfoil_wall": 5900,
+      "outlet": 1000,
+      "inlet": 1000
+    },
+    "boundary_zones": {
+      "side_walls": {
+        "face_count": 2500,
+        "zone_type": 3,
+        "zone_id": 8
+      },
+      "top_bottom_wall": {
+        "face_count": 4338,
+        "zone_type": 3,
+        "zone_id": 7
+      },
+      "airfoil_wall": {
+        "face_count": 5900,
+        "zone_type": 3,
+        "zone_id": 6
+      },
+      "outlet": {
+        "face_count": 1000,
+        "zone_type": 5,
+        "zone_id": 5
+      },
+      "inlet": {
+        "face_count": 1000,
+        "zone_type": 10,
+        "zone_id": 4
+      }
+    },
+    "boundary_geometry": {
+      "side_walls": {
+        "bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.008,
+            0.0024,
+            0.001
+          ]
+        ],
+        "maximum_plane_distance_m": 0.0
+      },
+      "top_bottom_wall": {
+        "bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.008,
+            0.0024,
+            0.001
+          ]
+        ],
+        "maximum_plane_distance_m": 0.0
+      },
+      "airfoil_wall": {
+        "bounds_m": [
+          [
+            0.0025,
+            0.0009000572074541329,
+            0.0
+          ],
+          [
+            0.0055,
+            0.0014999427925458672,
+            0.001
+          ]
+        ],
+        "maximum_analytic_profile_y_residual_m": 1.7276761618556513e-16
+      },
+      "outlet": {
+        "bounds_m": [
+          [
+            0.008,
+            0.0,
+            0.0
+          ],
+          [
+            0.008,
+            0.0024,
+            0.001
+          ]
+        ],
+        "maximum_plane_distance_m": 0.0
+      },
+      "inlet": {
+        "bounds_m": [
+          [
+            0.0,
+            0.0,
+            0.0
+          ],
+          [
+            0.0,
+            0.0024,
+            0.001
+          ]
+        ],
+        "maximum_plane_distance_m": 0.0
+      }
+    },
+    "wall_sequence_check": {
+      "targets_m": [
+        1.8260832231987184e-06,
+        2.099995706678526e-06,
+        2.4149950626803045e-06,
+        2.77724432208235e-06,
+        3.1938309703947022e-06,
+        3.672905615953908e-06
+      ],
+      "relative_tolerance": 0.05,
+      "scope": "Wall-normal vertex-to-vertex projection along unique extruded HDF face rings. Poly cells with unresolved cap topology remain unknown; native layer roles and core transition size are not inferred.",
+      "edge_window_m": 0.00015,
+      "groups": {
+        "airfoil_wall": {
+          "faces": 5900,
+          "verified_full_stack_faces": 5900,
+          "unknown_faces": 0,
+          "violated_faces": 0,
+          "reasons": {
+            "verified": 5900
+          },
+          "first_layer_min_m": 1.8260271778167377e-06,
+          "first_layer_max_m": 1.826138990439878e-06,
+          "max_relative_errors": [
+            3.069158145074802e-05,
+            3.0479678280292966e-05,
+            3.0239627951456072e-05,
+            2.996826697210242e-05,
+            2.9662244569683693e-05,
+            2.931806319728114e-05
+          ],
+          "wall_adjacent_cell_families": {
+            "hex": 5900
+          },
+          "measured_layer_histogram": {
+            "6": 5900
+          },
+          "coverage": 1.0
+        },
+        "top_bottom_wall": {
+          "faces": 4338,
+          "verified_full_stack_faces": 4338,
+          "unknown_faces": 0,
+          "violated_faces": 0,
+          "reasons": {
+            "verified": 4338
+          },
+          "first_layer_min_m": 1.8260832231987184e-06,
+          "first_layer_max_m": 1.8260832231988596e-06,
+          "max_relative_errors": [
+            7.72715225139109e-14,
+            1.021405182655144e-14,
+            5.995204332975845e-15,
+            1.7763568394002505e-15,
+            4.241051954068098e-14,
+            4.107825191113079e-15
+          ],
+          "wall_adjacent_cell_families": {
+            "hex": 2126,
+            "prism": 2212
+          },
+          "measured_layer_histogram": {
+            "6": 4338
+          },
+          "coverage": 1.0
+        },
+        "side_walls": {
+          "faces": 2500,
+          "verified_full_stack_faces": 2500,
+          "unknown_faces": 0,
+          "violated_faces": 0,
+          "reasons": {
+            "verified": 2500
+          },
+          "first_layer_min_m": 1.8260832231986428e-06,
+          "first_layer_max_m": 1.8260832231987184e-06,
+          "max_relative_errors": [
+            4.141131881851834e-14,
+            1.13464793116691e-13,
+            1.7363888105137448e-13,
+            1.7763568394002505e-15,
+            1.6120438317557273e-13,
+            1.2223555501122974e-13
+          ],
+          "wall_adjacent_cell_families": {
+            "hex": 2500
+          },
+          "measured_layer_histogram": {
+            "6": 2500
+          },
+          "coverage": 1.0
+        },
+        "leading_edge": {
+          "faces": 800,
+          "verified_full_stack_faces": 800,
+          "unknown_faces": 0,
+          "violated_faces": 0,
+          "reasons": {
+            "verified": 800
+          },
+          "first_layer_min_m": 1.8260271778167377e-06,
+          "first_layer_max_m": 1.826138990439878e-06,
+          "max_relative_errors": [
+            3.069158145074802e-05,
+            3.0479678280292966e-05,
+            3.0239627951456072e-05,
+            2.996826697210242e-05,
+            2.9662244569683693e-05,
+            2.931806319728114e-05
+          ],
+          "wall_adjacent_cell_families": {
+            "hex": 800
+          },
+          "measured_layer_histogram": {
+            "6": 800
+          },
+          "coverage": 1.0
+        },
+        "trailing_edge": {
+          "faces": 500,
+          "verified_full_stack_faces": 500,
+          "unknown_faces": 0,
+          "violated_faces": 0,
+          "reasons": {
+            "verified": 500
+          },
+          "first_layer_min_m": 1.826083172284515e-06,
+          "first_layer_max_m": 1.82608325437316e-06,
+          "max_relative_errors": [
+            2.788164465972187e-08,
+            2.7877572694734454e-08,
+            2.787285524608052e-08,
+            2.78674486819952e-08,
+            2.786121477971193e-08,
+            2.785405217586856e-08
+          ],
+          "wall_adjacent_cell_families": {
+            "hex": 500
+          },
+          "measured_layer_histogram": {
+            "6": 500
+          },
+          "coverage": 1.0
+        }
+      }
+    },
+    "boundary_edge_census": {
+      "edges": 28370,
+      "free_edges": 0,
+      "nonmanifold_edges": 0
+    }
+  },
+  "gates": {
+    "status": "accepted",
+    "hard_gates": {
+      "identity": true,
+      "native_clean_reopen": true,
+      "runtime_safety": true,
+      "census": true,
+      "connected_fluid": true,
+      "boundaries": true,
+      "native_positive_volume": true,
+      "native_volume_matches_source": true,
+      "native_aspect_ratio": true,
+      "hard_orthogonal_quality": true
+    },
+    "enhanced_gates": {
+      "phase_orthogonal_quality": true,
+      "phase_max_skewness": true,
+      "strict_six_layer_coverage": true
+    },
+    "hard_failures": [],
+    "phase_limitations": [],
+    "thresholds": {
+      "hard_oq": 0.1,
+      "minimum_oq": 0.15,
+      "maximum_skewness": 0.85,
+      "relative_layer_tolerance": 0.05
+    }
+  },
+  "safety": {
+    "independent_reopen": true,
+    "conversion_sha256_verified": true,
+    "mesh_identity_verified": true,
+    "resource_guard_verified": true,
+    "all_jobs_clean": true
+  },
+  "native_jobs": {
+    "solver_import": {
+      "status": "completed",
+      "elapsed_s": 25.75,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 7,
+      "minimum_resources": {
+        "available": 8338022400,
+        "commit": 29223149568,
+        "disk": 88928968704
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    },
+    "meshing_mesh_only_export": {
+      "status": "completed",
+      "elapsed_s": 36.71899999999732,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 9,
+      "minimum_resources": {
+        "available": 8047067136,
+        "commit": 28764770304,
+        "disk": 88925896704
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    },
+    "solver_reopen": {
+      "status": "completed",
+      "elapsed_s": 22.235000000000582,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 6,
+      "minimum_resources": {
+        "available": 8016850944,
+        "commit": 28775116800,
+        "disk": 88925843456
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    },
+    "meshing_skewness": {
+      "status": "completed",
+      "elapsed_s": 22.031999999991967,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 6,
+      "minimum_resources": {
+        "available": 8329551872,
+        "commit": 28850585600,
+        "disk": 88925798400
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    }
+  },
+  "requested_layers": {
+    "number_of_layers": 6,
+    "growth_ratio": 1.15,
+    "first_height_m": 1.8260832231987184e-06,
+    "target_heights_m": [
+      1.8260832231987184e-06,
+      2.099995706678526e-06,
+      2.4149950626803045e-06,
+      2.77724432208235e-06,
+      3.1938309703947022e-06,
+      3.672905615953908e-06
+    ],
+    "relative_tolerance": 0.05
+  },
+  "native_elapsed_s": 106.73599999998987,
+  "post_run_verification_elapsed_s": 8.952870199995232,
+  "initial_live_elapsed_s": 115.27634709999256,
+  "observed_on": "2026-12-07",
+  "benchmark": "Public NACA 0020 microchannel airfoil fin",
+  "final_filename": "bridge-final.msh.h5",
+  "native_solver_case_filename": "bridge-intermediate.cas.h5",
+  "evidence_scope": "Mesh transport and native quality screening. Realized y-plus, core transition ratio, and multiphase or variable-property flow were not solved.",
+  "native_export_note": "V221 Solver lacks the write-mesh TUI command. Solver wrote the native case, then an independent Meshing process wrote the mesh-only file without geometry edits.",
+  "review_note": "The first independent HDF reader required an explicit unit tag. The Meshing-native file omitted that tag; the unchanged file was rechecked with exact all-node SI identity against the source."
+}

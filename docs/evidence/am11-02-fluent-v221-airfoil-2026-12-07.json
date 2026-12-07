@@ -1,0 +1,1381 @@
+{
+  "schema": "am11-02-fluent-v221-airfoil-evidence/v1",
+  "status": "limited",
+  "backend": "Ansys Fluent 2022 R1 (V221)",
+  "benchmark": "public NACA 0020 airfoil-fin microchannel",
+  "selected_attempt": "refined-01",
+  "identity_chain": {
+    "step_sha256": "2ce9b1bf53d62ea8b6e092f6105626afdd78b250ab38f9e2e0f567f679db7342",
+    "step_file": "NACA0020-fin.step",
+    "boundary_semantics_sha256": "3da56b374a98ca183d35f19c4afe0ef6c1958b38e980b69f2351771edbf0705e",
+    "phase_diagnostics_sha256": "9f52d853574eaf58cf3f885d39d1e32460b14818a6bf7909cf3bfffb39887298",
+    "target_heights_m": [
+      1.8260832231987184e-06,
+      2.099995706678526e-06,
+      2.4149950626803045e-06,
+      2.77724432208235e-06,
+      3.1938309703947022e-06,
+      3.672905615953908e-06
+    ],
+    "status": "pass",
+    "scdoc_sha256": "7cecfa528946031c60eae420f40f3a557bf5e5c468d375cdffa677fc0d9c7a86",
+    "named_geometry": {
+      "bbox_mm": [
+        0.0,
+        0.0,
+        0.0,
+        8.0,
+        2.4,
+        1.0
+      ],
+      "volume_mm3": 17.974260194064627,
+      "faces": {
+        "outlet": [
+          {
+            "bbox_mm": [
+              8.0,
+              0.0,
+              0.0,
+              8.0,
+              2.4,
+              1.0
+            ],
+            "area_mm2": 2.4,
+            "geometry_type": "Plane"
+          }
+        ],
+        "top_bottom_wall": [
+          {
+            "bbox_mm": [
+              0.0,
+              0.0,
+              0.0,
+              8.0,
+              2.4,
+              0.0
+            ],
+            "area_mm2": 17.974450331152404,
+            "geometry_type": "Plane"
+          },
+          {
+            "bbox_mm": [
+              0.0,
+              0.0,
+              1.0,
+              8.0,
+              2.4,
+              1.0
+            ],
+            "area_mm2": 17.974450331152404,
+            "geometry_type": "Plane"
+          }
+        ],
+        "airfoil_wall": [
+          {
+            "bbox_mm": [
+              2.5,
+              0.8999644458323962,
+              0.0,
+              5.5,
+              1.2,
+              1.0
+            ],
+            "area_mm2": 3.13612964317458,
+            "geometry_type": "ProceduralSurface"
+          },
+          {
+            "bbox_mm": [
+              2.5,
+              1.2,
+              0.0,
+              5.5,
+              1.500035554167604,
+              1.0
+            ],
+            "area_mm2": 3.13612964317458,
+            "geometry_type": "ProceduralSurface"
+          }
+        ],
+        "side_walls": [
+          {
+            "bbox_mm": [
+              0.0,
+              0.0,
+              0.0,
+              8.0,
+              0.0,
+              1.0
+            ],
+            "area_mm2": 8.0,
+            "geometry_type": "Plane"
+          },
+          {
+            "bbox_mm": [
+              0.0,
+              2.4,
+              0.0,
+              8.0,
+              2.4,
+              1.0
+            ],
+            "area_mm2": 8.0,
+            "geometry_type": "Plane"
+          }
+        ],
+        "inlet": [
+          {
+            "bbox_mm": [
+              0.0,
+              0.0,
+              0.0,
+              0.0,
+              2.4,
+              1.0
+            ],
+            "area_mm2": 2.4,
+            "geometry_type": "Plane"
+          }
+        ]
+      }
+    },
+    "reopen_geometry_equal": true,
+    "exact_operands": {
+      "source_step_sha256": "2ce9b1bf53d62ea8b6e092f6105626afdd78b250ab38f9e2e0f567f679db7342",
+      "operands_step_sha256": "bf7bf5cf9565d6f98d810ef1e4d9692a9e0af5988845f0cf7603c9992e76b5cc",
+      "method": "original imported z=0 bottom B-spline edges copied and swept through measured height; box uses measured channel bounds",
+      "foil_tool_volume_mm3": 1.2255899999994522,
+      "box_volume_mm3": 19.199999999999996
+    },
+    "source_shape_volume_mm3": 17.97441,
+    "source_leading_edge_radius_mm": 0.1291,
+    "source_trailing_edge_angle_deg": 27.24,
+    "cad_native_jobs": [
+      {
+        "status": "completed",
+        "elapsed_s": 29.187999999994645,
+        "cleanup_verified": true,
+        "remaining_job_members": 0,
+        "sample_seconds": 5,
+        "sample_count": 7,
+        "loopback": "1",
+        "worker_threads": null,
+        "minimum_resources": {
+          "available": 15674560512,
+          "commit": 56069214208,
+          "disk": 88963870720
+        }
+      },
+      {
+        "status": "completed",
+        "elapsed_s": 28.156000000002678,
+        "cleanup_verified": true,
+        "remaining_job_members": 0,
+        "sample_seconds": 5,
+        "sample_count": 7,
+        "loopback": "1",
+        "worker_threads": null,
+        "minimum_resources": {
+          "available": 15646494720,
+          "commit": 56061706240,
+          "disk": 88963780608
+        }
+      }
+    ]
+  },
+  "wall_physics": {
+    "mass_flux_kg_m2_s": 250,
+    "growth_rate": 1.15,
+    "layers": 6,
+    "controlling_state": "gas-like envelope state",
+    "target_first_cell_height_m": 1.8260832231987184e-06,
+    "scope": "prescribed geometry-based treatment with a screening envelope; no CFD solution"
+  },
+  "attempts": [
+    {
+      "name": "uniform-02",
+      "mesh_sha256": "e0c5dc952eb59f67919a524193a8d8a00af7d0c3082a3e4c778936a773ba8972",
+      "mesh_file": "mesh.msh.h5",
+      "mesh_family": "poly_hexcore",
+      "status": "limited",
+      "solver_reopen": {
+        "version": "2022 R1",
+        "mesh_path_verified": true,
+        "cells": 62529,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.175847,
+        "maximum_aspect_ratio": 153.701,
+        "maximum_skewness": 0.82415291,
+        "minimum_volume_m3": 6.374347e-17,
+        "total_volume_m3": 1.797818e-08,
+        "mesh_check_completed": true,
+        "face_zones": {
+          "interior--fluid": {
+            "id": 1505,
+            "type": "interior",
+            "entity": "face"
+          },
+          "inlet": {
+            "id": 33,
+            "type": "velocity-inlet",
+            "entity": "face"
+          },
+          "outlet": {
+            "id": 34,
+            "type": "pressure-outlet",
+            "entity": "face"
+          },
+          "side_walls": {
+            "id": 35,
+            "type": "wall",
+            "entity": "face"
+          },
+          "top_bottom_wall": {
+            "id": 36,
+            "type": "wall",
+            "entity": "face"
+          },
+          "airfoil_wall": {
+            "id": 32,
+            "type": "wall",
+            "entity": "face"
+          }
+        },
+        "maximum_skewness_source": "Fluent V221 Meshing volume skewness on the same saved mesh"
+      },
+      "runtime_safety": {
+        "independent_reopen": true,
+        "meshing_cleanup_verified": true,
+        "solver_cleanup_verified": true,
+        "mesh_identity_verified": true,
+        "resource_guard_verified": true
+      },
+      "hdf_inspection": {
+        "schema": "am11-fluent-hdf-inspection/v1",
+        "status": "pass",
+        "failed_gates": [],
+        "mesh_sha256": "e0c5dc952eb59f67919a524193a8d8a00af7d0c3082a3e4c778936a773ba8972",
+        "native_format": "ANSYS_FLUENT_MESHING",
+        "native_coordinate_unit": "mm",
+        "mesh_bbox_m": [
+          [
+            0.0,
+            0.0,
+            -1.2317653757999007e-16
+          ],
+          [
+            0.008,
+            0.002400000095367432,
+            0.001
+          ]
+        ],
+        "node_count": 186028,
+        "face_count": 293094,
+        "cell_count": 62529,
+        "cell_families": {
+          "hex": 2624,
+          "poly": 59905
+        },
+        "fluid_zone": {
+          "id": 1503,
+          "name": "fluid"
+        },
+        "fluid_components": 1,
+        "boundary_faces": {
+          "airfoil_wall": 2726,
+          "top_bottom_wall": 2791,
+          "side_walls": 897,
+          "outlet": 420,
+          "inlet": 416
+        },
+        "boundary_zones": {
+          "airfoil_wall": {
+            "face_count": 2726,
+            "zone_type": 3,
+            "zone_id": 32
+          },
+          "top_bottom_wall": {
+            "face_count": 2791,
+            "zone_type": 3,
+            "zone_id": 36
+          },
+          "side_walls": {
+            "face_count": 897,
+            "zone_type": 3,
+            "zone_id": 35
+          },
+          "outlet": {
+            "face_count": 420,
+            "zone_type": 5,
+            "zone_id": 34
+          },
+          "inlet": {
+            "face_count": 416,
+            "zone_type": 10,
+            "zone_id": 33
+          }
+        },
+        "boundary_geometry": {
+          "airfoil_wall": {
+            "bounds_m": [
+              [
+                0.0025003309676097044,
+                0.0009006987189900933,
+                -1.2317653757999007e-16
+              ],
+              [
+                0.0055,
+                0.0014994865928154343,
+                0.001
+              ]
+            ],
+            "maximum_analytic_profile_y_residual_m": 1.3657546484648968e-05
+          },
+          "top_bottom_wall": {
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                -1.2317653757999007e-16
+              ],
+              [
+                0.008,
+                0.002400000095367432,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 1.2317653757999007e-16
+          },
+          "side_walls": {
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.008,
+                0.002400000095367432,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 9.536743226720712e-11
+          },
+          "outlet": {
+            "bounds_m": [
+              [
+                0.008,
+                0.0,
+                0.0
+              ],
+              [
+                0.008,
+                0.0024000000953674316,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 0.0
+          },
+          "inlet": {
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0024000000953674316,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 0.0
+          }
+        },
+        "boundary_edge_census": {
+          "edges": 20671,
+          "free_edges": 0,
+          "nonmanifold_edges": 0
+        },
+        "wall_sequence_check": {
+          "targets_m": [
+            1.8260832231987184e-06,
+            2.099995706678526e-06,
+            2.4149950626803045e-06,
+            2.77724432208235e-06,
+            3.1938309703947022e-06,
+            3.672905615953908e-06
+          ],
+          "relative_tolerance": 0.05,
+          "scope": "Wall-normal vertex-to-vertex projection along unique extruded HDF face rings. Poly cells with unresolved cap topology remain unknown; native layer roles and core transition size are not inferred.",
+          "edge_window_m": 0.00015,
+          "groups": {
+            "airfoil_wall": {
+              "faces": 2726,
+              "verified_full_stack_faces": 873,
+              "unknown_faces": 2,
+              "violated_faces": 1851,
+              "reasons": {
+                "layer_height_out_of_tolerance": 1840,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 7,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 3,
+                "opposite_cap_arity_mismatch": 1,
+                "unresolved_side_faces": 1,
+                "verified": 873,
+                "nonpositive_normal_layer_height": 1
+              },
+              "first_layer_min_m": 2.8174449909133832e-08,
+              "first_layer_max_m": 1.8250936552985334e-06,
+              "max_relative_errors": [
+                0.984571103030134,
+                0.9987695448014843,
+                0.9854997086747165,
+                0.988312998266376,
+                0.8942656374948196,
+                0.8452788579957027
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 2726
+              },
+              "measured_layer_histogram": {
+                "6": 2713,
+                "3": 6,
+                "0": 2,
+                "4": 4,
+                "2": 1
+              },
+              "coverage": 0.3202494497432135
+            },
+            "top_bottom_wall": {
+              "faces": 2791,
+              "verified_full_stack_faces": 731,
+              "unknown_faces": 2,
+              "violated_faces": 2058,
+              "reasons": {
+                "layer_height_out_of_tolerance": 2052,
+                "verified": 731,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 4,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 2,
+                "unresolved_side_faces": 2
+              },
+              "first_layer_min_m": 8.894387552488628e-07,
+              "first_layer_max_m": 2.1386489103286894e-06,
+              "max_relative_errors": [
+                0.5129254001409376,
+                0.7248173753331231,
+                0.5376556792827211,
+                0.7039713427228225,
+                0.7515372861247193,
+                1.5757029668354292
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 2791
+              },
+              "measured_layer_histogram": {
+                "6": 2783,
+                "5": 8
+              },
+              "coverage": 0.2619132927266213
+            },
+            "side_walls": {
+              "faces": 897,
+              "verified_full_stack_faces": 64,
+              "unknown_faces": 0,
+              "violated_faces": 833,
+              "reasons": {
+                "layer_height_out_of_tolerance": 811,
+                "verified": 64,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 12,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 4,
+                "layer_height_out_of_tolerance_before_unresolved_nonextruded_or_split_shell": 6
+              },
+              "first_layer_min_m": 9.79017973585447e-07,
+              "first_layer_max_m": 1.8090110985749357e-06,
+              "max_relative_errors": [
+                0.4638700136182631,
+                0.22375702352502402,
+                0.18181133829182383,
+                0.18225966011267603,
+                0.5207948258735402,
+                0.9222837055352788
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 897
+              },
+              "measured_layer_histogram": {
+                "6": 875,
+                "5": 16,
+                "3": 2,
+                "2": 4
+              },
+              "coverage": 0.0713489409141583
+            },
+            "leading_edge": {
+              "faces": 545,
+              "verified_full_stack_faces": 19,
+              "unknown_faces": 0,
+              "violated_faces": 526,
+              "reasons": {
+                "layer_height_out_of_tolerance": 526,
+                "verified": 19
+              },
+              "first_layer_min_m": 1.4646535291064966e-06,
+              "first_layer_max_m": 1.7768061040925756e-06,
+              "max_relative_errors": [
+                0.197926189508007,
+                0.19565744314275502,
+                0.19512289299787589,
+                0.1973453163102944,
+                0.19917354213077343,
+                0.19075230581859304
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 545
+              },
+              "measured_layer_histogram": {
+                "6": 545
+              },
+              "coverage": 0.03486238532110092
+            },
+            "trailing_edge": {
+              "faces": 658,
+              "verified_full_stack_faces": 60,
+              "unknown_faces": 2,
+              "violated_faces": 596,
+              "reasons": {
+                "layer_height_out_of_tolerance": 585,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 7,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 3,
+                "opposite_cap_arity_mismatch": 1,
+                "unresolved_side_faces": 1,
+                "nonpositive_normal_layer_height": 1,
+                "verified": 60
+              },
+              "first_layer_min_m": 2.8174449909133832e-08,
+              "first_layer_max_m": 1.8142532568424789e-06,
+              "max_relative_errors": [
+                0.984571103030134,
+                0.9987695448014843,
+                0.9854997086747165,
+                0.988312998266376,
+                0.8942656374948196,
+                0.8452788579957027
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 658
+              },
+              "measured_layer_histogram": {
+                "6": 645,
+                "3": 6,
+                "0": 2,
+                "4": 4,
+                "2": 1
+              },
+              "coverage": 0.0911854103343465
+            }
+          }
+        },
+        "step_geometry_scope": "Axis-plane and analytic NACA 0020 vertex checks in SI, separate from STEP SHA-256 binding and native Fluent checks."
+      },
+      "verdict": {
+        "schema": "am11-fluent-airfoil-gates/v1",
+        "status": "limited",
+        "hard_gates": {
+          "fresh_mesh_reopen": true,
+          "runtime_safety": true,
+          "mesh_identity": true,
+          "exclusive_cell_limit": true,
+          "native_cell_count_matches_hdf": true,
+          "cell_family_census": true,
+          "poly_hexcore_family_evidence": true,
+          "single_connected_fluid": true,
+          "named_boundaries": true,
+          "hdf_topology": true,
+          "positive_volume": true,
+          "measured_aspect_ratio": true,
+          "native_skewness_value_valid": true,
+          "hard_orthogonal_quality": true
+        },
+        "phase_gates": {
+          "phase_orthogonal_quality": true,
+          "phase_max_skewness": true,
+          "phase_wall_layers": false
+        },
+        "hard_failures": [],
+        "phase_limitations": [
+          "phase_wall_layers"
+        ],
+        "warnings": [
+          "phase_layer_coverage_not_verified"
+        ],
+        "thresholds": {
+          "hard_minimum_oq": 0.1,
+          "phase_minimum_oq": 0.15,
+          "meshing_optimization_target_oq": 0.2,
+          "phase_maximum_skewness": 0.85,
+          "exclusive_cell_limit": 1000000
+        },
+        "meshing_optimization_target_met": false
+      },
+      "requested_sizing": {
+        "fin_curvature": {
+          "AddChild": "yes",
+          "BOIControlName": "fin_curvature",
+          "BOICurvatureNormalAngle": 10.0,
+          "BOIExecution": "Curvature",
+          "BOIFaceLabelList": [
+            "airfoil_wall"
+          ],
+          "BOIGrowthRate": 1.18,
+          "BOIMaxSize": 0.16,
+          "BOIMinSize": 0.025,
+          "BOIScopeTo": "faces",
+          "BOIZoneorLabel": "label"
+        },
+        "wall_gap": {
+          "AddChild": "yes",
+          "BOICellsPerGap": 4.0,
+          "BOIControlName": "wall_gap",
+          "BOIExecution": "Proximity",
+          "BOIFaceLabelList": [
+            "airfoil_wall",
+            "side_walls",
+            "top_bottom_wall"
+          ],
+          "BOIGrowthRate": 1.18,
+          "BOIMaxSize": 0.16,
+          "BOIMinSize": 0.025,
+          "BOIScopeTo": "faces",
+          "BOIZoneorLabel": "label"
+        },
+        "Generate the Surface Mesh": {
+          "CFDSurfaceMeshControls": {
+            "CellsPerGap": 4.0,
+            "CurvatureNormalAngle": 10.0,
+            "GrowthRate": 1.18,
+            "MaxSize": 0.16,
+            "MinSize": 0.025,
+            "ScopeProximityTo": "faces-and-edges",
+            "SizeFunctions": "Curvature & Proximity"
+          },
+          "OriginalZones": [
+            "airfoil_wall",
+            "inlet",
+            "outlet",
+            "side_walls",
+            "top_bottom_wall"
+          ],
+          "SurfaceMeshPreferences": {
+            "SelfIntersectCheck": "yes",
+            "ShowSurfaceMeshPreferences": true
+          }
+        },
+        "airfoil_layers": {
+          "AddChild": "yes",
+          "BLControlName": "airfoil_layers",
+          "BLRegionList": [
+            "fluid"
+          ],
+          "BLZoneList": [
+            "top_bottom_wall",
+            "side_walls",
+            "airfoil_wall"
+          ],
+          "FaceScope": {
+            "GrowOn": "only-walls",
+            "RegionsType": "fluid-regions"
+          },
+          "FirstHeight": 0.0018260832231987185,
+          "NumberOfLayers": 6,
+          "OffsetMethodType": "uniform",
+          "Rate": 1.15
+        },
+        "Generate the Volume Mesh": {
+          "MeshSolidRegions": false,
+          "VolumeFill": "poly-hexcore",
+          "VolumeFillControls": {
+            "HexMaxCellLength": 0.2,
+            "HexMinCellLength": 0.08
+          }
+        },
+        "Improve Volume Mesh": {
+          "CellQualityLimit": 0.2
+        }
+      },
+      "native_jobs": {
+        "watertight_meshing": {
+          "status": "completed",
+          "elapsed_s": 59.43699999999808,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 13,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15073611776,
+            "commit": 51850891264,
+            "disk": 88952881152
+          }
+        },
+        "solver_reopen": {
+          "status": "completed",
+          "elapsed_s": 18.125,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 5,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15564677120,
+            "commit": 52560093184,
+            "disk": 88952832000
+          }
+        },
+        "meshing_skewness_probe": {
+          "status": "completed",
+          "elapsed_s": 21.139999999999418,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 6,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15844253696,
+            "commit": 53385564160,
+            "disk": 88942383104
+          }
+        }
+      },
+      "meshing_and_reopen_workflow_elapsed_s": 81.37443709999934,
+      "serial_native_elapsed_s": 98.7019999999975
+    },
+    {
+      "name": "refined-01",
+      "mesh_sha256": "97b91e12d71aa2c5baee9406f908c5a50ec58a7c4665fc36c75133032ea519a8",
+      "mesh_file": "mesh.msh.h5",
+      "mesh_family": "poly_hexcore",
+      "status": "limited",
+      "solver_reopen": {
+        "version": "2022 R1",
+        "mesh_path_verified": true,
+        "cells": 67773,
+        "cell_zones": 1,
+        "minimum_orthogonal_quality": 0.184901,
+        "maximum_aspect_ratio": 146.398,
+        "maximum_skewness": 0.81509939,
+        "minimum_volume_m3": 5.525367e-17,
+        "total_volume_m3": 1.797612e-08,
+        "mesh_check_completed": true,
+        "face_zones": {
+          "interior--fluid": {
+            "id": 1499,
+            "type": "interior",
+            "entity": "face"
+          },
+          "inlet": {
+            "id": 33,
+            "type": "velocity-inlet",
+            "entity": "face"
+          },
+          "outlet": {
+            "id": 34,
+            "type": "pressure-outlet",
+            "entity": "face"
+          },
+          "side_walls": {
+            "id": 35,
+            "type": "wall",
+            "entity": "face"
+          },
+          "top_bottom_wall": {
+            "id": 36,
+            "type": "wall",
+            "entity": "face"
+          },
+          "airfoil_wall": {
+            "id": 32,
+            "type": "wall",
+            "entity": "face"
+          }
+        },
+        "maximum_skewness_source": "Fluent V221 Meshing volume skewness on the same saved mesh"
+      },
+      "runtime_safety": {
+        "independent_reopen": true,
+        "meshing_cleanup_verified": true,
+        "solver_cleanup_verified": true,
+        "mesh_identity_verified": true,
+        "resource_guard_verified": true
+      },
+      "hdf_inspection": {
+        "schema": "am11-fluent-hdf-inspection/v1",
+        "status": "pass",
+        "failed_gates": [],
+        "mesh_sha256": "97b91e12d71aa2c5baee9406f908c5a50ec58a7c4665fc36c75133032ea519a8",
+        "native_format": "ANSYS_FLUENT_MESHING",
+        "native_coordinate_unit": "mm",
+        "mesh_bbox_m": [
+          [
+            0.0,
+            0.0,
+            -1.630984577590457e-16
+          ],
+          [
+            0.008,
+            0.002400000095367432,
+            0.001
+          ]
+        ],
+        "node_count": 201045,
+        "face_count": 316657,
+        "cell_count": 67773,
+        "cell_families": {
+          "hex": 2483,
+          "poly": 65290
+        },
+        "fluid_zone": {
+          "id": 1497,
+          "name": "fluid"
+        },
+        "fluid_components": 1,
+        "boundary_faces": {
+          "airfoil_wall": 3220,
+          "top_bottom_wall": 3010,
+          "side_walls": 905,
+          "outlet": 418,
+          "inlet": 414
+        },
+        "boundary_zones": {
+          "airfoil_wall": {
+            "face_count": 3220,
+            "zone_type": 3,
+            "zone_id": 32
+          },
+          "top_bottom_wall": {
+            "face_count": 3010,
+            "zone_type": 3,
+            "zone_id": 36
+          },
+          "side_walls": {
+            "face_count": 905,
+            "zone_type": 3,
+            "zone_id": 35
+          },
+          "outlet": {
+            "face_count": 418,
+            "zone_type": 5,
+            "zone_id": 34
+          },
+          "inlet": {
+            "face_count": 414,
+            "zone_type": 10,
+            "zone_id": 33
+          }
+        },
+        "boundary_geometry": {
+          "airfoil_wall": {
+            "bounds_m": [
+              [
+                0.0025003310810168622,
+                0.0009000886940701911,
+                -1.630984577590457e-16
+              ],
+              [
+                0.005500000000000001,
+                0.0014998949455751391,
+                0.001
+              ]
+            ],
+            "maximum_analytic_profile_y_residual_m": 1.2625303575187375e-05
+          },
+          "top_bottom_wall": {
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                -1.630984577590457e-16
+              ],
+              [
+                0.008,
+                0.002400000095367432,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 1.630984577590457e-16
+          },
+          "side_walls": {
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.008,
+                0.002400000095367432,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 9.536743226720712e-11
+          },
+          "outlet": {
+            "bounds_m": [
+              [
+                0.008,
+                0.0,
+                0.0
+              ],
+              [
+                0.008,
+                0.0024000000953674316,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 0.0
+          },
+          "inlet": {
+            "bounds_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.0,
+                0.0024000000953674316,
+                0.001
+              ]
+            ],
+            "maximum_plane_distance_m": 0.0
+          }
+        },
+        "boundary_edge_census": {
+          "edges": 22786,
+          "free_edges": 0,
+          "nonmanifold_edges": 0
+        },
+        "wall_sequence_check": {
+          "targets_m": [
+            1.8260832231987184e-06,
+            2.099995706678526e-06,
+            2.4149950626803045e-06,
+            2.77724432208235e-06,
+            3.1938309703947022e-06,
+            3.672905615953908e-06
+          ],
+          "relative_tolerance": 0.05,
+          "scope": "Wall-normal vertex-to-vertex projection along unique extruded HDF face rings. Poly cells with unresolved cap topology remain unknown; native layer roles and core transition size are not inferred.",
+          "edge_window_m": 0.00015,
+          "groups": {
+            "airfoil_wall": {
+              "faces": 3220,
+              "verified_full_stack_faces": 1156,
+              "unknown_faces": 3,
+              "violated_faces": 2061,
+              "reasons": {
+                "layer_height_out_of_tolerance": 2041,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 7,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 8,
+                "opposite_cap_arity_mismatch": 2,
+                "unresolved_side_faces": 1,
+                "verified": 1156,
+                "nonpositive_normal_layer_height": 5
+              },
+              "first_layer_min_m": 5.6301803635918036e-09,
+              "first_layer_max_m": 2.0017988956324117e-06,
+              "max_relative_errors": [
+                0.9969167996879521,
+                0.9944101941925769,
+                0.9946125944993149,
+                0.99879258882896,
+                0.9315352321799377,
+                0.9096134385704734
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 3220
+              },
+              "measured_layer_histogram": {
+                "6": 3197,
+                "2": 5,
+                "1": 7,
+                "4": 4,
+                "0": 2,
+                "3": 3,
+                "5": 2
+              },
+              "coverage": 0.3590062111801242
+            },
+            "top_bottom_wall": {
+              "faces": 3010,
+              "verified_full_stack_faces": 730,
+              "unknown_faces": 0,
+              "violated_faces": 2280,
+              "reasons": {
+                "layer_height_out_of_tolerance": 2276,
+                "verified": 730,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 3,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 1
+              },
+              "first_layer_min_m": 8.57833736110902e-07,
+              "first_layer_max_m": 2.160829052951607e-06,
+              "max_relative_errors": [
+                0.5302329460054677,
+                0.5000903815516498,
+                0.5479454999028566,
+                0.562082228470308,
+                0.3667626732247331,
+                0.7497471781519844
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 3010
+              },
+              "measured_layer_histogram": {
+                "6": 3006,
+                "5": 4
+              },
+              "coverage": 0.2425249169435216
+            },
+            "side_walls": {
+              "faces": 905,
+              "verified_full_stack_faces": 79,
+              "unknown_faces": 4,
+              "violated_faces": 822,
+              "reasons": {
+                "layer_height_out_of_tolerance": 810,
+                "verified": 79,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 4,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 8,
+                "unresolved_nonextruded_or_split_shell": 4
+              },
+              "first_layer_min_m": 1.0847093462051927e-06,
+              "first_layer_max_m": 1.9964692522783013e-06,
+              "max_relative_errors": [
+                0.40599128647317284,
+                0.2373793614489179,
+                0.18711935561410598,
+                0.18761850607787822,
+                0.22306685614871713,
+                0.754426049821376
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 905
+              },
+              "measured_layer_histogram": {
+                "6": 889,
+                "5": 12,
+                "0": 4
+              },
+              "coverage": 0.08729281767955802
+            },
+            "leading_edge": {
+              "faces": 601,
+              "verified_full_stack_faces": 34,
+              "unknown_faces": 1,
+              "violated_faces": 566,
+              "reasons": {
+                "layer_height_out_of_tolerance": 565,
+                "verified": 34,
+                "opposite_cap_arity_mismatch": 1,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 1
+              },
+              "first_layer_min_m": 1.469965728044591e-06,
+              "first_layer_max_m": 1.7758664738078897e-06,
+              "max_relative_errors": [
+                0.1950171222373548,
+                0.1943421780374207,
+                0.19376462163063268,
+                0.19311407886712106,
+                0.19313184920336157,
+                0.18798894126896337
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 601
+              },
+              "measured_layer_histogram": {
+                "6": 599,
+                "1": 2
+              },
+              "coverage": 0.056572379367720464
+            },
+            "trailing_edge": {
+              "faces": 656,
+              "verified_full_stack_faces": 56,
+              "unknown_faces": 2,
+              "violated_faces": 598,
+              "reasons": {
+                "layer_height_out_of_tolerance": 579,
+                "layer_height_out_of_tolerance_before_unresolved_side_faces": 6,
+                "layer_height_out_of_tolerance_before_opposite_cap_arity_mismatch": 8,
+                "opposite_cap_arity_mismatch": 1,
+                "unresolved_side_faces": 1,
+                "nonpositive_normal_layer_height": 5,
+                "verified": 56
+              },
+              "first_layer_min_m": 5.6301803635918036e-09,
+              "first_layer_max_m": 2.0017988956324117e-06,
+              "max_relative_errors": [
+                0.9969167996879521,
+                0.9944101941925769,
+                0.9946125944993149,
+                0.99879258882896,
+                0.9315352321799377,
+                0.9096134385704734
+              ],
+              "wall_adjacent_cell_families": {
+                "poly": 656
+              },
+              "measured_layer_histogram": {
+                "6": 635,
+                "2": 5,
+                "1": 5,
+                "4": 4,
+                "0": 2,
+                "3": 3,
+                "5": 2
+              },
+              "coverage": 0.08536585365853659
+            }
+          }
+        },
+        "step_geometry_scope": "Axis-plane and analytic NACA 0020 vertex checks in SI, separate from STEP SHA-256 binding and native Fluent checks."
+      },
+      "verdict": {
+        "schema": "am11-fluent-airfoil-gates/v1",
+        "status": "limited",
+        "hard_gates": {
+          "fresh_mesh_reopen": true,
+          "runtime_safety": true,
+          "mesh_identity": true,
+          "exclusive_cell_limit": true,
+          "native_cell_count_matches_hdf": true,
+          "cell_family_census": true,
+          "poly_hexcore_family_evidence": true,
+          "single_connected_fluid": true,
+          "named_boundaries": true,
+          "hdf_topology": true,
+          "positive_volume": true,
+          "measured_aspect_ratio": true,
+          "native_skewness_value_valid": true,
+          "hard_orthogonal_quality": true
+        },
+        "phase_gates": {
+          "phase_orthogonal_quality": true,
+          "phase_max_skewness": true,
+          "phase_wall_layers": false
+        },
+        "hard_failures": [],
+        "phase_limitations": [
+          "phase_wall_layers"
+        ],
+        "warnings": [
+          "phase_layer_coverage_not_verified"
+        ],
+        "thresholds": {
+          "hard_minimum_oq": 0.1,
+          "phase_minimum_oq": 0.15,
+          "meshing_optimization_target_oq": 0.2,
+          "phase_maximum_skewness": 0.85,
+          "exclusive_cell_limit": 1000000
+        },
+        "meshing_optimization_target_met": false
+      },
+      "requested_sizing": {
+        "fin_curvature": {
+          "AddChild": "yes",
+          "BOIControlName": "fin_curvature",
+          "BOICurvatureNormalAngle": 10.0,
+          "BOIExecution": "Curvature",
+          "BOIFaceLabelList": [
+            "airfoil_wall"
+          ],
+          "BOIGrowthRate": 1.18,
+          "BOIMaxSize": 0.075,
+          "BOIMinSize": 0.018,
+          "BOIScopeTo": "faces",
+          "BOIZoneorLabel": "label"
+        },
+        "wall_gap": {
+          "AddChild": "yes",
+          "BOICellsPerGap": 4.0,
+          "BOIControlName": "wall_gap",
+          "BOIExecution": "Proximity",
+          "BOIFaceLabelList": [
+            "airfoil_wall",
+            "side_walls",
+            "top_bottom_wall"
+          ],
+          "BOIGrowthRate": 1.18,
+          "BOIMaxSize": 0.16,
+          "BOIMinSize": 0.025,
+          "BOIScopeTo": "faces",
+          "BOIZoneorLabel": "label"
+        },
+        "Generate the Surface Mesh": {
+          "CFDSurfaceMeshControls": {
+            "CellsPerGap": 4.0,
+            "CurvatureNormalAngle": 10.0,
+            "GrowthRate": 1.18,
+            "MaxSize": 0.16,
+            "MinSize": 0.025,
+            "ScopeProximityTo": "faces-and-edges",
+            "SizeFunctions": "Curvature & Proximity"
+          },
+          "OriginalZones": [
+            "airfoil_wall",
+            "inlet",
+            "outlet",
+            "side_walls",
+            "top_bottom_wall"
+          ],
+          "SurfaceMeshPreferences": {
+            "SelfIntersectCheck": "yes",
+            "ShowSurfaceMeshPreferences": true
+          }
+        },
+        "airfoil_layers": {
+          "AddChild": "yes",
+          "BLControlName": "airfoil_layers",
+          "BLRegionList": [
+            "fluid"
+          ],
+          "BLZoneList": [
+            "top_bottom_wall",
+            "side_walls",
+            "airfoil_wall"
+          ],
+          "FaceScope": {
+            "GrowOn": "only-walls",
+            "RegionsType": "fluid-regions"
+          },
+          "FirstHeight": 0.0018260832231987185,
+          "NumberOfLayers": 6,
+          "OffsetMethodType": "uniform",
+          "Rate": 1.15
+        },
+        "Generate the Volume Mesh": {
+          "MeshSolidRegions": false,
+          "VolumeFill": "poly-hexcore",
+          "VolumeFillControls": {
+            "HexMaxCellLength": 0.2,
+            "HexMinCellLength": 0.08
+          }
+        },
+        "Improve Volume Mesh": {
+          "CellQualityLimit": 0.2
+        }
+      },
+      "native_jobs": {
+        "watertight_meshing": {
+          "status": "completed",
+          "elapsed_s": 56.5309999999954,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 13,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15043665920,
+            "commit": 51827810304,
+            "disk": 88940888064
+          }
+        },
+        "solver_reopen": {
+          "status": "completed",
+          "elapsed_s": 18.125,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 5,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15607787520,
+            "commit": 52645773312,
+            "disk": 88942489600
+          }
+        },
+        "meshing_skewness_probe": {
+          "status": "completed",
+          "elapsed_s": 21.25,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 6,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15843323904,
+            "commit": 53370060800,
+            "disk": 88942424064
+          }
+        }
+      },
+      "meshing_and_reopen_workflow_elapsed_s": 78.7657657000018,
+      "serial_native_elapsed_s": 95.9059999999954
+    }
+  ],
+  "retained_diagnostics": {
+    "direct_v221_step_import": {
+      "status": "rejected",
+      "native_geometry_zones": 1,
+      "faceted_shell_volume_mm3": 20.42025078,
+      "reason": "Cavity sign mismatch"
+    },
+    "direct_spaceclaim_step_import": {
+      "status": "rejected",
+      "native_volume_mm3": 20.4255905427,
+      "reason": "Imported volume was box plus foil"
+    },
+    "uniform-01": {
+      "status": "rejected",
+      "reason": "V221 Update Boundaries rejected explicit arrays; no volume mesh saved"
+    },
+    "uniform-02_initial_parser": "Independent Solver reopen succeeded. The recheck recognizes the separately echoed mesh check verbosity argument.",
+    "surface_intersection_probes": [
+      {
+        "name": "surface-intersection-probe",
+        "job": {
+          "status": "timed_out",
+          "elapsed_s": 120.04699999999866,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 25,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15561986048,
+            "commit": 52650569728,
+            "disk": 88942333952
+          }
+        },
+        "native_marked_faces": null
+      },
+      {
+        "name": "surface-intersection-probe-02",
+        "job": {
+          "status": "timed_out",
+          "elapsed_s": 65.09399999999732,
+          "cleanup_verified": true,
+          "remaining_job_members": 0,
+          "sample_seconds": 5,
+          "sample_count": 14,
+          "loopback": "1",
+          "worker_threads": 1,
+          "minimum_resources": {
+            "available": 15660769280,
+            "commit": 53276762112,
+            "disk": 88942284800
+          }
+        },
+        "native_marked_faces": null
+      }
+    ],
+    "independent_native_intersection_marked_faces": null,
+    "hdf_edge_count_scope": "Exterior edge incidence measures free/nonmanifold edges on the saved mesh."
+  },
+  "scope": "Mesh generation and independent reopen; no variable-property or phase-change solve, realized y-plus, or core transition ratio verified."
+}

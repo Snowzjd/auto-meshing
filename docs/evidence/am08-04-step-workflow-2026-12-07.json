@@ -1,0 +1,1162 @@
+{
+  "schema": "am08-04-step-evidence/v1",
+  "observed_on": "2026-12-07",
+  "status": "pass",
+  "backend": {
+    "gmsh_version": "4.15.2",
+    "cad_kernel": "OpenCASCADE",
+    "source_format": "STEP",
+    "native_mesh_format": "MSH 4.1",
+    "source_unit": "mm",
+    "coordinate_unit": "m",
+    "volume_element": "hex8"
+  },
+  "elapsed_s": 59.33518500000355,
+  "cases": {
+    "PCHE-2F1S": {
+      "status": "pass",
+      "step_sha256": "554264694530b61ae3d76ed3f0c73dd174ff8a09f02840048d155c6de958bb7a",
+      "job_sha256": "b3b290cdc5076575fc93ec7f5993fb765eb78502be075ceac48e7f2b5580bf42",
+      "elapsed_s": 37.76532739999675,
+      "grids": {
+        "coarse": {
+          "status": "pass",
+          "mesh_sha256": "ec6cfbfd980589b152f5e05a5771610fc644e562f9190da28c08f336830f8590",
+          "contract_sha256": "1dc800292559a51dd118b9ece354fe4713c499c3ceac538fd756b8992d173a81",
+          "first_cell_height_m": 3.8188130791298664e-05,
+          "target_heights_m": [
+            3.8188130791298664e-05,
+            4.00975373308636e-05,
+            4.210241419740678e-05,
+            4.420753490727712e-05,
+            4.641791165264098e-05,
+            4.873880723527303e-05
+          ],
+          "measured_layers": [
+            {
+              "min_m": 3.818813079129856e-05,
+              "max_m": 3.8188130791298664e-05,
+              "mean_m": 3.8188130791298596e-05,
+              "faces": 1088
+            },
+            {
+              "min_m": 4.00975373308636e-05,
+              "max_m": 4.009753733086362e-05,
+              "mean_m": 4.0097537330863614e-05,
+              "faces": 1088
+            },
+            {
+              "min_m": 4.2102414197406785e-05,
+              "max_m": 4.2102414197406866e-05,
+              "mean_m": 4.210241419740684e-05,
+              "faces": 1088
+            },
+            {
+              "min_m": 4.420753490727699e-05,
+              "max_m": 4.420753490727721e-05,
+              "mean_m": 4.420753490727711e-05,
+              "faces": 1088
+            },
+            {
+              "min_m": 4.641791165264095e-05,
+              "max_m": 4.641791165264117e-05,
+              "mean_m": 4.6417911652641e-05,
+              "faces": 1088
+            },
+            {
+              "min_m": 4.873880723527298e-05,
+              "max_m": 4.873880723527341e-05,
+              "mean_m": 4.873880723527307e-05,
+              "faces": 1088
+            }
+          ],
+          "elapsed_s": 5.141,
+          "independent_export_import_and_reopen": true,
+          "metrics": {
+            "node_count": 9835,
+            "cell_count": 8568,
+            "mesh_family": "all_hex",
+            "cells_by_domain": {
+              "cold_fluid": 3264,
+              "hot_fluid": 4896,
+              "solid_plate": 408
+            },
+            "n_layers": 6,
+            "target_wall_faces": 1088,
+            "verified_faces": 1088,
+            "violated_faces": 0,
+            "unknown_faces": 0,
+            "max_layer_relative_error": 7.785803180166824e-15,
+            "max_total_height_relative_error": 8.347968597337252e-16,
+            "paired_interface_faces": 408,
+            "matched_periodic_faces": 544,
+            "max_periodic_vertex_error_m": 0.0,
+            "max_periodic_area_relative_error": 0.0,
+            "minSJ": 0.9331643913859106,
+            "minSICN": 0.23021257352010563,
+            "port_count": 4
+          },
+          "mesh_geometry": {
+            "domains": {
+              "cold_fluid": {
+                "volume_m3": 2.88e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.0012
+                  ]
+                ]
+              },
+              "hot_fluid": {
+                "volume_m3": 2.88e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0018000000000000002
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.003
+                  ]
+                ]
+              },
+              "solid_plate": {
+                "volume_m3": 1.4400000000000007e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0012
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.0018000000000000002
+                  ]
+                ]
+              }
+            },
+            "named_face_area_m2": {
+              "cold_fluid_inlet": 2.4e-06,
+              "cold_fluid_interface": 2.4e-05,
+              "cold_fluid_outlet": 2.4e-06,
+              "cold_span_minus": 1.44e-05,
+              "cold_span_plus": 1.44e-05,
+              "hot_fluid_inlet": 2.4e-06,
+              "hot_fluid_interface": 2.4e-05,
+              "hot_fluid_outlet": 2.4e-06
+            }
+          },
+          "native_quality": {
+            "minSJ": {
+              "min": 0.9331643913859106,
+              "threshold": 0.2,
+              "evaluated_cells": 8568,
+              "status": "pass"
+            },
+            "minSICN": {
+              "min": 0.23021257352010563,
+              "threshold": 0.2,
+              "evaluated_cells": 8568,
+              "status": "pass"
+            }
+          },
+          "interface_checks": {
+            "cold_fluid_interface": {
+              "left_face_count": 204,
+              "right_face_count": 204,
+              "paired_face_count": 204,
+              "unpaired_faces": 0,
+              "orientation_mismatches": 0,
+              "status": "pass",
+              "issues": []
+            },
+            "hot_fluid_interface": {
+              "left_face_count": 204,
+              "right_face_count": 204,
+              "paired_face_count": 204,
+              "unpaired_faces": 0,
+              "orientation_mismatches": 0,
+              "status": "pass",
+              "issues": []
+            }
+          },
+          "periodic_face_checks": {
+            "cold_span": {
+              "source_face_count": 544,
+              "target_face_count": 544,
+              "matched_face_count": 544,
+              "unmatched_source_faces": 0,
+              "unmatched_target_faces": 0,
+              "unmatched_source_node_ids": [],
+              "unmatched_target_node_ids": [],
+              "max_vertex_error_m": 0.0,
+              "max_area_relative_error": 0.0,
+              "status": "pass",
+              "issues": []
+            }
+          },
+          "periodic_node_checks": {
+            "cold_span": {
+              "native_matched_nodes": 528,
+              "matched_nodes": 595,
+              "native_coverage": "partial",
+              "max_vertex_error_m": 0.0
+            }
+          },
+          "boundary_layer_physics": {
+            "status": "pass",
+            "target_y_plus": 1.0,
+            "layer_count": 6,
+            "growth_ratio": 1.05,
+            "first_cell_height_m": 3.8188130791298664e-05,
+            "total_bl_thickness_m": 0.0002597523361147602,
+            "gap_occupancy_ratio": 0.432920560191267,
+            "reynolds_number": 771.4285714285713,
+            "governing_state_label": "rounded_gas_like_nitrogen",
+            "warnings": [],
+            "state_friction_models": [
+              "laminar_16_over_re",
+              "laminar_16_over_re"
+            ]
+          }
+        },
+        "medium": {
+          "status": "pass",
+          "mesh_sha256": "e975686af1ff0621a4c4b06e501420ae81b41a281371b85ba71834f942b4d72e",
+          "contract_sha256": "1dc800292559a51dd118b9ece354fe4713c499c3ceac538fd756b8992d173a81",
+          "first_cell_height_m": 3.8188130791298664e-05,
+          "target_heights_m": [
+            3.8188130791298664e-05,
+            4.00975373308636e-05,
+            4.210241419740678e-05,
+            4.420753490727712e-05,
+            4.641791165264098e-05,
+            4.873880723527303e-05
+          ],
+          "measured_layers": [
+            {
+              "min_m": 3.818813079129856e-05,
+              "max_m": 3.8188130791298664e-05,
+              "mean_m": 3.8188130791298596e-05,
+              "faces": 2254
+            },
+            {
+              "min_m": 4.00975373308636e-05,
+              "max_m": 4.009753733086362e-05,
+              "mean_m": 4.0097537330863614e-05,
+              "faces": 2254
+            },
+            {
+              "min_m": 4.2102414197406785e-05,
+              "max_m": 4.2102414197406866e-05,
+              "mean_m": 4.210241419740684e-05,
+              "faces": 2254
+            },
+            {
+              "min_m": 4.420753490727699e-05,
+              "max_m": 4.420753490727721e-05,
+              "mean_m": 4.420753490727711e-05,
+              "faces": 2254
+            },
+            {
+              "min_m": 4.641791165264095e-05,
+              "max_m": 4.641791165264117e-05,
+              "mean_m": 4.641791165264099e-05,
+              "faces": 2254
+            },
+            {
+              "min_m": 4.873880723527298e-05,
+              "max_m": 4.873880723527341e-05,
+              "mean_m": 4.873880723527308e-05,
+              "faces": 2254
+            }
+          ],
+          "elapsed_s": 9.859,
+          "independent_export_import_and_reopen": true,
+          "metrics": {
+            "node_count": 21400,
+            "cell_count": 19257,
+            "mesh_family": "all_hex",
+            "cells_by_domain": {
+              "cold_fluid": 7497,
+              "hot_fluid": 10437,
+              "solid_plate": 1323
+            },
+            "n_layers": 6,
+            "target_wall_faces": 2254,
+            "verified_faces": 2254,
+            "violated_faces": 0,
+            "unknown_faces": 0,
+            "max_layer_relative_error": 7.785803180166824e-15,
+            "max_total_height_relative_error": 8.347968597337252e-16,
+            "paired_interface_faces": 882,
+            "matched_periodic_faces": 833,
+            "max_periodic_vertex_error_m": 0.0,
+            "max_periodic_area_relative_error": 0.0,
+            "minSJ": 0.9331643913859103,
+            "minSICN": 0.31832924814118363,
+            "port_count": 4
+          },
+          "mesh_geometry": {
+            "domains": {
+              "cold_fluid": {
+                "volume_m3": 2.8799999999999996e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.0012
+                  ]
+                ]
+              },
+              "hot_fluid": {
+                "volume_m3": 2.88e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0018000000000000002
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.003
+                  ]
+                ]
+              },
+              "solid_plate": {
+                "volume_m3": 1.4400000000000008e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0012
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.0018000000000000002
+                  ]
+                ]
+              }
+            },
+            "named_face_area_m2": {
+              "cold_fluid_inlet": 2.4e-06,
+              "cold_fluid_interface": 2.4e-05,
+              "cold_fluid_outlet": 2.4e-06,
+              "cold_span_minus": 1.44e-05,
+              "cold_span_plus": 1.44e-05,
+              "hot_fluid_inlet": 2.4e-06,
+              "hot_fluid_interface": 2.4e-05,
+              "hot_fluid_outlet": 2.4e-06
+            }
+          },
+          "native_quality": {
+            "minSJ": {
+              "min": 0.9331643913859103,
+              "threshold": 0.2,
+              "evaluated_cells": 19257,
+              "status": "pass"
+            },
+            "minSICN": {
+              "min": 0.31832924814118363,
+              "threshold": 0.2,
+              "evaluated_cells": 19257,
+              "status": "pass"
+            }
+          },
+          "interface_checks": {
+            "cold_fluid_interface": {
+              "left_face_count": 441,
+              "right_face_count": 441,
+              "paired_face_count": 441,
+              "unpaired_faces": 0,
+              "orientation_mismatches": 0,
+              "status": "pass",
+              "issues": []
+            },
+            "hot_fluid_interface": {
+              "left_face_count": 441,
+              "right_face_count": 441,
+              "paired_face_count": 441,
+              "unpaired_faces": 0,
+              "orientation_mismatches": 0,
+              "status": "pass",
+              "issues": []
+            }
+          },
+          "periodic_face_checks": {
+            "cold_span": {
+              "source_face_count": 833,
+              "target_face_count": 833,
+              "matched_face_count": 833,
+              "unmatched_source_faces": 0,
+              "unmatched_target_faces": 0,
+              "unmatched_source_node_ids": [],
+              "unmatched_target_node_ids": [],
+              "max_vertex_error_m": 0.0,
+              "max_area_relative_error": 0.0,
+              "status": "pass",
+              "issues": []
+            }
+          },
+          "periodic_node_checks": {
+            "cold_span": {
+              "native_matched_nodes": 816,
+              "matched_nodes": 900,
+              "native_coverage": "partial",
+              "max_vertex_error_m": 0.0
+            }
+          },
+          "boundary_layer_physics": {
+            "status": "pass",
+            "target_y_plus": 1.0,
+            "layer_count": 6,
+            "growth_ratio": 1.05,
+            "first_cell_height_m": 3.8188130791298664e-05,
+            "total_bl_thickness_m": 0.0002597523361147602,
+            "gap_occupancy_ratio": 0.432920560191267,
+            "reynolds_number": 771.4285714285713,
+            "governing_state_label": "rounded_gas_like_nitrogen",
+            "warnings": [],
+            "state_friction_models": [
+              "laminar_16_over_re",
+              "laminar_16_over_re"
+            ]
+          }
+        },
+        "fine": {
+          "status": "pass",
+          "mesh_sha256": "5de8617c65a4c3897747f0a8386a5c9bbe0e5687c5067a2d82cf1dfbb109b7d2",
+          "contract_sha256": "1dc800292559a51dd118b9ece354fe4713c499c3ceac538fd756b8992d173a81",
+          "first_cell_height_m": 3.8188130791298664e-05,
+          "target_heights_m": [
+            3.8188130791298664e-05,
+            4.00975373308636e-05,
+            4.210241419740678e-05,
+            4.420753490727712e-05,
+            4.641791165264098e-05,
+            4.873880723527303e-05
+          ],
+          "measured_layers": [
+            {
+              "min_m": 3.818813079129856e-05,
+              "max_m": 3.8188130791298664e-05,
+              "mean_m": 3.818813079129859e-05,
+              "faces": 4608
+            },
+            {
+              "min_m": 4.00975373308636e-05,
+              "max_m": 4.009753733086362e-05,
+              "mean_m": 4.0097537330863614e-05,
+              "faces": 4608
+            },
+            {
+              "min_m": 4.2102414197406785e-05,
+              "max_m": 4.2102414197406866e-05,
+              "mean_m": 4.210241419740684e-05,
+              "faces": 4608
+            },
+            {
+              "min_m": 4.420753490727699e-05,
+              "max_m": 4.420753490727721e-05,
+              "mean_m": 4.420753490727711e-05,
+              "faces": 4608
+            },
+            {
+              "min_m": 4.641791165264095e-05,
+              "max_m": 4.641791165264117e-05,
+              "mean_m": 4.641791165264099e-05,
+              "faces": 4608
+            },
+            {
+              "min_m": 4.873880723527298e-05,
+              "max_m": 4.873880723527341e-05,
+              "mean_m": 4.873880723527307e-05,
+              "faces": 4608
+            }
+          ],
+          "elapsed_s": 22.235,
+          "independent_export_import_and_reopen": true,
+          "metrics": {
+            "node_count": 48837,
+            "cell_count": 44928,
+            "mesh_family": "all_hex",
+            "cells_by_domain": {
+              "cold_fluid": 17280,
+              "hot_fluid": 24192,
+              "solid_plate": 3456
+            },
+            "n_layers": 6,
+            "target_wall_faces": 4608,
+            "verified_faces": 4608,
+            "violated_faces": 0,
+            "unknown_faces": 0,
+            "max_layer_relative_error": 7.785803180166824e-15,
+            "max_total_height_relative_error": 8.347968597337252e-16,
+            "paired_interface_faces": 1728,
+            "matched_periodic_faces": 1440,
+            "max_periodic_vertex_error_m": 0.0,
+            "max_periodic_area_relative_error": 0.0,
+            "minSJ": 0.9331643913859095,
+            "minSICN": 0.4403665841795974,
+            "port_count": 4
+          },
+          "mesh_geometry": {
+            "domains": {
+              "cold_fluid": {
+                "volume_m3": 2.88e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.0012
+                  ]
+                ]
+              },
+              "hot_fluid": {
+                "volume_m3": 2.88e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0018000000000000002
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.003
+                  ]
+                ]
+              },
+              "solid_plate": {
+                "volume_m3": 1.4400000000000008e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0012
+                  ],
+                  [
+                    0.012,
+                    0.002,
+                    0.0018000000000000002
+                  ]
+                ]
+              }
+            },
+            "named_face_area_m2": {
+              "cold_fluid_inlet": 2.4e-06,
+              "cold_fluid_interface": 2.4e-05,
+              "cold_fluid_outlet": 2.4e-06,
+              "cold_span_minus": 1.44e-05,
+              "cold_span_plus": 1.44e-05,
+              "hot_fluid_inlet": 2.4e-06,
+              "hot_fluid_interface": 2.4e-05,
+              "hot_fluid_outlet": 2.4e-06
+            }
+          },
+          "native_quality": {
+            "minSJ": {
+              "min": 0.9331643913859095,
+              "threshold": 0.2,
+              "evaluated_cells": 44928,
+              "status": "pass"
+            },
+            "minSICN": {
+              "min": 0.4403665841795974,
+              "threshold": 0.2,
+              "evaluated_cells": 44928,
+              "status": "pass"
+            }
+          },
+          "interface_checks": {
+            "cold_fluid_interface": {
+              "left_face_count": 864,
+              "right_face_count": 864,
+              "paired_face_count": 864,
+              "unpaired_faces": 0,
+              "orientation_mismatches": 0,
+              "status": "pass",
+              "issues": []
+            },
+            "hot_fluid_interface": {
+              "left_face_count": 864,
+              "right_face_count": 864,
+              "paired_face_count": 864,
+              "unpaired_faces": 0,
+              "orientation_mismatches": 0,
+              "status": "pass",
+              "issues": []
+            }
+          },
+          "periodic_face_checks": {
+            "cold_span": {
+              "source_face_count": 1440,
+              "target_face_count": 1440,
+              "matched_face_count": 1440,
+              "unmatched_source_faces": 0,
+              "unmatched_target_faces": 0,
+              "unmatched_source_node_ids": [],
+              "unmatched_target_node_ids": [],
+              "max_vertex_error_m": 0.0,
+              "max_area_relative_error": 0.0,
+              "status": "pass",
+              "issues": []
+            }
+          },
+          "periodic_node_checks": {
+            "cold_span": {
+              "native_matched_nodes": 1420,
+              "matched_nodes": 1533,
+              "native_coverage": "partial",
+              "max_vertex_error_m": 0.0
+            }
+          },
+          "boundary_layer_physics": {
+            "status": "pass",
+            "target_y_plus": 1.0,
+            "layer_count": 6,
+            "growth_ratio": 1.05,
+            "first_cell_height_m": 3.8188130791298664e-05,
+            "total_bl_thickness_m": 0.0002597523361147602,
+            "gap_occupancy_ratio": 0.432920560191267,
+            "reynolds_number": 771.4285714285713,
+            "governing_state_label": "rounded_gas_like_nitrogen",
+            "warnings": [],
+            "state_friction_models": [
+              "laminar_16_over_re",
+              "laminar_16_over_re"
+            ]
+          }
+        }
+      },
+      "native_step_geometry": {
+        "method": "Gmsh OCC importShapes from a verified disk STEP file",
+        "source_unit": "mm",
+        "coordinate_unit": "m",
+        "imported_volumes": 3,
+        "cartesian_domain_blocks": 3,
+        "minimum_opposing_wall_clearance_m": {
+          "cold_fluid": 0.0012,
+          "hot_fluid": 0.0012
+        },
+        "domains": {
+          "cold_fluid": {
+            "volume_m3": 2.88e-08,
+            "centroid_m": [
+              0.006,
+              0.001,
+              0.0005999999999999998
+            ],
+            "bbox_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.012,
+                0.002,
+                0.0012
+              ]
+            ],
+            "cad_faces": 6
+          },
+          "hot_fluid": {
+            "volume_m3": 2.8800000000000003e-08,
+            "centroid_m": [
+              0.005999999999999998,
+              0.001,
+              0.0024
+            ],
+            "bbox_m": [
+              [
+                0.0,
+                0.0,
+                0.0018000000000000002
+              ],
+              [
+                0.012,
+                0.002,
+                0.003
+              ]
+            ],
+            "cad_faces": 6
+          },
+          "solid_plate": {
+            "volume_m3": 1.4400000000000003e-08,
+            "centroid_m": [
+              0.006000000000000001,
+              0.001,
+              0.0014999999999999998
+            ],
+            "bbox_m": [
+              [
+                0.0,
+                0.0,
+                0.0012
+              ],
+              [
+                0.012,
+                0.002,
+                0.0018000000000000002
+              ]
+            ],
+            "cad_faces": 6
+          }
+        },
+        "named_face_area_m2": {
+          "cold_fluid_inlet": 2.4e-06,
+          "cold_fluid_interface": 2.4e-05,
+          "cold_fluid_outlet": 2.4e-06,
+          "cold_span_minus": 1.4399999999999998e-05,
+          "cold_span_plus": 1.4399999999999998e-05,
+          "hot_fluid_inlet": 2.4e-06,
+          "hot_fluid_interface": 2.4e-05,
+          "hot_fluid_outlet": 2.4e-06
+        },
+        "named_native_face_count_by_domain": {
+          "cold_fluid_inlet": {
+            "cold_fluid": 1
+          },
+          "cold_fluid_interface": {
+            "cold_fluid": 1,
+            "solid_plate": 1
+          },
+          "cold_fluid_outlet": {
+            "cold_fluid": 1
+          },
+          "cold_span_minus": {
+            "cold_fluid": 1
+          },
+          "cold_span_plus": {
+            "cold_fluid": 1
+          },
+          "hot_fluid_inlet": {
+            "hot_fluid": 1
+          },
+          "hot_fluid_interface": {
+            "solid_plate": 1,
+            "hot_fluid": 1
+          },
+          "hot_fluid_outlet": {
+            "hot_fluid": 1
+          }
+        },
+        "step_sha256": "554264694530b61ae3d76ed3f0c73dd174ff8a09f02840048d155c6de958bb7a"
+      },
+      "sources_sha256": {
+        "am08_step_workflow.py": "71c0f6dc63f0bd0de4fbac7e2027192f4a8ffc1b3d11f6195768b4910ec24ad3",
+        "am08_step_grid.py": "548eb2486c716b8131903e50506af3470520080a859bf058988077f716d8edb4",
+        "am08_step_occ.py": "4a8c71f7ba6da07f1c943bdbe8d2e3605bdabd087aa82ced9486b814ed5e1dbe",
+        "am08_benchmark_producer.py": "ceb2dfef1d9ccb7d87d631e7894dc82ef7db73cf8ed26ef000d023a308482ba0",
+        "am08_benchmark_inspector.py": "d657a42131c82583966635cabb02e7e2952ade25dc4ed857cf2f14f9b93dce37",
+        "am08_nlayer_inspector.py": "3ebdea7e494f31f3749ce342475f2a0c4425c98391c7aff7003a072d841c95d1",
+        "am08_multidomain_inspector.py": "75d90132f9cacedb5a2e43fa4d36f3393b9ccad296b3678ba7cd397319c0389e",
+        "am08_bl_physics.py": "41a42a89bbe19f10d36c29da848a870844a4d7f761c788430ebb0a543895c16f",
+        "am08_cad_contract.py": "afdbde6e178b1b00bab80c3cefb711e8145a73bb74ce711131d7f79b46bbaf64",
+        "am08_benchmark_geometry.py": "9ede2cd5ff4e6acf9ce145855d3b0e5a9fa6a496005c016903c595b86d5f7779",
+        "am06_gmsh_inspector.py": "0e6ba0313b1c1621c7ba0377ad45a80bcbad9aade226fb39cc3772d6dd1d3b14",
+        "am08_runner.py": "e77412cb61e26103ef8606cf7800f331ccd46dd178660b7fb6de5a2c9672c924",
+        "am09_gci_triad.py": "0ca8f39bffb47143ef54d33b4298d43ba046d6f06f8a3ca6989a72087d54ae25",
+        "am09_gci_binding.py": "37d9f1836e5d88077b276b709f402b57e6daf1d9b659d8c7bd2f2628fe11cd2b",
+        "am09_gci_math.py": "51f1c6923f79a91aa32fb70998c28acd006b0d3c27720328bf6ac7c8c2daa4dc"
+      },
+      "triad": {
+        "status": "pass",
+        "r21": 1.326303203394633,
+        "r32": 1.3098947178772822,
+        "first_height_cross_grid_drift": {
+          "min_m": 0.0,
+          "mean_m": 1.7744423300180007e-16,
+          "max_m": 0.0
+        },
+        "issues": []
+      },
+      "gci_verification": {
+        "schema": "am09-gci-report/v1",
+        "metric_origin": "synthetic_verification_only",
+        "status": "pass",
+        "status_scope": "Pass means the numerical calculation completed. Assess grid independence from the convergence and asymptotic-range results.",
+        "dimension": 3,
+        "domain_volume_m3": null,
+        "equivalent_h_units": "dimensionless",
+        "r21": 1.3263032033946331,
+        "r32": 1.3098947178772822,
+        "safety_factor": 1.25,
+        "grids": {
+          "fine": {
+            "label": "fine",
+            "cell_count": 44928,
+            "dimension": 3,
+            "mesh_sha256": "5de8617c65a4c3897747f0a8386a5c9bbe0e5687c5067a2d82cf1dfbb109b7d2",
+            "first_cell_height_m": 3.8188130791298664e-05,
+            "metrics": {
+              "synthetic_nusselt_number": 6.859999999999999,
+              "synthetic_pressure_drop_pa": 1512.0
+            },
+            "equivalent_h": 0.028129432549131823
+          },
+          "medium": {
+            "label": "medium",
+            "cell_count": 19257,
+            "dimension": 3,
+            "mesh_sha256": "e975686af1ff0621a4c4b06e501420ae81b41a281371b85ba71834f942b4d72e",
+            "first_cell_height_m": 3.8188130791298664e-05,
+            "metrics": {
+              "synthetic_nusselt_number": 6.905544811240092,
+              "synthetic_pressure_drop_pa": 1519.67008236909
+            },
+            "equivalent_h": 0.037308156499586805
+          },
+          "coarse": {
+            "label": "coarse",
+            "cell_count": 8568,
+            "dimension": 3,
+            "mesh_sha256": "ec6cfbfd980589b152f5e05a5771610fc644e562f9190da28c08f336830f8590",
+            "first_cell_height_m": 3.8188130791298664e-05,
+            "metrics": {
+              "synthetic_nusselt_number": 6.981096338346779,
+              "synthetic_pressure_drop_pa": 1531.5478569244458
+            },
+            "equivalent_h": 0.04886975713254772
+          }
+        },
+        "metrics": {
+          "synthetic_nusselt_number": {
+            "values": {
+              "fine": 6.859999999999999,
+              "medium": 6.905544811240092,
+              "coarse": 6.981096338346779
+            },
+            "epsilon_21": 0.045544811240092464,
+            "epsilon_32": 0.07555152710668711,
+            "classification": "monotonic_convergence",
+            "status": "computed",
+            "apparent_order_p": 1.9999999999999378,
+            "equation_residual": 0.0,
+            "celik_branch": "positive",
+            "richardson_extrapolated_21": 6.799999999999996,
+            "relative_error_21": 0.006639185311966832,
+            "relative_error_32": 0.010940704777371451,
+            "extrapolated_relative_error_21": 0.008823529411765176,
+            "gci_fine_21": 0.01093294460641457,
+            "gci_medium_32": 0.019105084052944903,
+            "asymptotic_ratio": 0.9934046027525651,
+            "warnings": []
+          },
+          "synthetic_pressure_drop_pa": {
+            "values": {
+              "fine": 1512.0,
+              "medium": 1519.67008236909,
+              "coarse": 1531.5478569244458
+            },
+            "epsilon_21": 7.670082369090096,
+            "epsilon_32": 11.8777745553557,
+            "classification": "monotonic_convergence",
+            "status": "computed",
+            "apparent_order_p": 1.7500000000000249,
+            "equation_residual": 0.0,
+            "celik_branch": "positive",
+            "richardson_extrapolated_21": 1500.0000000000002,
+            "relative_error_21": 0.005072805799662762,
+            "relative_error_32": 0.007816021841292578,
+            "extrapolated_relative_error_21": 0.007999999999999848,
+            "gci_fine_21": 0.009920634920634747,
+            "gci_medium_32": 0.01617956637208486,
+            "asymptotic_ratio": 0.994952797677551,
+            "warnings": []
+          }
+        },
+        "warnings": [],
+        "binding": {
+          "triad_manifest_sha256": "aa6b8ed1a029ef217c7d507a241e1a8e4d52a420dff68d163f6362296ed937dc",
+          "observations_sha256": "c8b2abcea49848d384257aefa685dc06cb5a4aadc416315564549c900970d375",
+          "mesh_files_verified": true
+        }
+      }
+    },
+    "FIN-CHT-3D": {
+      "status": "pass",
+      "step_sha256": "3898a0fc4945f6e043178fdb0a85978b7936a4444c035b83f0e30b1772a39d9e",
+      "job_sha256": "d8df27c880f3091916c527470b5e83217d6d31564b5fbf54fae37a2e303a5ace",
+      "elapsed_s": 21.569844699995883,
+      "grids": {
+        "medium": {
+          "status": "pass",
+          "mesh_sha256": "e58c9179883c25698a1cec8560a2296464cf360e4980f308dbe6de881e506cc8",
+          "contract_sha256": "3f216b0bf0ccdf9c3711b4e6945f3a8e1308313cf89d0bd5b7996eed35ed7ed2",
+          "first_cell_height_m": 1.9094065395649332e-05,
+          "target_heights_m": [
+            1.9094065395649332e-05,
+            2.00487686654318e-05,
+            2.105120709870339e-05,
+            2.210376745363856e-05,
+            2.320895582632049e-05,
+            2.4369403617636515e-05
+          ],
+          "measured_layers": [
+            {
+              "min_m": 1.909406539564928e-05,
+              "max_m": 1.9094065395649715e-05,
+              "mean_m": 1.909406539564938e-05,
+              "faces": 3958
+            },
+            {
+              "min_m": 2.0048768665431593e-05,
+              "max_m": 2.0048768665432027e-05,
+              "mean_m": 2.0048768665431837e-05,
+              "faces": 3958
+            },
+            {
+              "min_m": 2.1051207098703e-05,
+              "max_m": 2.1051207098703433e-05,
+              "mean_m": 2.1051207098703315e-05,
+              "faces": 3958
+            },
+            {
+              "min_m": 2.210376745363828e-05,
+              "max_m": 2.2103767453638713e-05,
+              "mean_m": 2.210376745363851e-05,
+              "faces": 3958
+            },
+            {
+              "min_m": 2.320895582632026e-05,
+              "max_m": 2.3208955826320692e-05,
+              "mean_m": 2.320895582632059e-05,
+              "faces": 3958
+            },
+            {
+              "min_m": 2.436940361763649e-05,
+              "max_m": 2.4369403617636705e-05,
+              "mean_m": 2.4369403617636505e-05,
+              "faces": 3958
+            }
+          ],
+          "elapsed_s": 21.125,
+          "independent_export_import_and_reopen": true,
+          "metrics": {
+            "node_count": 49532,
+            "cell_count": 46428,
+            "mesh_family": "all_hex",
+            "cells_by_domain": {
+              "fluid": 41363,
+              "solid_fin": 5065
+            },
+            "n_layers": 6,
+            "target_wall_faces": 3958,
+            "verified_faces": 3958,
+            "violated_faces": 0,
+            "unknown_faces": 0,
+            "max_layer_relative_error": 2.0051198329203368e-14,
+            "max_total_height_relative_error": 2.5043905792011753e-15,
+            "paired_interface_faces": 1518,
+            "matched_periodic_faces": 0,
+            "max_periodic_vertex_error_m": null,
+            "max_periodic_area_relative_error": null,
+            "minSJ": 0.8989482076506228,
+            "minSICN": 0.24674677851210552,
+            "port_count": 2
+          },
+          "mesh_geometry": {
+            "domains": {
+              "fluid": {
+                "volume_m3": 5.527125e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    0.0
+                  ],
+                  [
+                    0.006,
+                    0.004,
+                    0.0024
+                  ]
+                ]
+              },
+              "solid_fin": {
+                "volume_m3": 1.6728749999999997e-08,
+                "bbox_m": [
+                  [
+                    0.0,
+                    0.0,
+                    -0.0006
+                  ],
+                  [
+                    0.006,
+                    0.004,
+                    0.00125
+                  ]
+                ]
+              }
+            },
+            "named_face_area_m2": {
+              "fluid_inlet": 9.6e-06,
+              "fluid_interface": 3.3205e-05,
+              "fluid_outlet": 9.6e-06
+            }
+          },
+          "native_quality": {
+            "minSJ": {
+              "min": 0.8989482076506228,
+              "threshold": 0.2,
+              "evaluated_cells": 46428,
+              "status": "pass"
+            },
+            "minSICN": {
+              "min": 0.24674677851210552,
+              "threshold": 0.2,
+              "evaluated_cells": 46428,
+              "status": "pass"
+            }
+          },
+          "interface_checks": {
+            "fluid_interface": {
+              "left_face_count": 1518,
+              "right_face_count": 1518,
+              "paired_face_count": 1518,
+              "unpaired_faces": 0,
+              "orientation_mismatches": 0,
+              "status": "pass",
+              "issues": []
+            }
+          },
+          "periodic_face_checks": {},
+          "periodic_node_checks": {},
+          "boundary_layer_physics": {
+            "status": "pass",
+            "target_y_plus": 1.0,
+            "layer_count": 6,
+            "growth_ratio": 1.05,
+            "first_cell_height_m": 1.9094065395649332e-05,
+            "total_bl_thickness_m": 0.0001298761680573801,
+            "gap_occupancy_ratio": 0.432920560191267,
+            "reynolds_number": 1371.4285714285713,
+            "governing_state_label": "rounded_gas_like_nitrogen",
+            "warnings": [],
+            "state_friction_models": [
+              "laminar_16_over_re",
+              "laminar_16_over_re"
+            ]
+          }
+        }
+      },
+      "native_step_geometry": {
+        "method": "Gmsh OCC importShapes from a verified disk STEP file",
+        "source_unit": "mm",
+        "coordinate_unit": "m",
+        "imported_volumes": 2,
+        "cartesian_domain_blocks": 100,
+        "minimum_opposing_wall_clearance_m": {
+          "fluid": 0.0006
+        },
+        "domains": {
+          "fluid": {
+            "volume_m3": 5.527125e-08,
+            "centroid_m": [
+              0.002993218671551666,
+              0.0020031498066354577,
+              0.0012278835063437136
+            ],
+            "bbox_m": [
+              [
+                0.0,
+                0.0,
+                0.0
+              ],
+              [
+                0.006,
+                0.004,
+                0.0024
+              ]
+            ],
+            "cad_faces": 16
+          },
+          "solid_fin": {
+            "volume_m3": 1.6728750000000007e-08,
+            "centroid_m": [
+              0.0030224052902936547,
+              0.001989593140551445,
+              -0.00018331652095942598
+            ],
+            "bbox_m": [
+              [
+                0.0,
+                0.0,
+                -0.0006
+              ],
+              [
+                0.006,
+                0.004,
+                0.00125
+              ]
+            ],
+            "cad_faces": 16
+          }
+        },
+        "named_face_area_m2": {
+          "fluid_inlet": 9.6e-06,
+          "fluid_interface": 3.3205e-05,
+          "fluid_outlet": 9.6e-06
+        },
+        "named_native_face_count_by_domain": {
+          "fluid_inlet": {
+            "fluid": 1
+          },
+          "fluid_interface": {
+            "solid_fin": 11,
+            "fluid": 11
+          },
+          "fluid_outlet": {
+            "fluid": 1
+          }
+        },
+        "step_sha256": "3898a0fc4945f6e043178fdb0a85978b7936a4444c035b83f0e30b1772a39d9e"
+      },
+      "sources_sha256": {
+        "am08_step_workflow.py": "71c0f6dc63f0bd0de4fbac7e2027192f4a8ffc1b3d11f6195768b4910ec24ad3",
+        "am08_step_grid.py": "548eb2486c716b8131903e50506af3470520080a859bf058988077f716d8edb4",
+        "am08_step_occ.py": "4a8c71f7ba6da07f1c943bdbe8d2e3605bdabd087aa82ced9486b814ed5e1dbe",
+        "am08_benchmark_producer.py": "ceb2dfef1d9ccb7d87d631e7894dc82ef7db73cf8ed26ef000d023a308482ba0",
+        "am08_benchmark_inspector.py": "d657a42131c82583966635cabb02e7e2952ade25dc4ed857cf2f14f9b93dce37",
+        "am08_nlayer_inspector.py": "3ebdea7e494f31f3749ce342475f2a0c4425c98391c7aff7003a072d841c95d1",
+        "am08_multidomain_inspector.py": "75d90132f9cacedb5a2e43fa4d36f3393b9ccad296b3678ba7cd397319c0389e",
+        "am08_bl_physics.py": "41a42a89bbe19f10d36c29da848a870844a4d7f761c788430ebb0a543895c16f",
+        "am08_cad_contract.py": "afdbde6e178b1b00bab80c3cefb711e8145a73bb74ce711131d7f79b46bbaf64",
+        "am08_benchmark_geometry.py": "9ede2cd5ff4e6acf9ce145855d3b0e5a9fa6a496005c016903c595b86d5f7779",
+        "am06_gmsh_inspector.py": "0e6ba0313b1c1621c7ba0377ad45a80bcbad9aade226fb39cc3772d6dd1d3b14",
+        "am08_runner.py": "e77412cb61e26103ef8606cf7800f331ccd46dd178660b7fb6de5a2c9672c924",
+        "am09_gci_triad.py": "0ca8f39bffb47143ef54d33b4298d43ba046d6f06f8a3ca6989a72087d54ae25",
+        "am09_gci_binding.py": "37d9f1836e5d88077b276b709f402b57e6daf1d9b659d8c7bd2f2628fe11cd2b",
+        "am09_gci_math.py": "51f1c6923f79a91aa32fb70998c28acd006b0d3c27720328bf6ac7c8c2daa4dc"
+      }
+    }
+  },
+  "scope": [
+    "The import profile covers hash-bound, axis-aligned rectilinear STEP assemblies with matching declared domain seeds and planar boundary selectors.",
+    "Matched domain volumes, bounding boxes and named surface areas link the reopened mesh to the imported CAD.",
+    "The public material states are illustrative rounded values. The first-layer sizing uses the correlation branch selected at their Reynolds numbers.",
+    "Synthetic metrics validate AM-09 binding and computation. No CFD solution, measured wall y+, or physical grid independence is claimed."
+  ]
+}

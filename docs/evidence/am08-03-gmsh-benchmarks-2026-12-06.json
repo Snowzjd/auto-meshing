@@ -1,0 +1,684 @@
+{
+  "schema": "am08-03-public-evidence/v1",
+  "observed_on": "2026-12-06",
+  "status": "pass",
+  "backend": {
+    "name": "gmsh",
+    "version": "4.15.2",
+    "format": "msh-4.1"
+  },
+  "coordinate_unit": "m",
+  "volume_element": "first-order hex8",
+  "generation": "Gmsh transfinite volume meshing of analytic blocks, then physical regrouping and native MSH export",
+  "inspection": "Gmsh opens each saved mesh in a separate OS process and checks all volume cells and named wall faces.",
+  "elapsed_s": 12.579,
+  "cases_accepted": 4,
+  "cases_total": 4,
+  "scope": [
+    "The STEP fields identify synthetic CAD contracts. The geometry is built analytically and no STEP or SCDOC file is imported in these runs.",
+    "The public material states are rounded sizing inputs. The wall heights target y+=1. No CFD velocity field or actual wall y+ is measured.",
+    "For each declared periodic pair, the face and full-node censuses are checked independently from the reopened mesh. At some group junctions the saved native Gmsh periodic node map contains a subset of the independently verified full correspondence.",
+    "The doubly periodic TPMS-CELL uses analytic sinusoidal walls."
+  ],
+  "cases": [
+    {
+      "case": "MC-CHT",
+      "description": "Cold and hot rectangular 1.2 mm channels, a 0.18 mm solid separator, two conformal interfaces and one cold spanwise translation pair.",
+      "status": "pass",
+      "elapsed_s": 3.266,
+      "producer_elapsed_s": 1.938,
+      "reader_elapsed_s": 1.312,
+      "distinct_worker_processes": true,
+      "process_cleanup_verified": true,
+      "job_sha256": "2861625dc8eb69e179de845c8b94b42b4938852dc219fdc796b8c50ca0b60628",
+      "contract_sha256": "68f0f3be0280664278ad4fe91ec816de69ac0b61f4543ed63c56de1d6fff09d8",
+      "saved_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+      "read_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+      "geometry_code_sha256": "9ede2cd5ff4e6acf9ce145855d3b0e5a9fa6a496005c016903c595b86d5f7779",
+      "producer_code_sha256": "ceb2dfef1d9ccb7d87d631e7894dc82ef7db73cf8ed26ef000d023a308482ba0",
+      "reader_code_sha256": "d657a42131c82583966635cabb02e7e2952ade25dc4ed857cf2f14f9b93dce37",
+      "metrics": {
+        "node_count": 8280,
+        "cell_count": 6320,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "cold_fluid": 2560,
+          "hot_fluid": 3520,
+          "solid_wall": 240
+        },
+        "n_layers": 6,
+        "target_wall_faces": 480,
+        "verified_faces": 480,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 1.233751892104923e-14,
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "paired_interface_faces": 160,
+        "matched_periodic_faces": 128,
+        "max_periodic_vertex_error_m": 0.0,
+        "max_periodic_area_relative_error": 0.0,
+        "minSJ": 0.9823203837486726,
+        "minSICN": 0.40585812965330736,
+        "port_count": 4
+      },
+      "native_quality": {
+        "minSJ": {
+          "min": 0.9823203837486726,
+          "threshold": 0.2,
+          "evaluated_cells": 6320,
+          "status": "pass"
+        },
+        "minSICN": {
+          "min": 0.40585812965330736,
+          "threshold": 0.2,
+          "evaluated_cells": 6320,
+          "status": "pass"
+        }
+      },
+      "connectivity": {
+        "status": "pass",
+        "domains": {
+          "cold_fluid": {
+            "components": 1,
+            "connected_cells": 2560,
+            "mode": "inlet_to_outlet"
+          },
+          "hot_fluid": {
+            "components": 1,
+            "connected_cells": 3520,
+            "mode": "inlet_to_outlet"
+          },
+          "solid_wall": {
+            "components": 1,
+            "connected_cells": 240,
+            "mode": "solid"
+          }
+        },
+        "ports": {
+          "cold_fluid_inlet": {
+            "domain": "cold_fluid",
+            "role": "inlet",
+            "faces": 640
+          },
+          "cold_fluid_outlet": {
+            "domain": "cold_fluid",
+            "role": "pressure_outlet",
+            "faces": 640
+          },
+          "hot_fluid_inlet": {
+            "domain": "hot_fluid",
+            "role": "inlet",
+            "faces": 880
+          },
+          "hot_fluid_outlet": {
+            "domain": "hot_fluid",
+            "role": "pressure_outlet",
+            "faces": 880
+          }
+        },
+        "surface_faces": 3920,
+        "cross_domain_faces": 160
+      },
+      "interface_checks": {
+        "cold_fluid_interface": {
+          "left_face_count": 80,
+          "right_face_count": 80,
+          "paired_face_count": 80,
+          "unpaired_faces": 0,
+          "orientation_mismatches": 0,
+          "status": "pass",
+          "issues": []
+        },
+        "hot_fluid_interface": {
+          "left_face_count": 80,
+          "right_face_count": 80,
+          "paired_face_count": 80,
+          "unpaired_faces": 0,
+          "orientation_mismatches": 0,
+          "status": "pass",
+          "issues": []
+        }
+      },
+      "periodic_face_checks": {
+        "cold_span": {
+          "source_face_count": 128,
+          "target_face_count": 128,
+          "matched_face_count": 128,
+          "unmatched_source_faces": 0,
+          "unmatched_target_faces": 0,
+          "unmatched_source_node_ids": [],
+          "unmatched_target_node_ids": [],
+          "max_vertex_error_m": 0.0,
+          "max_area_relative_error": 0.0,
+          "status": "pass",
+          "issues": []
+        }
+      },
+      "periodic_node_checks": {
+        "cold_span": {
+          "native_matched_nodes": 96,
+          "matched_nodes": 165,
+          "native_coverage": "partial",
+          "max_vertex_error_m": 0.0
+        }
+      },
+      "wall_groups": {
+        "walls_cold_fluid": {
+          "status": "pass",
+          "faces": 160,
+          "verified_n_layer_faces": 160,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            5.166650780814902e-15,
+            1.233751892104923e-14,
+            1.0374519878811238e-14,
+            6.260113951009694e-15,
+            1.7988833192556592e-15,
+            4.996898109043497e-15
+          ],
+          "max_total_height_relative_error": 7.413621017865247e-16,
+          "target_heights_m": [
+            1.2459619727032035e-05,
+            1.3456389305194599e-05,
+            1.4532900449610167e-05,
+            1.569553248557898e-05,
+            1.69511750844253e-05,
+            1.8307269091179328e-05
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        },
+        "walls_hot_fluid": {
+          "status": "pass",
+          "faces": 320,
+          "verified_n_layer_faces": 320,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            5.166650780814902e-15,
+            1.233751892104923e-14,
+            1.0374519878811238e-14,
+            7.55530994087377e-15,
+            1.0993175839895694e-14,
+            4.996898109043497e-15
+          ],
+          "max_total_height_relative_error": 7.413621017865247e-16,
+          "target_heights_m": [
+            1.2459619727032035e-05,
+            1.3456389305194599e-05,
+            1.4532900449610167e-05,
+            1.569553248557898e-05,
+            1.69511750844253e-05,
+            1.8307269091179328e-05
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        }
+      },
+      "boundary_layer": {
+        "status": "pass",
+        "target_y_plus": 1.0,
+        "reynolds_number": 2468.571428571428,
+        "governing_state_label": "gas_like_reference",
+        "layer_count": 6,
+        "growth_ratio": 1.08,
+        "first_cell_height_m": 1.2459619727032035e-05,
+        "total_bl_thickness_m": 9.140288614302042e-05,
+        "min_gap_m": 0.0012,
+        "gap_occupancy_ratio": 0.1523381435717007,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "warnings": [
+          "gas_like_reference: Re is outside the nominal petukhov range [10000, 5000000]; the estimate is extrapolated."
+        ]
+      }
+    },
+    {
+      "case": "FIN-CHT",
+      "description": "Straight channel with a solid base and integral rectangular fin, including the fin top and side contact faces.",
+      "status": "pass",
+      "elapsed_s": 2.031,
+      "producer_elapsed_s": 1.109,
+      "reader_elapsed_s": 0.907,
+      "distinct_worker_processes": true,
+      "process_cleanup_verified": true,
+      "job_sha256": "9a0dd4f56dcb33dd3283a6c54fefd440d272d7a7d37c4951cd8aff5d2325caad",
+      "contract_sha256": "082b4375729c5aabbbd0ee7a7e83c3f5d7820bf0e0e4b6db927f679229371a15",
+      "saved_sha256": "68f8e3fe72295c9a9b1cf105795b1561ca4a53d16e4ce75928de26d164db9281",
+      "read_sha256": "68f8e3fe72295c9a9b1cf105795b1561ca4a53d16e4ce75928de26d164db9281",
+      "geometry_code_sha256": "9ede2cd5ff4e6acf9ce145855d3b0e5a9fa6a496005c016903c595b86d5f7779",
+      "producer_code_sha256": "ceb2dfef1d9ccb7d87d631e7894dc82ef7db73cf8ed26ef000d023a308482ba0",
+      "reader_code_sha256": "d657a42131c82583966635cabb02e7e2952ade25dc4ed857cf2f14f9b93dce37",
+      "metrics": {
+        "node_count": 4080,
+        "cell_count": 3116,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "fluid": 2788,
+          "solid_fin": 328
+        },
+        "n_layers": 6,
+        "target_wall_faces": 304,
+        "verified_faces": 304,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 5.557795308258687e-15,
+        "max_total_height_relative_error": 3.776409485304122e-16,
+        "paired_interface_faces": 116,
+        "matched_periodic_faces": 0,
+        "max_periodic_vertex_error_m": null,
+        "max_periodic_area_relative_error": null,
+        "minSJ": 0.9246651290473369,
+        "minSICN": 0.4316177615827151,
+        "port_count": 2
+      },
+      "native_quality": {
+        "minSJ": {
+          "min": 0.9246651290473369,
+          "threshold": 0.2,
+          "evaluated_cells": 3116,
+          "status": "pass"
+        },
+        "minSICN": {
+          "min": 0.4316177615827151,
+          "threshold": 0.2,
+          "evaluated_cells": 3116,
+          "status": "pass"
+        }
+      },
+      "connectivity": {
+        "status": "pass",
+        "domains": {
+          "fluid": {
+            "components": 1,
+            "connected_cells": 2788,
+            "mode": "inlet_to_outlet"
+          },
+          "solid_fin": {
+            "components": 1,
+            "connected_cells": 328,
+            "mode": "solid"
+          }
+        },
+        "ports": {
+          "fluid_inlet": {
+            "domain": "fluid",
+            "role": "inlet",
+            "faces": 697
+          },
+          "fluid_outlet": {
+            "domain": "fluid",
+            "role": "pressure_outlet",
+            "faces": 697
+          }
+        },
+        "surface_faces": 1962,
+        "cross_domain_faces": 116
+      },
+      "interface_checks": {
+        "fluid_interface": {
+          "left_face_count": 116,
+          "right_face_count": 116,
+          "paired_face_count": 116,
+          "unpaired_faces": 0,
+          "orientation_mismatches": 0,
+          "status": "pass",
+          "issues": []
+        }
+      },
+      "periodic_face_checks": {},
+      "periodic_node_checks": {},
+      "wall_groups": {
+        "walls_fluid": {
+          "status": "pass",
+          "faces": 304,
+          "verified_n_layer_faces": 304,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            4.386383066364164e-15,
+            5.557795308258687e-15,
+            3.3647621168232787e-15,
+            3.8485841205495015e-15,
+            5.09071973617659e-16,
+            4.242266446813824e-15
+          ],
+          "max_total_height_relative_error": 3.776409485304122e-16,
+          "target_heights_m": [
+            1.4675987714106855e-05,
+            1.5850066731235405e-05,
+            1.711807206973424e-05,
+            1.8487517835312978e-05,
+            1.9966519262138016e-05,
+            2.1563840803109062e-05
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        }
+      },
+      "boundary_layer": {
+        "status": "pass",
+        "target_y_plus": 1.0,
+        "reynolds_number": 950.8571428571429,
+        "governing_state_label": "gas_like_reference",
+        "layer_count": 6,
+        "growth_ratio": 1.08,
+        "first_cell_height_m": 1.4675987714106855e-05,
+        "total_bl_thickness_m": 0.00010766200441563656,
+        "min_gap_m": 0.00048,
+        "gap_occupancy_ratio": 0.4485916850651523,
+        "target_heights_m": [
+          1.4675987714106855e-05,
+          1.5850066731235405e-05,
+          1.711807206973424e-05,
+          1.8487517835312978e-05,
+          1.9966519262138016e-05,
+          2.1563840803109062e-05
+        ],
+        "warnings": []
+      }
+    },
+    {
+      "case": "TPMS-CELL",
+      "description": "Double-sinusoidal, doubly periodic variable-gap channel, a surrogate for periodic curved-wall meshing.",
+      "status": "pass",
+      "elapsed_s": 2.235,
+      "producer_elapsed_s": 1.203,
+      "reader_elapsed_s": 1.016,
+      "distinct_worker_processes": true,
+      "process_cleanup_verified": true,
+      "job_sha256": "2a4f7918866de6d0e4916ef624975e2adf822346488a2cbf3fe07aa8c2676f7a",
+      "contract_sha256": "fb889378b774749eefd7508fcd552d79eae828a7736b5135eb3fd5e98dd3625b",
+      "saved_sha256": "7c96bcd95bacdcd6e8a047c2840bd68f941a6c1d54665a209a299ca03055c91c",
+      "read_sha256": "7c96bcd95bacdcd6e8a047c2840bd68f941a6c1d54665a209a299ca03055c91c",
+      "geometry_code_sha256": "9ede2cd5ff4e6acf9ce145855d3b0e5a9fa6a496005c016903c595b86d5f7779",
+      "producer_code_sha256": "ceb2dfef1d9ccb7d87d631e7894dc82ef7db73cf8ed26ef000d023a308482ba0",
+      "reader_code_sha256": "d657a42131c82583966635cabb02e7e2952ade25dc4ed857cf2f14f9b93dce37",
+      "metrics": {
+        "node_count": 4563,
+        "cell_count": 3744,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "fluid": 3744
+        },
+        "n_layers": 6,
+        "target_wall_faces": 288,
+        "verified_faces": 288,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 0.009966195182683504,
+        "max_total_height_relative_error": 0.009966195182678137,
+        "paired_interface_faces": 0,
+        "matched_periodic_faces": 624,
+        "max_periodic_vertex_error_m": 0.0,
+        "max_periodic_area_relative_error": 4.440892098500626e-16,
+        "minSJ": 0.9918635679854587,
+        "minSICN": 0.4262161477827531,
+        "port_count": 0
+      },
+      "native_quality": {
+        "minSJ": {
+          "min": 0.9918635679854587,
+          "threshold": 0.2,
+          "evaluated_cells": 3744,
+          "status": "pass"
+        },
+        "minSICN": {
+          "min": 0.4262161477827531,
+          "threshold": 0.2,
+          "evaluated_cells": 3744,
+          "status": "pass"
+        }
+      },
+      "connectivity": {
+        "status": "pass",
+        "domains": {
+          "fluid": {
+            "components": 1,
+            "connected_cells": 3744,
+            "mode": "periodic"
+          }
+        },
+        "ports": {},
+        "surface_faces": 1536,
+        "cross_domain_faces": 0
+      },
+      "interface_checks": {},
+      "periodic_face_checks": {
+        "cell_x": {
+          "source_face_count": 312,
+          "target_face_count": 312,
+          "matched_face_count": 312,
+          "unmatched_source_faces": 0,
+          "unmatched_target_faces": 0,
+          "unmatched_source_node_ids": [],
+          "unmatched_target_node_ids": [],
+          "max_vertex_error_m": 0.0,
+          "max_area_relative_error": 3.3306690738754696e-16,
+          "status": "pass",
+          "issues": []
+        },
+        "cell_y": {
+          "source_face_count": 312,
+          "target_face_count": 312,
+          "matched_face_count": 312,
+          "unmatched_source_faces": 0,
+          "unmatched_target_faces": 0,
+          "unmatched_source_node_ids": [],
+          "unmatched_target_node_ids": [],
+          "max_vertex_error_m": 0.0,
+          "max_area_relative_error": 4.440892098500626e-16,
+          "status": "pass",
+          "issues": []
+        }
+      },
+      "periodic_node_checks": {
+        "cell_x": {
+          "native_matched_nodes": 351,
+          "matched_nodes": 351,
+          "native_coverage": "complete",
+          "max_vertex_error_m": 0.0
+        },
+        "cell_y": {
+          "native_matched_nodes": 297,
+          "matched_nodes": 351,
+          "native_coverage": "partial",
+          "max_vertex_error_m": 0.0
+        }
+      },
+      "wall_groups": {
+        "walls_fluid": {
+          "status": "pass",
+          "faces": 288,
+          "verified_n_layer_faces": 288,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            0.009966195182678522,
+            0.009966195182678099,
+            0.00996619518267818,
+            0.009966195182674926,
+            0.009966195182683504,
+            0.00996619518267552
+          ],
+          "max_total_height_relative_error": 0.009966195182678137,
+          "target_heights_m": [
+            1.725358167199557e-05,
+            1.8633868205755216e-05,
+            2.0124577662215634e-05,
+            2.1734543875192884e-05,
+            2.3473307385208318e-05,
+            2.535117197602499e-05
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        }
+      },
+      "boundary_layer": {
+        "status": "pass",
+        "target_y_plus": 1.0,
+        "reynolds_number": 3840.0,
+        "governing_state_label": "gas_like_reference",
+        "layer_count": 6,
+        "growth_ratio": 1.08,
+        "first_cell_height_m": 1.725358167199557e-05,
+        "total_bl_thickness_m": 0.0001265710507763926,
+        "min_gap_m": 0.00117,
+        "gap_occupancy_ratio": 0.21636077055793607,
+        "target_heights_m": [
+          1.725358167199557e-05,
+          1.8633868205755216e-05,
+          2.0124577662215634e-05,
+          2.1734543875192884e-05,
+          2.3473307385208318e-05,
+          2.535117197602499e-05
+        ],
+        "warnings": [
+          "liquid_like_reference: Re is outside the nominal petukhov range [10000, 5000000]; the estimate is extrapolated.",
+          "gas_like_reference: Re is outside the nominal petukhov range [10000, 5000000]; the estimate is extrapolated."
+        ]
+      }
+    },
+    {
+      "case": "CPLX-FLOW",
+      "description": "Single-inlet manifold, step contraction and a splitter feeding two disjoint outlet cross sections in one connected fluid domain.",
+      "status": "pass",
+      "elapsed_s": 5.047,
+      "producer_elapsed_s": 2.812,
+      "reader_elapsed_s": 2.219,
+      "distinct_worker_processes": true,
+      "process_cleanup_verified": true,
+      "job_sha256": "032444f25eb1d5aa485dc9ccbbd2e71c75321541ab2fc5ebce6229e2df783458",
+      "contract_sha256": "9ba41cf807d6c69d71b5228f2c4c91806df0f251bc17a69089f12a30bf70e2f3",
+      "saved_sha256": "cd18cea8a3331b77fa3bee7ce1627b46b942aaf8a1643bfd01ba75ff47fc3aa9",
+      "read_sha256": "cd18cea8a3331b77fa3bee7ce1627b46b942aaf8a1643bfd01ba75ff47fc3aa9",
+      "geometry_code_sha256": "9ede2cd5ff4e6acf9ce145855d3b0e5a9fa6a496005c016903c595b86d5f7779",
+      "producer_code_sha256": "ceb2dfef1d9ccb7d87d631e7894dc82ef7db73cf8ed26ef000d023a308482ba0",
+      "reader_code_sha256": "d657a42131c82583966635cabb02e7e2952ade25dc4ed857cf2f14f9b93dce37",
+      "metrics": {
+        "node_count": 11949,
+        "cell_count": 10664,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "fluid": 10664
+        },
+        "n_layers": 6,
+        "target_wall_faces": 1224,
+        "verified_faces": 1224,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 5.376399265224024e-15,
+        "max_total_height_relative_error": 2.658888622721307e-16,
+        "paired_interface_faces": 0,
+        "matched_periodic_faces": 0,
+        "max_periodic_vertex_error_m": null,
+        "max_periodic_area_relative_error": null,
+        "minSJ": 0.8973183358388319,
+        "minSICN": 0.39469288419840204,
+        "port_count": 3
+      },
+      "native_quality": {
+        "minSJ": {
+          "min": 0.8973183358388319,
+          "threshold": 0.2,
+          "evaluated_cells": 10664,
+          "status": "pass"
+        },
+        "minSICN": {
+          "min": 0.39469288419840204,
+          "threshold": 0.2,
+          "evaluated_cells": 10664,
+          "status": "pass"
+        }
+      },
+      "connectivity": {
+        "status": "pass",
+        "domains": {
+          "fluid": {
+            "components": 1,
+            "connected_cells": 10664,
+            "mode": "inlet_to_outlet"
+          }
+        },
+        "ports": {
+          "fluid_inlet": {
+            "domain": "fluid",
+            "role": "inlet",
+            "faces": 648
+          },
+          "fluid_outlet_lower": {
+            "domain": "fluid",
+            "role": "pressure_outlet",
+            "faces": 296
+          },
+          "fluid_outlet_upper": {
+            "domain": "fluid",
+            "role": "pressure_outlet",
+            "faces": 296
+          }
+        },
+        "surface_faces": 2464,
+        "cross_domain_faces": 0
+      },
+      "interface_checks": {},
+      "periodic_face_checks": {},
+      "periodic_node_checks": {},
+      "wall_groups": {
+        "walls_fluid": {
+          "status": "pass",
+          "faces": 1224,
+          "verified_n_layer_faces": 1224,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            8.5336204857043e-16,
+            4.515143114129258e-16,
+            2.2993784377510114e-15,
+            5.225860085797753e-15,
+            5.376399265224024e-15,
+            3.816579725313351e-15
+          ],
+          "max_total_height_relative_error": 2.658888622721307e-16,
+          "target_heights_m": [
+            1.3896166675593024e-05,
+            1.5007860009640468e-05,
+            1.6208488810411704e-05,
+            1.7505167915244642e-05,
+            1.8905581348464217e-05,
+            2.0418027856341355e-05
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        }
+      },
+      "boundary_layer": {
+        "status": "pass",
+        "target_y_plus": 1.0,
+        "reynolds_number": 852.4926108374384,
+        "governing_state_label": "gas_like_reference",
+        "layer_count": 6,
+        "growth_ratio": 1.08,
+        "first_cell_height_m": 1.3896166675593024e-05,
+        "total_bl_thickness_m": 0.0001019412926156954,
+        "min_gap_m": 0.00052,
+        "gap_occupancy_ratio": 0.3920818946757516,
+        "target_heights_m": [
+          1.3896166675593024e-05,
+          1.5007860009640468e-05,
+          1.6208488810411704e-05,
+          1.7505167915244642e-05,
+          1.8905581348464217e-05,
+          2.0418027856341355e-05
+        ],
+        "warnings": []
+      }
+    }
+  ]
+}

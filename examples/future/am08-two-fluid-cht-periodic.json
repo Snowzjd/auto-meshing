@@ -1,0 +1,105 @@
+{
+  "schema": "am08-cad-job/v1",
+  "description": "Illustrative CAD task for two fluid channels separated by a solid. The relative STEP path is a placeholder for a later CAD importer.",
+  "geometry": {
+    "path": "cad/two-fluid-cht-periodic.step",
+    "source_unit": "mm",
+    "format": "step"
+  },
+  "mesh_family": "poly_hexcore",
+  "domains": [
+    {
+      "name": "cold_fluid",
+      "kind": "fluid"
+    },
+    {
+      "name": "hot_fluid",
+      "kind": "fluid"
+    },
+    {
+      "name": "solid_separator",
+      "kind": "solid"
+    }
+  ],
+  "ports": {
+    "cold_inlet": {
+      "domain": "cold_fluid",
+      "role": "inlet"
+    },
+    "cold_outlet": {
+      "domain": "cold_fluid",
+      "role": "pressure_outlet"
+    },
+    "hot_inlet": {
+      "domain": "hot_fluid",
+      "role": "inlet"
+    },
+    "hot_outlet": {
+      "domain": "hot_fluid",
+      "role": "pressure_outlet"
+    }
+  },
+  "interfaces": {
+    "cold_separator": {
+      "left_domain": "cold_fluid",
+      "right_domain": "solid_separator",
+      "conformal": true
+    },
+    "hot_separator": {
+      "left_domain": "hot_fluid",
+      "right_domain": "solid_separator",
+      "conformal": true
+    }
+  },
+  "periodic_pairs": {
+    "cold_pitch": {
+      "domain": "cold_fluid",
+      "source_boundary": "cold_periodic_source",
+      "target_boundary": "cold_periodic_target",
+      "transform": {
+        "kind": "translation",
+        "vector_m": [
+          0.002,
+          0,
+          0
+        ]
+      },
+      "tolerance_m": 1e-9
+    }
+  },
+  "boundary_layers": {
+    "cold_walls": {
+      "domain": "cold_fluid",
+      "mode": "physics",
+      "bl_request": {
+        "schema": "am08-bl-request/v1",
+        "states": [
+          {
+            "label": "liquid_like_bulk",
+            "density_kg_m3": 690,
+            "dynamic_viscosity_pa_s": 0.000088
+          },
+          {
+            "label": "gas_like_near_wall",
+            "density_kg_m3": 160,
+            "dynamic_viscosity_pa_s": 0.000014
+          }
+        ],
+        "velocity_m_s": 12,
+        "hydraulic_diameter_m": 0.0018,
+        "min_gap_m": 0.001,
+        "target_y_plus": 1,
+        "layer_count": 12,
+        "growth_ratio": 1.15,
+        "correlation": "petukhov",
+        "core_cell_size_m": 0.00001
+      }
+    }
+  },
+  "quality_gates": {
+    "backend": "fluent",
+    "thresholds": {
+      "orthogonal_quality": 0.1
+    }
+  }
+}
