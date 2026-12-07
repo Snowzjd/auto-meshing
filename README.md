@@ -1,4 +1,4 @@
-# Auto Meshing v0.5.0
+# Auto Meshing v0.5.1
 
 Auto Meshing provides an offline CFD mesh planner and independently verified
 native meshing workflows for public benchmark geometries. See the
@@ -22,6 +22,13 @@ trailing edge. Fluent and SpaceClaim native workflows require the corresponding
 licensed installations. OpenFOAM remains a deferred candidate. STEP workflows
 are verified on public fixtures. CFD convergence, phase-change stability and
 arbitrary CAD support require case-specific verification.
+
+## v0.5.1 patch
+
+The public [dual wall-layer gate](auto-meshing/scripts/am11_fluent_cfd_gate.py)
+reports the strict six-layer contract alongside a geometry-based
+singularity-aware screening result. The native Gmsh F01 audit supports both
+Python-list and NumPy quality results and surfaces worker failures in CI.
 
 ## Quick verification
 

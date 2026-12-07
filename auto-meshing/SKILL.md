@@ -35,6 +35,9 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   [airfoil report](../docs/am11-airfoil-fin-fluent.md) for native V221 reopen,
   OQ 0.2316 and six-layer coverage of all 12,738 wall faces of the public case.
 
+Use `scripts/am11_fluent_cfd_gate.py` to report strict and geometry-based
+wall-layer screening verdicts separately.
+
 Work in a new run directory. Bind inputs and saved meshes by hash, reopen in
 a fresh process and report native quality, topology and layer coverage
 separately. Mesh qualification covers mesh evidence. Verify solver stability,

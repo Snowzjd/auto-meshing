@@ -179,6 +179,7 @@ ALLOWLIST = (
     "auto-meshing/scripts/am11_bridge_verify.py",
     "auto-meshing/scripts/am11_cad_diagnostics.py",
     "auto-meshing/scripts/am11_fluent_airfoil.py",
+    "auto-meshing/scripts/am11_fluent_cfd_gate.py",
     "auto-meshing/scripts/am11_fluent_gates.py",
     "auto-meshing/scripts/am11_fluent_hdf.py",
     "auto-meshing/scripts/am11_fluent_journal.py",
@@ -208,13 +209,14 @@ ALLOWLIST = (
     "tests/test_am10_fluent_versions.py",
     "tests/test_am11_airfoil_step.py",
     "tests/test_am11_fluent_airfoil.py",
+    "tests/test_am11_fluent_cfd_gate.py",
     "tests/test_am11_gmsh_to_fluent.py",
     "tests/test_am11_phase_bl.py",
     "tests/test_prepare_release.py",
     "tools/prepare_release.py",
 )
 
-README = """# Auto Meshing v0.5.0
+README = """# Auto Meshing v0.5.1
 
 Auto Meshing provides an offline CFD mesh planner and independently verified
 native meshing workflows for public benchmark geometries. See the
@@ -238,6 +240,13 @@ trailing edge. Fluent and SpaceClaim native workflows require the corresponding
 licensed installations. OpenFOAM remains a deferred candidate. STEP workflows
 are verified on public fixtures. CFD convergence, phase-change stability and
 arbitrary CAD support require case-specific verification.
+
+## v0.5.1 patch
+
+The public [dual wall-layer gate](auto-meshing/scripts/am11_fluent_cfd_gate.py)
+reports the strict six-layer contract alongside a geometry-based
+singularity-aware screening result. The native Gmsh F01 audit supports both
+Python-list and NumPy quality results and surfaces worker failures in CI.
 
 ## Quick verification
 
@@ -288,6 +297,9 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   connectivity-preserving mesh conversion. See the
   [airfoil report](../docs/am11-airfoil-fin-fluent.md) for native V221 reopen,
   OQ 0.2316 and six-layer coverage of all 12,738 wall faces of the public case.
+
+Use `scripts/am11_fluent_cfd_gate.py` to report strict and geometry-based
+wall-layer screening verdicts separately.
 
 Work in a new run directory. Bind inputs and saved meshes by hash, reopen in
 a fresh process and report native quality, topology and layer coverage
