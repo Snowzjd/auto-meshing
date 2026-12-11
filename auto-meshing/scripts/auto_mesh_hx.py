@@ -45,7 +45,7 @@ def catalog():
         ],
         "additional_evidence": [
             {"backend": "gmsh", "version": "4.15.2", "geometry": "F01 symmetric bifurcation",
-             "cell_family": "prism6 + tet4", "verification": "AM-10 field route"},
+             "cell_family": "hybrid_hex8_prism6", "verification": "AM-10 fitted route"},
             {"backend": "fluent", "version": "V221", "geometry": "AM-05 public matrix (16 cases)",
              "cell_family": "hexcore", "verification": "native public cases"},
             {"backend": "fluent", "version": "V221", "geometry": "NACA 0020 airfoil bridge",
@@ -56,7 +56,8 @@ def catalog():
         "limits": [
             "Preset generation covers the named public geometries. External STEP diagnosis is advisory.",
             "Fluent export runs an offline ASCII conservation audit. Fluent execution is outside this CLI.",
-            "Other Fluent releases are adapter candidates. OpenFOAM is deferred.",
+            "Fluent V222 and later and PyFluent gRPC are unverified_adapter_candidate.",
+            "OpenFOAM case export and inspection are available. Native validation requires a host with OpenFOAM.",
             "GCI accuracy depends on mesh identity and the declared origin of the supplied metric data.",
         ],
     }
@@ -221,7 +222,32 @@ def main(argv=None):
     package.add_argument("--out-dir", required=True, type=Path)
     package.add_argument("--inspection", type=Path)
     package.add_argument("--case-name")
+
+    foam = commands.add_parser("export-openfoam", help="Export a portable snappyHexMesh case")
+    geometry = foam.add_mutually_exclusive_group()
+    geometry.add_argument("--preset", choices=("BASE",))
+    geometry.add_argument("--step", type=Path)
+    geometry.add_argument("--stl", type=Path)
+    foam.add_argument("--out-dir", required=True, type=Path)
+    foam.add_argument("--layers", type=int, default=3)
+    foam.add_argument("--first-layer-m", type=float, default=1e-4)
+    foam.add_argument("--execute", action="store_true")
+
+    fluent = commands.add_parser("fluent-adapter", help="Generate a version-specific Fluent driver")
+    fluent.add_argument("--version", required=True)
+    fluent.add_argument("--interface", choices=("tui_journal", "watertight_workflow", "pyfluent_grpc"),
+                        default="tui_journal")
+    fluent.add_argument("--mesh-family", choices=("hexcore", "poly_hexcore", "polyhedral", "tetrahedral", "tet"),
+                        default="hexcore")
+    fluent.add_argument("--input-mesh")
+    fluent.add_argument("--case-name", default="hx_case")
+    fluent.add_argument("--out-dir", required=True, type=Path)
+
+    compare = commands.add_parser("compare", help="Compare native quality from public evidence JSON")
+    compare.add_argument("--evidence", required=True, nargs="+", type=Path)
+    compare.add_argument("--out-dir", type=Path)
     args = parser.parse_args(argv)
+    exit_code = 0
     try:
         out = getattr(args, "out", None)
         inputs = (getattr(args, name, None) for name in ("step", "bl_request", "job"))
@@ -258,12 +284,35 @@ def main(argv=None):
                 if path is not None:
                     command.extend((f"--{option}", str(path)))
             return am09_gci_math.main(command)
-        else:
+        elif args.command == "package-handoff":
             result = build_handoff(args.mesh, args.out_dir, inspection=args.inspection, case_name=args.case_name)
+        elif args.command == "export-openfoam":
+            from am14_openfoam_backend import build_openfoam_case, run_openfoam_case
+
+            result = build_openfoam_case(args.out_dir, preset=args.preset or "BASE",
+                                         step_path=args.step, stl_path=args.stl,
+                                         n_layers=args.layers, first_layer_m=args.first_layer_m)
+            if args.execute:
+                result = run_openfoam_case(args.out_dir)
+                exit_code = int(result["status"] != "accepted")
+        elif args.command == "fluent-adapter":
+            from am14_fluent_adapters import render_fluent_adapter
+
+            geometry = {"input_mesh": args.input_mesh} if args.input_mesh is not None else {}
+            result = render_fluent_adapter(args.version, interface=args.interface, mesh_family=args.mesh_family,
+                                           case_name=args.case_name, **geometry)
+            args.out_dir.mkdir(parents=True, exist_ok=False)
+            (args.out_dir / result["artifact_name"]).write_text(result["artifact_content"],
+                                                                encoding="utf-8", newline="\n")
+            _emit(result, args.out_dir / "adapter.json")
+        elif args.command == "compare":
+            from am14_backend_benchmark import build_comparison
+
+            result = build_comparison(args.evidence, out_dir=args.out_dir)
         _emit(result, getattr(args, "out", None))
     except (ImportError, OSError, ValueError, RuntimeError, KeyError, TypeError, ArithmeticError) as exc:
         parser.exit(2, f"auto_mesh_hx: {exc}\n")
-    return 1 if args.command == "plan" and result.get("status") == "rejected" else 0
+    return 1 if args.command == "plan" and result.get("status") == "rejected" else exit_code
 
 
 if __name__ == "__main__":

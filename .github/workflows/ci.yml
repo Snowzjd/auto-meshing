@@ -51,6 +51,7 @@ jobs:
               'auto-meshing/scripts/am12_*.py', 'auto-meshing/scripts/am13_*.py',
               'auto-meshing/scripts/auto_mesh_hx.py', 'docs/auto-mesh-hx-guide.md',
               'docs/evidence/am12-*.json', 'tests/test_am12_*.py', 'tests/test_am13_*.py',
+              'auto-meshing/scripts/am14_*.py', 'tests/test_am14_*.py',
           )
           for pattern in patterns:
               paths.extend(sorted(Path('.').glob(pattern)))
@@ -96,3 +97,73 @@ jobs:
         run: |
           python -B auto-meshing/scripts/am10_gmsh_f01_eval.py --out-root runs/ci/f01
           python -B -c "import json; from pathlib import Path; assert json.loads(Path('runs/ci/f01/evaluation.json').read_bytes())['status'] == 'accepted'"
+
+  native-openfoam:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements-dev.txt
+      - name: Install Ubuntu OpenFOAM and Python dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install --yes openfoam
+          python -m pip install -r requirements-dev.txt
+      - name: Run native OpenFOAM tests and inspect the BASE preset
+        shell: bash
+        run: |
+          foam_control=$(dpkg-query -L openfoam | awk '/\/etc\/controlDict$/ { if (!seen++) print }')
+          if [[ -n "$foam_control" && -r "$foam_control" ]]; then
+            export FOAM_ETC="$(dirname "$foam_control")"
+            export WM_PROJECT_DIR="$(dirname "$FOAM_ETC")"
+          fi
+          if ! command -v snappyHexMesh >/dev/null; then
+            foam_rc=$(dpkg-query -L openfoam | awk '/\/etc\/bashrc$/ { if (!seen++) print }')
+            if [[ -n "$foam_rc" && -r "$foam_rc" ]]; then
+              source "$foam_rc"
+            fi
+            foam_exe=$(find /usr/lib/openfoam /usr/share/openfoam -type f -name snappyHexMesh -print -quit 2>/dev/null || true)
+            if [[ -n "$foam_exe" ]]; then
+              export PATH="$(dirname "$foam_exe"):$PATH"
+            fi
+          fi
+          for command in blockMesh snappyHexMesh checkMesh; do
+            command -v "$command"
+          done
+          dpkg-query -W openfoam
+          mkdir -p runs/ci
+          case_dir=runs/ci/openfoam-base
+          if ! python -B auto-meshing/scripts/auto_mesh_hx.py export-openfoam --preset BASE --out-dir "$case_dir" --execute; then
+            for log in "$case_dir"/*.log; do
+              if [[ -f "$log" ]]; then
+                echo "OpenFOAM stage log: ${log##*/}"
+                tail -n 80 "$log"
+              fi
+            done
+            exit 1
+          fi
+          python -B - <<'PY'
+          import json
+          from pathlib import Path
+          from tools.prepare_release import scan_text
+
+          data = Path("runs/ci/openfoam-base/openfoam-inspection.json").read_bytes()
+          assert not list(scan_text(data)), "Native inspection contains nonportable content"
+          report = json.loads(data)
+          assert report["status"] == "accepted", report["failed_gates"]
+          print("OPENFOAM_BASE_INSPECTION " + json.dumps(report, sort_keys=True))
+          PY
+          python -B -m pytest -q tests/test_am14_openfoam.py --junitxml=runs/ci/openfoam-tests.xml
+          python -B - <<'PY'
+          import xml.etree.ElementTree as ET
+
+          tests = ET.parse("runs/ci/openfoam-tests.xml")
+          native = tests.findall(".//testcase[@name='test_blockmesh_snappy_and_checkmesh_accept_base']")
+          assert len(native) == 1 and not any(
+              child.tag in {"skipped", "failure", "error"} for child in native[0]
+          ), "Native OpenFOAM test must execute and pass"
+          PY

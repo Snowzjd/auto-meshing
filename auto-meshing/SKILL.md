@@ -9,7 +9,9 @@ Start with `scripts/auto_mesh_hx.py catalog` and the
 [heat-exchanger guide](../docs/auto-mesh-hx-guide.md). Use `diagnose` for STEP
 triage, `plan` for the [job contract](references/job-contract.md), `mesh` for
 preset generation, `gci` for grid convergence and `package-handoff` for mesh
-transfer. Record geometry identity, units,
+transfer. Use `export-openfoam` to package a snappyHexMesh case,
+`fluent-adapter` to generate a release-specific script, and `compare` to
+read native metrics from public evidence. Record geometry identity, units,
 named regions and boundaries, mesh family, sizing and acceptance criteria.
 Use [mesh families](references/mesh-families.md) to distinguish all-hex meshes
 from Hexcore, Poly-Hexcore and mixed meshes.
@@ -31,7 +33,7 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   for hash-bound metrics and GCI. Label synthetic metrics explicitly.
 - **Backend selection and restart**. Use `scripts/am10_cli.py` for probes,
   plans and hash-checked checkpoints. Treat Fluent versions outside the
-  verified V221 scope as unverified. OpenFOAM remains deferred.
+  verified V221 scope as unverified. OpenFOAM BASE is exercised in Linux CI.
 - **Airfoil bridge**. Use `scripts/am11_phase_bl.py` for variable-property and
   phase-change screening estimates and `scripts/am11_gmsh_to_fluent.py` for
   connectivity-preserving mesh conversion. See the
@@ -45,6 +47,11 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   for the native Solver reopen scope.
 - **Solver handoff**. Use `scripts/am13_solver_handoff.py` to verify a portable
   Fluent mesh bundle with explicit source evidence and SHA-256 checksums.
+
+- **OpenFOAM and backend evidence**. Use `scripts/am14_openfoam_inspector.py`
+  to read native checkMesh quality and patch topology. Treat V222 and later
+  Fluent adapters and PyFluent gRPC as unverified candidates. Keep Gmsh,
+  Fluent and OpenFOAM metrics in separate columns.
 
 Use `scripts/am11_fluent_cfd_gate.py` to report strict and geometry-based
 wall-layer screening verdicts separately.

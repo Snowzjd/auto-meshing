@@ -1,4 +1,4 @@
-# Auto Meshing v0.7.1
+# Auto Meshing v1.0.0
 
 Auto Meshing is an open-source CFD meshing skill for general heat exchangers,
 including microchannels and zigzag PCHEs, plate fins and airfoil fins, double
@@ -7,9 +7,9 @@ See the [skill entry point](auto-meshing/SKILL.md) and
 [Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
 
 Start with the [heat-exchanger CLI](auto-meshing/scripts/auto_mesh_hx.py). Its
-`catalog`, `diagnose`, `plan`, `mesh`, `gci` and `package-handoff` commands
-cover geometry screening, benchmark meshing, grid convergence and solver
-handoff. The [bilingual quick-start guide](docs/auto-mesh-hx-guide.md) gives
+`catalog`, `diagnose`, `plan`, `mesh`, `gci`, `package-handoff`,
+`export-openfoam`, `fluent-adapter` and `compare` commands cover geometry
+screening, meshing, grid convergence, solver handoff and backend evidence. The [bilingual quick-start guide](docs/auto-mesh-hx-guide.md) gives
 working examples.
 
 ## Verified workflows
@@ -24,15 +24,18 @@ working examples.
 | AM-11 | [NACA 0020 microfin](docs/am11-airfoil-fin-fluent.md) with a [sampled 0.13 mm leading-edge radius](docs/evidence/am11-01-airfoil-step-gmsh-2026-12-07.json). The [Gmsh-to-Fluent bridge](docs/evidence/am11-03-gmsh-to-fluent-airfoil-2026-12-07.json) preserved 53,150 hex and 55,300 wedge cells and all six target layers across 12,738 wall faces. Independent V221 Solver reopen measured minimum OQ 0.2316. |
 | AM-12 | The [CHT bridge](auto-meshing/scripts/am12_cht_bridge.py) supports N fluid and M solid regions with conformal interfaces and translational periodicity. Independent [Fluent V221 Solver reopen of MC-CHT](docs/evidence/am12-01-cht-bridge-mc-cht-2026-12-11.json) measured minimum OQ 0.7076 and preserved two coupled interfaces with 80 face pairs each, plus 128 periodic face pairs. [ZIGZAG-PCHE, DOUBLE-PIPE-CHT and CHEVRON-PLATE](docs/evidence/am12-02-hx-benchmarks-2026-12-11.json) passed independent Gmsh reopen and offline Fluent ASCII conservation. [STEP triage](auto-meshing/scripts/am12_step_triage.py) recommends a meshing route from sampled geometry and optional wall-layer physics. |
 | AM-13 | The [unified heat-exchanger CLI](auto-meshing/scripts/auto_mesh_hx.py) exposes all 13 Gmsh presets. Its [bilinear face bridge](auto-meshing/scripts/am13_bilinear_bridge.py) audits volume conservation for warped quadrilaterals. The [solver handoff](auto-meshing/scripts/am13_solver_handoff.py) packages Fluent mesh bytes for workstation or HPC transfer with a relative-path journal, inspection summary and GNU SHA256SUMS. |
+| AM-14 | [OpenFOAM export](auto-meshing/scripts/am14_openfoam_backend.py) builds a portable snappyHexMesh case. Linux CI meshes the public BASE duct and checks its native topology and quality. [Fluent adapters](auto-meshing/scripts/am14_fluent_adapters.py) generate V221–V252+ scripts. [Backend comparison](auto-meshing/scripts/am14_backend_benchmark.py) exports native quality from public evidence to JSON, Markdown and LaTeX. |
 
 Gmsh quality evidence uses native minSJ and minSICN. Fluent quality evidence
 uses native orthogonal quality and volume skewness. Fluent native validation
-covers V221. Other Fluent versions remain unverified adapter candidates.
+covers the public V221 cases. V222 and later and PyFluent gRPC are
+`unverified_adapter_candidate`.
 The NACA 0020 Fluent Watertight Poly-Hexcore route passed its native OQ and
 skewness thresholds but had insufficient six-layer coverage near the sharp
 trailing edge. Fluent and SpaceClaim native workflows require the corresponding
-licensed installations. OpenFOAM remains a deferred candidate. STEP workflows
-are verified on public fixtures. CFD convergence, phase-change stability and
+licensed installations. OpenFOAM quality evidence uses native non-orthogonality,
+skewness and cell volume. Its native validation scope is the BASE duct on
+Ubuntu 24.04 CI. STEP workflows are verified on public fixtures. CFD convergence, phase-change stability and
 arbitrary CAD support require case-specific verification.
 
 ## Boundary-layer screening

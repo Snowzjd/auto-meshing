@@ -230,10 +230,17 @@ ALLOWLIST = (
     "tests/test_am12_hx_benchmarks.py",
     "tests/test_am12_step_triage.py",
     "tests/test_am13_auto_mesh_hx.py",
+    "auto-meshing/scripts/am14_backend_benchmark.py",
+    "auto-meshing/scripts/am14_fluent_adapters.py",
+    "auto-meshing/scripts/am14_openfoam_backend.py",
+    "auto-meshing/scripts/am14_openfoam_inspector.py",
+    "tests/test_am14_backend_benchmark.py",
+    "tests/test_am14_fluent_adapters.py",
+    "tests/test_am14_openfoam.py",
     "tools/prepare_release.py",
 )
 
-README = """# Auto Meshing v0.7.1
+README = """# Auto Meshing v1.0.0
 
 Auto Meshing is an open-source CFD meshing skill for general heat exchangers,
 including microchannels and zigzag PCHEs, plate fins and airfoil fins, double
@@ -242,9 +249,9 @@ See the [skill entry point](auto-meshing/SKILL.md) and
 [Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
 
 Start with the [heat-exchanger CLI](auto-meshing/scripts/auto_mesh_hx.py). Its
-`catalog`, `diagnose`, `plan`, `mesh`, `gci` and `package-handoff` commands
-cover geometry screening, benchmark meshing, grid convergence and solver
-handoff. The [bilingual quick-start guide](docs/auto-mesh-hx-guide.md) gives
+`catalog`, `diagnose`, `plan`, `mesh`, `gci`, `package-handoff`,
+`export-openfoam`, `fluent-adapter` and `compare` commands cover geometry
+screening, meshing, grid convergence, solver handoff and backend evidence. The [bilingual quick-start guide](docs/auto-mesh-hx-guide.md) gives
 working examples.
 
 ## Verified workflows
@@ -259,15 +266,18 @@ working examples.
 | AM-11 | [NACA 0020 microfin](docs/am11-airfoil-fin-fluent.md) with a [sampled 0.13 mm leading-edge radius](docs/evidence/am11-01-airfoil-step-gmsh-2026-12-07.json). The [Gmsh-to-Fluent bridge](docs/evidence/am11-03-gmsh-to-fluent-airfoil-2026-12-07.json) preserved 53,150 hex and 55,300 wedge cells and all six target layers across 12,738 wall faces. Independent V221 Solver reopen measured minimum OQ 0.2316. |
 | AM-12 | The [CHT bridge](auto-meshing/scripts/am12_cht_bridge.py) supports N fluid and M solid regions with conformal interfaces and translational periodicity. Independent [Fluent V221 Solver reopen of MC-CHT](docs/evidence/am12-01-cht-bridge-mc-cht-2026-12-11.json) measured minimum OQ 0.7076 and preserved two coupled interfaces with 80 face pairs each, plus 128 periodic face pairs. [ZIGZAG-PCHE, DOUBLE-PIPE-CHT and CHEVRON-PLATE](docs/evidence/am12-02-hx-benchmarks-2026-12-11.json) passed independent Gmsh reopen and offline Fluent ASCII conservation. [STEP triage](auto-meshing/scripts/am12_step_triage.py) recommends a meshing route from sampled geometry and optional wall-layer physics. |
 | AM-13 | The [unified heat-exchanger CLI](auto-meshing/scripts/auto_mesh_hx.py) exposes all 13 Gmsh presets. Its [bilinear face bridge](auto-meshing/scripts/am13_bilinear_bridge.py) audits volume conservation for warped quadrilaterals. The [solver handoff](auto-meshing/scripts/am13_solver_handoff.py) packages Fluent mesh bytes for workstation or HPC transfer with a relative-path journal, inspection summary and GNU SHA256SUMS. |
+| AM-14 | [OpenFOAM export](auto-meshing/scripts/am14_openfoam_backend.py) builds a portable snappyHexMesh case. Linux CI meshes the public BASE duct and checks its native topology and quality. [Fluent adapters](auto-meshing/scripts/am14_fluent_adapters.py) generate V221–V252+ scripts. [Backend comparison](auto-meshing/scripts/am14_backend_benchmark.py) exports native quality from public evidence to JSON, Markdown and LaTeX. |
 
 Gmsh quality evidence uses native minSJ and minSICN. Fluent quality evidence
 uses native orthogonal quality and volume skewness. Fluent native validation
-covers V221. Other Fluent versions remain unverified adapter candidates.
+covers the public V221 cases. V222 and later and PyFluent gRPC are
+`unverified_adapter_candidate`.
 The NACA 0020 Fluent Watertight Poly-Hexcore route passed its native OQ and
 skewness thresholds but had insufficient six-layer coverage near the sharp
 trailing edge. Fluent and SpaceClaim native workflows require the corresponding
-licensed installations. OpenFOAM remains a deferred candidate. STEP workflows
-are verified on public fixtures. CFD convergence, phase-change stability and
+licensed installations. OpenFOAM quality evidence uses native non-orthogonality,
+skewness and cell volume. Its native validation scope is the BASE duct on
+Ubuntu 24.04 CI. STEP workflows are verified on public fixtures. CFD convergence, phase-change stability and
 arbitrary CAD support require case-specific verification.
 
 ## Boundary-layer screening
@@ -308,7 +318,9 @@ Start with `scripts/auto_mesh_hx.py catalog` and the
 [heat-exchanger guide](../docs/auto-mesh-hx-guide.md). Use `diagnose` for STEP
 triage, `plan` for the [job contract](references/job-contract.md), `mesh` for
 preset generation, `gci` for grid convergence and `package-handoff` for mesh
-transfer. Record geometry identity, units,
+transfer. Use `export-openfoam` to package a snappyHexMesh case,
+`fluent-adapter` to generate a release-specific script, and `compare` to
+read native metrics from public evidence. Record geometry identity, units,
 named regions and boundaries, mesh family, sizing and acceptance criteria.
 Use [mesh families](references/mesh-families.md) to distinguish all-hex meshes
 from Hexcore, Poly-Hexcore and mixed meshes.
@@ -330,7 +342,7 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   for hash-bound metrics and GCI. Label synthetic metrics explicitly.
 - **Backend selection and restart**. Use `scripts/am10_cli.py` for probes,
   plans and hash-checked checkpoints. Treat Fluent versions outside the
-  verified V221 scope as unverified. OpenFOAM remains deferred.
+  verified V221 scope as unverified. OpenFOAM BASE is exercised in Linux CI.
 - **Airfoil bridge**. Use `scripts/am11_phase_bl.py` for variable-property and
   phase-change screening estimates and `scripts/am11_gmsh_to_fluent.py` for
   connectivity-preserving mesh conversion. See the
@@ -344,6 +356,11 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   for the native Solver reopen scope.
 - **Solver handoff**. Use `scripts/am13_solver_handoff.py` to verify a portable
   Fluent mesh bundle with explicit source evidence and SHA-256 checksums.
+
+- **OpenFOAM and backend evidence**. Use `scripts/am14_openfoam_inspector.py`
+  to read native checkMesh quality and patch topology. Treat V222 and later
+  Fluent adapters and PyFluent gRPC as unverified candidates. Keep Gmsh,
+  Fluent and OpenFOAM metrics in separate columns.
 
 Use `scripts/am11_fluent_cfd_gate.py` to report strict and geometry-based
 wall-layer screening verdicts separately.
@@ -371,7 +388,7 @@ expected identity of the chosen fixture and record each new run separately.
 
 GENERATED = {
     "README.md": README,
-    "VERSION": "0.7.1\n",
+    "VERSION": "1.0.0\n",
     "auto-meshing/SKILL.md": SKILL,
     "docs/am03-qualified-native-cad.md": AM03_SUMMARY,
 }
@@ -384,7 +401,7 @@ BLOCKED_COMPONENTS = {
 }
 WINDOWS_DEVICE_NAME = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])", re.IGNORECASE)
 BLOCKERS = {
-    "release_authorization": "Publishing the v0.7.1 candidate requires separate approval after local review.",
+    "release_authorization": "The v1.0.0 tag and release require all three jobs on the main commit to pass.",
     "human_review": "Review each included file and resolve third-party attribution and redistribution rights.",
     "clean_install": "Reproduce a clean dependency install and the public examples for the reviewed package.",
     "licensed_reproduction": "Re-run selected native fixtures in licensed Fluent/SpaceClaim and verify their saved meshes.",
