@@ -1,4 +1,4 @@
-"""Build the local AM-07 review candidate from an explicit text-only allowlist."""
+"""Build a local public release review candidate from an explicit text-only allowlist."""
 
 import argparse
 import hashlib
@@ -15,7 +15,6 @@ import zlib
 ALLOWLIST = (
     ".gitattributes",
     ".gitignore",
-    "VERSION",
     "requirements-dev.txt",
     "requirements-gmsh.txt",
     "examples/job.json",
@@ -213,27 +212,57 @@ ALLOWLIST = (
     "tests/test_am11_gmsh_to_fluent.py",
     "tests/test_am11_phase_bl.py",
     "tests/test_prepare_release.py",
+    "auto-meshing/scripts/am12_cht_bridge.py",
+    "auto-meshing/scripts/am12_cht_hdf.py",
+    "auto-meshing/scripts/am12_cht_verify.py",
+    "auto-meshing/scripts/am12_hx_benchmarks.py",
+    "auto-meshing/scripts/am12_hx_geometry.py",
+    "auto-meshing/scripts/am12_hx_pipe.py",
+    "auto-meshing/scripts/am12_hx_zigzag.py",
+    "auto-meshing/scripts/am12_step_triage.py",
+    "auto-meshing/scripts/am13_bilinear_bridge.py",
+    "auto-meshing/scripts/am13_solver_handoff.py",
+    "auto-meshing/scripts/auto_mesh_hx.py",
+    "docs/auto-mesh-hx-guide.md",
+    "docs/evidence/am12-01-cht-bridge-mc-cht-2026-12-11.json",
+    "docs/evidence/am12-02-hx-benchmarks-2026-12-11.json",
+    "tests/test_am12_cht_bridge.py",
+    "tests/test_am12_hx_benchmarks.py",
+    "tests/test_am12_step_triage.py",
+    "tests/test_am13_auto_mesh_hx.py",
     "tools/prepare_release.py",
 )
 
-README = """# Auto Meshing v0.5.1
+README = """# Auto Meshing v0.7.0
 
-Auto Meshing provides an offline CFD mesh planner and independently verified
-native meshing workflows for public benchmark geometries. See the
-[skill entry point](auto-meshing/SKILL.md) and [Apache-2.0 license](LICENSE).
+Auto Meshing is an open-source CFD meshing skill for general heat exchangers,
+including microchannels and zigzag PCHEs, plate fins and airfoil fins, double
+pipes, chevron plates, manifolds and bifurcations, and periodic curved cells.
+See the [skill entry point](auto-meshing/SKILL.md) and
+[Apache-2.0 license](https://www.apache.org/licenses/LICENSE-2.0).
+
+Start with the [heat-exchanger CLI](auto-meshing/scripts/auto_mesh_hx.py). Its
+`catalog`, `diagnose`, `plan`, `mesh`, `gci` and `package-handoff` commands
+cover geometry screening, benchmark meshing, grid convergence and solver
+handoff. The [bilingual quick-start guide](docs/auto-mesh-hx-guide.md) gives
+working examples.
 
 ## Verified workflows
 
 | Stage | Capability and evidence |
 | --- | --- |
-| AM-05 | [Fluent and SpaceClaim 2022 R1](docs/am05-engine.md): 16 fixture-qualified Hexcore hybrid cases, including conformal CHT and complex ducts. |
+| AM-05 | [Fluent and SpaceClaim 2022 R1](docs/am05-engine.md): fixture-qualified Hexcore hybrid cases, including conformal CHT and complex ducts. |
 | AM-06 | [Gmsh 4.15.2](docs/am06-gmsh-backend.md): six verified first-order all-hexahedral public benchmarks with fresh-session MSH 4.1 readback. |
 | AM-08 | [Cryogenic and supercritical boundary-layer planning](examples/future/am08-supercritical-cryogenic-bl.json), [multi-domain and periodic contracts](examples/future/am08-two-fluid-cht-periodic.json), [four native Gmsh benchmarks](docs/evidence/am08-03-gmsh-benchmarks-2026-12-06.json), and [external STEP import, CHT and periodic verification](docs/evidence/am08-04-step-workflow-2026-12-07.json). |
 | AM-09 | [Fixed-wall-height three-grid generation and Celik/Roache GCI](docs/evidence/am09-gci-triad-2026-12-06.json). Metrics can be bound to verified mesh hashes. The public GCI demonstration uses synthetic metrics. |
 | AM-10 | The [unified CLI](auto-meshing/scripts/am10_cli.py) provides planning, backend probes and hash-checked checkpoints. [Fluent version discovery](auto-meshing/scripts/am10_fluent_versions.py) treats versions beyond the verified V221 scope as unverified candidates. [Gmsh F01 mixed-layer evidence](docs/evidence/am10-gmsh-f01-eval-2026-12-07.json) covers the symmetric bifurcation with a mixed mesh. |
-| AM-11 | [NACA 0020 microfin](docs/am11-airfoil-fin-fluent.md) with a 0.13 mm leading-edge radius. The [Gmsh-to-Fluent bridge](docs/evidence/am11-03-gmsh-to-fluent-airfoil-2026-12-07.json) preserved 53,150 hex and 55,300 wedge cells and all six target layers across 12,738 wall faces. Independent V221 Solver reopen measured minimum OQ 0.2316. |
+| AM-11 | [NACA 0020 microfin](docs/am11-airfoil-fin-fluent.md) with a [sampled 0.13 mm leading-edge radius](docs/evidence/am11-01-airfoil-step-gmsh-2026-12-07.json). The [Gmsh-to-Fluent bridge](docs/evidence/am11-03-gmsh-to-fluent-airfoil-2026-12-07.json) preserved 53,150 hex and 55,300 wedge cells and all six target layers across 12,738 wall faces. Independent V221 Solver reopen measured minimum OQ 0.2316. |
+| AM-12 | The [CHT bridge](auto-meshing/scripts/am12_cht_bridge.py) supports N fluid and M solid regions with conformal interfaces and translational periodicity. Independent [Fluent V221 Solver reopen of MC-CHT](docs/evidence/am12-01-cht-bridge-mc-cht-2026-12-11.json) measured minimum OQ 0.7076 and preserved two coupled interfaces with 80 face pairs each, plus 128 periodic face pairs. [ZIGZAG-PCHE, DOUBLE-PIPE-CHT and CHEVRON-PLATE](docs/evidence/am12-02-hx-benchmarks-2026-12-11.json) passed independent Gmsh reopen and offline Fluent ASCII conservation. [STEP triage](auto-meshing/scripts/am12_step_triage.py) recommends a meshing route from sampled geometry and optional wall-layer physics. |
+| AM-13 | The [unified heat-exchanger CLI](auto-meshing/scripts/auto_mesh_hx.py) exposes all 13 Gmsh presets. Its [bilinear face bridge](auto-meshing/scripts/am13_bilinear_bridge.py) audits volume conservation for warped quadrilaterals. The [solver handoff](auto-meshing/scripts/am13_solver_handoff.py) packages Fluent mesh bytes for workstation or HPC transfer with a relative-path journal, inspection summary and GNU SHA256SUMS. |
 
-Gmsh native minSJ/minSICN and Fluent orthogonal quality are reported separately.
+Gmsh quality evidence uses native minSJ and minSICN. Fluent quality evidence
+uses native orthogonal quality and volume skewness. Fluent native validation
+covers V221. Other Fluent versions remain unverified adapter candidates.
 The NACA 0020 Fluent Watertight Poly-Hexcore route passed its native OQ and
 skewness thresholds but had insufficient six-layer coverage near the sharp
 trailing edge. Fluent and SpaceClaim native workflows require the corresponding
@@ -241,7 +270,7 @@ licensed installations. OpenFOAM remains a deferred candidate. STEP workflows
 are verified on public fixtures. CFD convergence, phase-change stability and
 arbitrary CAD support require case-specific verification.
 
-## v0.5.1 patch
+## Boundary-layer screening
 
 The public [dual wall-layer gate](auto-meshing/scripts/am11_fluent_cfd_gate.py)
 reports the strict six-layer contract alongside a geometry-based
@@ -251,9 +280,10 @@ Python-list and NumPy quality results and surfaces worker failures in CI.
 ## Quick verification
 
 ```text
+python -B auto-meshing/scripts/auto_mesh_hx.py catalog
 python -B auto-meshing/scripts/plan_job.py examples/job.json
 python -m pip install -r requirements-dev.txt
-python -B -m pytest tests/test_plan_job.py tests/test_am08_bl_physics.py tests/test_am09_gci_math.py tests/test_am10_fluent_versions.py tests/test_am11_gmsh_to_fluent.py -q
+python -B -m pytest tests/test_plan_job.py tests/test_am08_bl_physics.py tests/test_am09_gci_math.py tests/test_am10_fluent_versions.py tests/test_am11_gmsh_to_fluent.py tests/test_am12_step_triage.py tests/test_am13_auto_mesh_hx.py -q
 ```
 
 Install `requirements-gmsh.txt` to run the pinned native Gmsh tests. The
@@ -263,19 +293,22 @@ licensed manuals, credentials and private CAD are excluded.
 
 SKILL = """---
 name: auto-meshing
-description: Plan and verify CFD meshes, boundary layers, external CAD, CHT and periodic interfaces, and three-grid GCI. Use verified public workflows for Fluent 2022 R1, Gmsh 4.15.2 and the NACA 0020 Gmsh-to-Fluent mesh bridge.
+description: Diagnose STEP geometry, plan and verify CFD meshes for general heat exchangers, evaluate wall layers and grid convergence, and package Fluent meshes for solver handoff.
 ---
 
 # Auto Meshing
 
-Start with the offline planner `scripts/plan_job.py` and the
-[job contract](references/job-contract.md). Record geometry identity, units,
+Start with `scripts/auto_mesh_hx.py catalog` and the
+[heat-exchanger guide](../docs/auto-mesh-hx-guide.md). Use `diagnose` for STEP
+triage, `plan` for the [job contract](references/job-contract.md), `mesh` for
+preset generation, `gci` for grid convergence and `package-handoff` for mesh
+transfer. Record geometry identity, units,
 named regions and boundaries, mesh family, sizing and acceptance criteria.
 Use [mesh families](references/mesh-families.md) to distinguish all-hex meshes
 from Hexcore, Poly-Hexcore and mixed meshes.
 
 - **Fluent 2022 R1**. Use `scripts/am05_cli.py` and the
-  [AM-05 engine guide](../docs/am05-engine.md) for the 16 fixture-qualified
+  [AM-05 engine guide](../docs/am05-engine.md) for the fixture-qualified
   Hexcore cases.
 - **Gmsh 4.15.2**. Use `scripts/am06_runner.py` for the
   [six all-hex benchmarks](../docs/am06-gmsh-backend.md). Use
@@ -297,6 +330,14 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   connectivity-preserving mesh conversion. See the
   [airfoil report](../docs/am11-airfoil-fin-fluent.md) for native V221 reopen,
   OQ 0.2316 and six-layer coverage of all 12,738 wall faces of the public case.
+
+- **CHT and periodic bridge**. Use `scripts/am12_step_triage.py` to recommend
+  a route for an external STEP. Use `scripts/am12_cht_bridge.py` for audited
+  Gmsh-to-Fluent export of conformal multi-domain and translational periodic
+  meshes. Check the [MC-CHT V221 evidence](../docs/evidence/am12-01-cht-bridge-mc-cht-2026-12-11.json)
+  for the native Solver reopen scope.
+- **Solver handoff**. Use `scripts/am13_solver_handoff.py` to verify a portable
+  Fluent mesh bundle with explicit source evidence and SHA-256 checksums.
 
 Use `scripts/am11_fluent_cfd_gate.py` to report strict and geometry-based
 wall-layer screening verdicts separately.
@@ -324,6 +365,7 @@ expected identity of the chosen fixture and record each new run separately.
 
 GENERATED = {
     "README.md": README,
+    "VERSION": "0.7.0\n",
     "auto-meshing/SKILL.md": SKILL,
     "docs/am03-qualified-native-cad.md": AM03_SUMMARY,
 }
@@ -336,11 +378,7 @@ BLOCKED_COMPONENTS = {
 }
 WINDOWS_DEVICE_NAME = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])", re.IGNORECASE)
 BLOCKERS = {
-    "project_license": "Project redistribution license and rights approval are pending.",
-    "target_repository": "GitHub repository owner and name are pending.",
-    "visibility": "GitHub repository visibility is pending.",
-    "release_authorization": "Publish authorization, selected release version and tag are pending.",
-    "scope_approval": "The roadmap requires AM-06. Releasing this earlier limited scope requires an approved roadmap change.",
+    "release_authorization": "Publishing the v0.7.0 candidate requires separate approval after local review.",
     "human_review": "Review each included file and resolve third-party attribution and redistribution rights.",
     "clean_install": "Reproduce a clean dependency install and the public examples for the reviewed package.",
     "licensed_reproduction": "Re-run selected native fixtures in licensed Fluent/SpaceClaim and verify their saved meshes.",
@@ -360,13 +398,12 @@ PATTERNS = {
         r"""client[-_ ]?secret|password|passwd)\b["']?\s*[:=]\s*"""
         r"""(?:["'][^"'<>{}\s]{6,}["']|(?!["'<>{])[A-Za-z0-9+/_=-]{12,})"""
         r"""|\bauthorization\b["']?\s*[:=]\s*["']?bearer\s+[A-Za-z0-9._~+/-]{12,}"""
-        r"""|\b[a-z][a-z0-9+.-]*://[^\s"""
+        r"""|\b[a-z][a-z0-9+.-]*\x3a//[^\s"""
         r""":/@]+:[^\s/@]+@""",
     ),
     "machine_path": re.compile(
         r"(?<![\w/])[A-Za-z]:[\\/]+|(?<![\w\\])\\\\[\w.-]+[\\/]+|"
-        r"\bfile:/+|(?<![\w"
-        r":/])/(?:home|mnt|Users|Volumes|media|root|opt|usr/local|tmp"
+        r"\bfile\x3a/+|(?<![:/\w])/(?:home|mnt|Users|Volumes|media|root|opt|usr/local|tmp"
         r"|var/(?:lib|tmp|log)|data|nix)/"
     ),
     "vendor_material": re.compile(
@@ -576,11 +613,12 @@ def build_candidate(root, output, *, allowlist=ALLOWLIST, generated=GENERATED):
         "content_scan_status": "failed" if findings else "passed",
         "candidate_status": "rejected",
         "archive_verification_status": "not_run",
-        "intended_scope": ["offline planning", "public V221 fixture benchmarks", "historical evidence"],
+        "intended_scope": ["heat-exchanger planning and STEP triage", "public V221 and Gmsh benchmarks",
+                           "CHT and periodic mesh bridging", "GCI and solver handoff"],
         "exclusions": [
             "runs, local project management, private data, geometry and mesh artifacts",
             "vendor assets, cloud advisor and native executables",
-            "AM-04-01 B2 runtime and baseline lock, AM-04-02 through AM-06 implementations",
+            "development baseline lock and repository automation metadata",
         ],
         "publication_blockers": BLOCKERS,
         "findings": findings,

@@ -1,0 +1,1198 @@
+{
+  "schema": "am12-02-hx-benchmarks-evidence/v1",
+  "observed_on": "2026-12-11",
+  "status": "pass",
+  "cases": [
+    {
+      "case": "ZIGZAG-PCHE",
+      "status": "pass",
+      "geometry": {},
+      "geometry_recipe_sha256": "2dd96ce565dca608c65550a741f7996ff9a3ad4b92d4e09384ea52192e594f23",
+      "pipeline_code_sha256": "954bb7bbaf10639474b9100a212cc5691b257511f16595629d59de62b4ff9198",
+      "gmsh_version": "4.15.2",
+      "mesh_format": "MSH 4.1",
+      "source_sha256": "01cf634c798b321e0eb5b0e34fbe343bc9742030aa5b16515b02886d6e5cc28f",
+      "independent_reader_sha256": "01cf634c798b321e0eb5b0e34fbe343bc9742030aa5b16515b02886d6e5cc28f",
+      "job_sha256": "0a73a108e01bbf207c8897020a4f3a9a552a0647fc8a0ee31956516e38edc3b8",
+      "contract_sha256": "939de0440b7d6e92f17e2523443cc6acd67f24b271e012b4366a0bdea5df7a3b",
+      "physics": {
+        "schema": "am08-bl-result/v1",
+        "status": "pass",
+        "correlation": "petukhov",
+        "correlation_formula": "f_D = (0.790 ln(Re) - 1.64)^-2; smooth internal flow",
+        "target_y_plus": 1.0,
+        "hydraulic_diameter_m": 0.0012,
+        "min_gap_m": 0.001,
+        "states": [
+          {
+            "label": "reference_water",
+            "density_kg_m3": 998.0,
+            "dynamic_viscosity_pa_s": 0.001,
+            "velocity_m_s": 0.85,
+            "reynolds_number": 1017.9599999999997,
+            "friction_model": "laminar_16_over_re",
+            "darcy_friction_factor": 0.06287083971865301,
+            "fanning_skin_friction_cf": 0.015717709929663252,
+            "wall_shear_stress_pa": 5.666666666666668,
+            "friction_velocity_m_s": 0.07535265564060002,
+            "first_cell_centroid_m": 1.3297527465988233e-05,
+            "first_cell_height_m": 2.6595054931976467e-05
+          }
+        ],
+        "governing_state_index": 0,
+        "governing_state_label": "reference_water",
+        "reynolds_number": 1017.9599999999997,
+        "darcy_friction_factor": 0.06287083971865301,
+        "fanning_skin_friction_cf": 0.015717709929663252,
+        "first_cell_centroid_m": 1.3297527465988233e-05,
+        "first_cell_height_m": 2.6595054931976467e-05,
+        "layer_count": 6,
+        "growth_ratio": 1.08,
+        "target_heights_m": [
+          2.6595054931976467e-05,
+          2.8722659326534586e-05,
+          3.102047207265736e-05,
+          3.350210983846994e-05,
+          3.618227862554754e-05,
+          3.907686091559135e-05
+        ],
+        "top_layer_height_m": 3.907686091559135e-05,
+        "total_bl_thickness_m": 0.00019509943571077726,
+        "gap_occupancy_ratio": 0.3901988714215545,
+        "remaining_core_gap_m": 0.0006098011285784455,
+        "core_cell_size_m": null,
+        "core_to_top_ratio": null,
+        "warnings": [],
+        "assumptions": [
+          "Steady smooth-wall sizing from constant-property states; the limiting height is the smallest across the supplied states.",
+          "The first-cell centroid is assumed to be halfway through the cell height.",
+          "Laminar states use f_D = 64/Re and C_f = 16/Re as the smooth circular pipe approximation.",
+          "The wall shear stress uses tau_w = C_f*rho*U^2/2 with the Fanning coefficient C_f = f_D/4.",
+          "The gap screen assumes equal layer stacks advancing from two facing walls."
+        ],
+        "recommendation": null
+      },
+      "independent_os_workers_verified": true,
+      "worker_cleanup_verified": true,
+      "summary": {
+        "node_count": 10816,
+        "cell_count": 9843,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "fluid": 9129,
+          "solid_plate": 714
+        },
+        "n_layers": 6,
+        "target_wall_faces": 1224,
+        "verified_faces": 1224,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 1.5415044169664892e-14,
+        "max_total_height_relative_error": 1.6671532163108353e-15,
+        "paired_interface_faces": 357,
+        "matched_periodic_faces": 0,
+        "max_periodic_vertex_error_m": null,
+        "max_periodic_area_relative_error": null,
+        "minSJ": 0.9391846690797283,
+        "minSICN": 0.23962560724348614,
+        "port_count": 2,
+        "min_cell_volume_m3": 1.1706536543341505e-12,
+        "min_det_jacobian_m3": 1.3761123880509715e-13,
+        "volumes_by_domain_m3": {
+          "fluid": 1.7999999999999986e-08,
+          "solid_plate": 6.299999999999994e-09
+        },
+        "positive_volume_and_jacobian_cells": 9843
+      },
+      "wall_layers": {
+        "walls_fluid": {
+          "status": "pass",
+          "faces": 1224,
+          "verified_n_layer_faces": 1224,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            1.5415044169664892e-14,
+            1.2031944485046058e-14,
+            1.0703799560044604e-14,
+            1.1933563379490394e-14,
+            1.0300470588072374e-14,
+            7.10975242611056e-15
+          ],
+          "max_total_height_relative_error": 1.6671532163108353e-15,
+          "target_heights_m": [
+            2.6595054931976467e-05,
+            2.8722659326534586e-05,
+            3.102047207265736e-05,
+            3.350210983846994e-05,
+            3.618227862554754e-05,
+            3.907686091559135e-05
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        }
+      },
+      "interfaces": {
+        "fluid_plate_interface": {
+          "left_face_count": 357,
+          "right_face_count": 357,
+          "paired_face_count": 357,
+          "unpaired_faces": 0,
+          "orientation_mismatches": 0,
+          "status": "pass",
+          "issues": []
+        }
+      },
+      "periodic_pairs": {},
+      "native_periodic": {},
+      "fluent_ascii_bridge": {
+        "status": "pass",
+        "mesh_sha256": "01aeb3e234311c872a4f047610b84f14ab919b8ca3d69c8d86afd594a878c257",
+        "node_count": 10816,
+        "cell_count": 9843,
+        "face_count": 30436,
+        "domain_zones": {
+          "fluid": {
+            "zone_id": 2,
+            "kind": "fluid",
+            "cell_count": 9129,
+            "first_cell": 1,
+            "last_cell": 9129,
+            "source_volume_m3": 1.8000000000000002e-08,
+            "target_volume_m3": 1.8000000000000002e-08,
+            "cell_families": {
+              "hex8": 9129
+            }
+          },
+          "solid_plate": {
+            "zone_id": 3,
+            "kind": "solid",
+            "cell_count": 714,
+            "first_cell": 9130,
+            "last_cell": 9843,
+            "source_volume_m3": 6.3e-09,
+            "target_volume_m3": 6.300000000000001e-09,
+            "cell_families": {
+              "hex8": 714
+            }
+          }
+        },
+        "face_zones": {
+          "exterior:solid_plate": {
+            "zone_id": 4,
+            "type": "wall",
+            "face_count": 589,
+            "first_face": 1,
+            "last_face": 589
+          },
+          "fluid_inlet": {
+            "zone_id": 5,
+            "type": "velocity-inlet",
+            "face_count": 179,
+            "first_face": 590,
+            "last_face": 768
+          },
+          "fluid_outlet": {
+            "zone_id": 6,
+            "type": "pressure-outlet",
+            "face_count": 179,
+            "first_face": 769,
+            "last_face": 947
+          },
+          "fluid_plate_interface": {
+            "zone_id": 7,
+            "type": "wall",
+            "face_count": 357,
+            "first_face": 948,
+            "last_face": 1304
+          },
+          "interior-fluid": {
+            "zone_id": 8,
+            "type": "interior",
+            "face_count": 26596,
+            "first_face": 1305,
+            "last_face": 27900
+          },
+          "interior-solid_plate": {
+            "zone_id": 9,
+            "type": "interior",
+            "face_count": 1669,
+            "first_face": 27901,
+            "last_face": 29569
+          },
+          "walls_fluid": {
+            "zone_id": 10,
+            "type": "wall",
+            "face_count": 867,
+            "first_face": 29570,
+            "last_face": 30436
+          }
+        },
+        "interfaces": {
+          "fluid_plate_interface": {
+            "fluid_domain": "fluid",
+            "solid_domain": "solid_plate",
+            "face_count": 357,
+            "zone_id": 7,
+            "encoding": "two_owner_wall"
+          }
+        },
+        "periodic_pairs": {},
+        "source_volume_m3": 2.4300000000000003e-08,
+        "target_volume_m3": 2.4300000000000003e-08,
+        "schema": "am12-cht-bridge-conversion/v1",
+        "source_file": "mesh.msh",
+        "fluent_file": "fluent-bridge.msh",
+        "source_sha256": "01cf634c798b321e0eb5b0e34fbe343bc9742030aa5b16515b02886d6e5cc28f",
+        "fluent_sha256": "01aeb3e234311c872a4f047610b84f14ab919b8ca3d69c8d86afd594a878c257",
+        "coordinate_unit": "m",
+        "source_gmsh_volumes_m3": {
+          "fluid": 1.7999999999999986e-08,
+          "solid_plate": 6.299999999999994e-09
+        },
+        "topology_audit": {
+          "status": "pass",
+          "mesh_sha256": "01aeb3e234311c872a4f047610b84f14ab919b8ca3d69c8d86afd594a878c257",
+          "node_count": 10816,
+          "cell_count": 9843,
+          "face_count": 30436,
+          "domain_zones": {
+            "fluid": {
+              "zone_id": 2,
+              "kind": "fluid",
+              "cell_count": 9129,
+              "first_cell": 1,
+              "last_cell": 9129,
+              "source_volume_m3": 1.8000000000000002e-08,
+              "target_volume_m3": 1.8000000000000002e-08,
+              "cell_families": {
+                "hex8": 9129
+              }
+            },
+            "solid_plate": {
+              "zone_id": 3,
+              "kind": "solid",
+              "cell_count": 714,
+              "first_cell": 9130,
+              "last_cell": 9843,
+              "source_volume_m3": 6.3e-09,
+              "target_volume_m3": 6.300000000000001e-09,
+              "cell_families": {
+                "hex8": 714
+              }
+            }
+          },
+          "face_zones": {
+            "exterior:solid_plate": {
+              "zone_id": 4,
+              "type": "wall",
+              "face_count": 589,
+              "first_face": 1,
+              "last_face": 589
+            },
+            "fluid_inlet": {
+              "zone_id": 5,
+              "type": "velocity-inlet",
+              "face_count": 179,
+              "first_face": 590,
+              "last_face": 768
+            },
+            "fluid_outlet": {
+              "zone_id": 6,
+              "type": "pressure-outlet",
+              "face_count": 179,
+              "first_face": 769,
+              "last_face": 947
+            },
+            "fluid_plate_interface": {
+              "zone_id": 7,
+              "type": "wall",
+              "face_count": 357,
+              "first_face": 948,
+              "last_face": 1304
+            },
+            "interior-fluid": {
+              "zone_id": 8,
+              "type": "interior",
+              "face_count": 26596,
+              "first_face": 1305,
+              "last_face": 27900
+            },
+            "interior-solid_plate": {
+              "zone_id": 9,
+              "type": "interior",
+              "face_count": 1669,
+              "first_face": 27901,
+              "last_face": 29569
+            },
+            "walls_fluid": {
+              "zone_id": 10,
+              "type": "wall",
+              "face_count": 867,
+              "first_face": 29570,
+              "last_face": 30436
+            }
+          },
+          "interfaces": {
+            "fluid_plate_interface": {
+              "fluid_domain": "fluid",
+              "solid_domain": "solid_plate",
+              "face_count": 357,
+              "zone_id": 7,
+              "encoding": "two_owner_wall"
+            }
+          },
+          "periodic_pairs": {},
+          "source_volume_m3": 2.4300000000000003e-08,
+          "target_volume_m3": 2.4300000000000003e-08
+        }
+      },
+      "elapsed_s": 6.890042600003653,
+      "stage_elapsed_s": {
+        "producer": 2.531,
+        "reader": 2.829,
+        "bridge": 1.515
+      }
+    },
+    {
+      "case": "DOUBLE-PIPE-CHT",
+      "status": "pass",
+      "geometry": {
+        "method": "Square-core O-grid and shared concentric polygonal rings",
+        "inner_radius_m": 0.004,
+        "tube_outer_radius_m": 0.005,
+        "annulus_outer_radius_m": 0.008,
+        "length_m": 0.02,
+        "azimuthal_sectors": 64,
+        "axial_divisions": 20,
+        "scope": "The first-order hex facets are straight chords between points on the concentric circles."
+      },
+      "geometry_recipe_sha256": "2f19fea84848d131c49117fa0ed16b5cb335263251de8dde569da5223f6a7009",
+      "pipeline_code_sha256": "954bb7bbaf10639474b9100a212cc5691b257511f16595629d59de62b4ff9198",
+      "gmsh_version": "4.15.2",
+      "mesh_format": "MSH 4.1",
+      "source_sha256": "560f8f481d28b7a14761d6a199864d90a37fc3f3007cdd7a1c8f384360bd3901",
+      "independent_reader_sha256": "560f8f481d28b7a14761d6a199864d90a37fc3f3007cdd7a1c8f384360bd3901",
+      "job_sha256": "4deb51523cb958de14e5b0e21d78a925e56fd5e6fc225bb797272db10f0385c0",
+      "contract_sha256": "ca0feb8912151d97bba79a036d051d54aa74918f932b6c847fdc74d2101cfab8",
+      "physics": {
+        "schema": "am08-bl-result/v1",
+        "status": "pass",
+        "correlation": "petukhov",
+        "correlation_formula": "f_D = (0.790 ln(Re) - 1.64)^-2; smooth internal flow",
+        "target_y_plus": 1.0,
+        "hydraulic_diameter_m": 0.006,
+        "min_gap_m": 0.003,
+        "states": [
+          {
+            "label": "reference_water",
+            "density_kg_m3": 998.0,
+            "dynamic_viscosity_pa_s": 0.001,
+            "velocity_m_s": 0.36,
+            "reynolds_number": 2155.68,
+            "friction_model": "laminar_16_over_re",
+            "darcy_friction_factor": 0.029689007644919472,
+            "fanning_skin_friction_cf": 0.007422251911229868,
+            "wall_shear_stress_pa": 0.48000000000000004,
+            "friction_velocity_m_s": 0.02193084412072858,
+            "first_cell_centroid_m": 4.568925858485121e-05,
+            "first_cell_height_m": 9.137851716970243e-05
+          }
+        ],
+        "governing_state_index": 0,
+        "governing_state_label": "reference_water",
+        "reynolds_number": 2155.68,
+        "darcy_friction_factor": 0.029689007644919472,
+        "fanning_skin_friction_cf": 0.007422251911229868,
+        "first_cell_centroid_m": 4.568925858485121e-05,
+        "first_cell_height_m": 9.137851716970243e-05,
+        "layer_count": 6,
+        "growth_ratio": 1.08,
+        "target_heights_m": [
+          9.137851716970243e-05,
+          9.868879854327862e-05,
+          0.00010658390242674092,
+          0.00011511061462088019,
+          0.00012431946379055063,
+          0.0001342650208937947
+        ],
+        "top_layer_height_m": 0.0001342650208937947,
+        "total_bl_thickness_m": 0.0006703463174449475,
+        "gap_occupancy_ratio": 0.44689754496329837,
+        "remaining_core_gap_m": 0.001659307365110105,
+        "core_cell_size_m": null,
+        "core_to_top_ratio": null,
+        "warnings": [],
+        "assumptions": [
+          "Steady smooth-wall sizing from constant-property states; the limiting height is the smallest across the supplied states.",
+          "The first-cell centroid is assumed to be halfway through the cell height.",
+          "Laminar states use f_D = 64/Re and C_f = 16/Re as the smooth circular pipe approximation.",
+          "The wall shear stress uses tau_w = C_f*rho*U^2/2 with the Fanning coefficient C_f = f_D/4.",
+          "The gap screen assumes equal layer stacks advancing from two facing walls."
+        ],
+        "recommendation": null
+      },
+      "independent_os_workers_verified": true,
+      "worker_cleanup_verified": true,
+      "summary": {
+        "node_count": 50421,
+        "cell_count": 47360,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "annulus_fluid": 23040,
+          "inner_fluid": 20480,
+          "tube_wall": 3840
+        },
+        "n_layers": 6,
+        "target_wall_faces": 3840,
+        "verified_faces": 3840,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 0.0012045437948467266,
+        "max_total_height_relative_error": 0.0012045437948300982,
+        "paired_interface_faces": 2560,
+        "matched_periodic_faces": 0,
+        "max_periodic_vertex_error_m": null,
+        "max_periodic_area_relative_error": null,
+        "minSJ": 0.8440026878329098,
+        "minSICN": 0.21249820546349932,
+        "port_count": 4,
+        "min_cell_volume_m3": 1.901309080911664e-11,
+        "min_det_jacobian_m3": 2.3766363511395816e-12,
+        "volumes_by_domain_m3": {
+          "annulus_fluid": 2.4465078226258307e-06,
+          "inner_fluid": 1.0036955169746997e-06,
+          "tube_wall": 5.645787282982687e-07
+        },
+        "positive_volume_and_jacobian_cells": 47360
+      },
+      "wall_layers": {
+        "walls_annulus_fluid": {
+          "status": "pass",
+          "faces": 2560,
+          "verified_n_layer_faces": 2560,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            0.0012045437948392842,
+            0.0012045437948371089,
+            0.0012045437948467266,
+            0.0012045437948393046,
+            0.0012045437948362346,
+            0.0012045437948308806
+          ],
+          "max_total_height_relative_error": 0.0012045437948300982,
+          "target_heights_m": [
+            9.137851716970243e-05,
+            9.868879854327862e-05,
+            0.00010658390242674092,
+            0.00011511061462088019,
+            0.00012431946379055063,
+            0.0001342650208937947
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        },
+        "walls_inner_fluid": {
+          "status": "pass",
+          "faces": 1280,
+          "verified_n_layer_faces": 1280,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            0.0012045437948314235,
+            0.001204543794834225,
+            0.0012045437948315953,
+            0.001204543794829886,
+            0.0012045437948327463,
+            0.0012045437948300733
+          ],
+          "max_total_height_relative_error": 0.0012045437948286425,
+          "target_heights_m": [
+            9.137851716970243e-05,
+            9.868879854327862e-05,
+            0.00010658390242674092,
+            0.00011511061462088019,
+            0.00012431946379055063,
+            0.0001342650208937947
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        }
+      },
+      "interfaces": {
+        "inner_tube_interface": {
+          "left_face_count": 1280,
+          "right_face_count": 1280,
+          "paired_face_count": 1280,
+          "unpaired_faces": 0,
+          "orientation_mismatches": 0,
+          "status": "pass",
+          "issues": []
+        },
+        "outer_tube_interface": {
+          "left_face_count": 1280,
+          "right_face_count": 1280,
+          "paired_face_count": 1280,
+          "unpaired_faces": 0,
+          "orientation_mismatches": 0,
+          "status": "pass",
+          "issues": []
+        }
+      },
+      "periodic_pairs": {},
+      "native_periodic": {},
+      "fluent_ascii_bridge": {
+        "status": "pass",
+        "mesh_sha256": "46a515d0046b8a97e113948bf489c202114e41fa17273b4438e1cfae5bac9948",
+        "node_count": 50421,
+        "cell_count": 47360,
+        "face_count": 145088,
+        "domain_zones": {
+          "annulus_fluid": {
+            "zone_id": 2,
+            "kind": "fluid",
+            "cell_count": 23040,
+            "first_cell": 1,
+            "last_cell": 23040,
+            "source_volume_m3": 2.446507822625833e-06,
+            "target_volume_m3": 2.446507822625833e-06,
+            "cell_families": {
+              "hex8": 23040
+            }
+          },
+          "inner_fluid": {
+            "zone_id": 3,
+            "kind": "fluid",
+            "cell_count": 20480,
+            "first_cell": 23041,
+            "last_cell": 43520,
+            "source_volume_m3": 1.0036955169747006e-06,
+            "target_volume_m3": 1.0036955169747006e-06,
+            "cell_families": {
+              "hex8": 20480
+            }
+          },
+          "tube_wall": {
+            "zone_id": 4,
+            "kind": "solid",
+            "cell_count": 3840,
+            "first_cell": 43521,
+            "last_cell": 47360,
+            "source_volume_m3": 5.645787282982692e-07,
+            "target_volume_m3": 5.645787282982692e-07,
+            "cell_families": {
+              "hex8": 3840
+            }
+          }
+        },
+        "face_zones": {
+          "annulus_fluid_inlet": {
+            "zone_id": 5,
+            "type": "velocity-inlet",
+            "face_count": 1152,
+            "first_face": 1,
+            "last_face": 1152
+          },
+          "annulus_fluid_outlet": {
+            "zone_id": 6,
+            "type": "pressure-outlet",
+            "face_count": 1152,
+            "first_face": 1153,
+            "last_face": 2304
+          },
+          "exterior:tube_wall": {
+            "zone_id": 7,
+            "type": "wall",
+            "face_count": 384,
+            "first_face": 2305,
+            "last_face": 2688
+          },
+          "inner_fluid_inlet": {
+            "zone_id": 8,
+            "type": "velocity-inlet",
+            "face_count": 1024,
+            "first_face": 2689,
+            "last_face": 3712
+          },
+          "inner_fluid_outlet": {
+            "zone_id": 9,
+            "type": "pressure-outlet",
+            "face_count": 1024,
+            "first_face": 3713,
+            "last_face": 4736
+          },
+          "inner_tube_interface": {
+            "zone_id": 10,
+            "type": "wall",
+            "face_count": 1280,
+            "first_face": 4737,
+            "last_face": 6016
+          },
+          "interior-annulus_fluid": {
+            "zone_id": 11,
+            "type": "interior",
+            "face_count": 66688,
+            "first_face": 6017,
+            "last_face": 72704
+          },
+          "interior-inner_fluid": {
+            "zone_id": 12,
+            "type": "interior",
+            "face_count": 59776,
+            "first_face": 72705,
+            "last_face": 132480
+          },
+          "interior-tube_wall": {
+            "zone_id": 13,
+            "type": "interior",
+            "face_count": 10048,
+            "first_face": 132481,
+            "last_face": 142528
+          },
+          "outer_tube_interface": {
+            "zone_id": 14,
+            "type": "wall",
+            "face_count": 1280,
+            "first_face": 142529,
+            "last_face": 143808
+          },
+          "walls_annulus_fluid": {
+            "zone_id": 15,
+            "type": "wall",
+            "face_count": 1280,
+            "first_face": 143809,
+            "last_face": 145088
+          }
+        },
+        "interfaces": {
+          "inner_tube_interface": {
+            "fluid_domain": "inner_fluid",
+            "solid_domain": "tube_wall",
+            "face_count": 1280,
+            "zone_id": 10,
+            "encoding": "two_owner_wall"
+          },
+          "outer_tube_interface": {
+            "fluid_domain": "annulus_fluid",
+            "solid_domain": "tube_wall",
+            "face_count": 1280,
+            "zone_id": 14,
+            "encoding": "two_owner_wall"
+          }
+        },
+        "periodic_pairs": {},
+        "source_volume_m3": 4.014782067898802e-06,
+        "target_volume_m3": 4.014782067898802e-06,
+        "schema": "am12-cht-bridge-conversion/v1",
+        "source_file": "mesh.msh",
+        "fluent_file": "fluent-bridge.msh",
+        "source_sha256": "560f8f481d28b7a14761d6a199864d90a37fc3f3007cdd7a1c8f384360bd3901",
+        "fluent_sha256": "46a515d0046b8a97e113948bf489c202114e41fa17273b4438e1cfae5bac9948",
+        "coordinate_unit": "m",
+        "source_gmsh_volumes_m3": {
+          "annulus_fluid": 2.4465078226258307e-06,
+          "inner_fluid": 1.0036955169746997e-06,
+          "tube_wall": 5.645787282982687e-07
+        },
+        "topology_audit": {
+          "status": "pass",
+          "mesh_sha256": "46a515d0046b8a97e113948bf489c202114e41fa17273b4438e1cfae5bac9948",
+          "node_count": 50421,
+          "cell_count": 47360,
+          "face_count": 145088,
+          "domain_zones": {
+            "annulus_fluid": {
+              "zone_id": 2,
+              "kind": "fluid",
+              "cell_count": 23040,
+              "first_cell": 1,
+              "last_cell": 23040,
+              "source_volume_m3": 2.446507822625833e-06,
+              "target_volume_m3": 2.446507822625833e-06,
+              "cell_families": {
+                "hex8": 23040
+              }
+            },
+            "inner_fluid": {
+              "zone_id": 3,
+              "kind": "fluid",
+              "cell_count": 20480,
+              "first_cell": 23041,
+              "last_cell": 43520,
+              "source_volume_m3": 1.0036955169747006e-06,
+              "target_volume_m3": 1.0036955169747006e-06,
+              "cell_families": {
+                "hex8": 20480
+              }
+            },
+            "tube_wall": {
+              "zone_id": 4,
+              "kind": "solid",
+              "cell_count": 3840,
+              "first_cell": 43521,
+              "last_cell": 47360,
+              "source_volume_m3": 5.645787282982692e-07,
+              "target_volume_m3": 5.645787282982692e-07,
+              "cell_families": {
+                "hex8": 3840
+              }
+            }
+          },
+          "face_zones": {
+            "annulus_fluid_inlet": {
+              "zone_id": 5,
+              "type": "velocity-inlet",
+              "face_count": 1152,
+              "first_face": 1,
+              "last_face": 1152
+            },
+            "annulus_fluid_outlet": {
+              "zone_id": 6,
+              "type": "pressure-outlet",
+              "face_count": 1152,
+              "first_face": 1153,
+              "last_face": 2304
+            },
+            "exterior:tube_wall": {
+              "zone_id": 7,
+              "type": "wall",
+              "face_count": 384,
+              "first_face": 2305,
+              "last_face": 2688
+            },
+            "inner_fluid_inlet": {
+              "zone_id": 8,
+              "type": "velocity-inlet",
+              "face_count": 1024,
+              "first_face": 2689,
+              "last_face": 3712
+            },
+            "inner_fluid_outlet": {
+              "zone_id": 9,
+              "type": "pressure-outlet",
+              "face_count": 1024,
+              "first_face": 3713,
+              "last_face": 4736
+            },
+            "inner_tube_interface": {
+              "zone_id": 10,
+              "type": "wall",
+              "face_count": 1280,
+              "first_face": 4737,
+              "last_face": 6016
+            },
+            "interior-annulus_fluid": {
+              "zone_id": 11,
+              "type": "interior",
+              "face_count": 66688,
+              "first_face": 6017,
+              "last_face": 72704
+            },
+            "interior-inner_fluid": {
+              "zone_id": 12,
+              "type": "interior",
+              "face_count": 59776,
+              "first_face": 72705,
+              "last_face": 132480
+            },
+            "interior-tube_wall": {
+              "zone_id": 13,
+              "type": "interior",
+              "face_count": 10048,
+              "first_face": 132481,
+              "last_face": 142528
+            },
+            "outer_tube_interface": {
+              "zone_id": 14,
+              "type": "wall",
+              "face_count": 1280,
+              "first_face": 142529,
+              "last_face": 143808
+            },
+            "walls_annulus_fluid": {
+              "zone_id": 15,
+              "type": "wall",
+              "face_count": 1280,
+              "first_face": 143809,
+              "last_face": 145088
+            }
+          },
+          "interfaces": {
+            "inner_tube_interface": {
+              "fluid_domain": "inner_fluid",
+              "solid_domain": "tube_wall",
+              "face_count": 1280,
+              "zone_id": 10,
+              "encoding": "two_owner_wall"
+            },
+            "outer_tube_interface": {
+              "fluid_domain": "annulus_fluid",
+              "solid_domain": "tube_wall",
+              "face_count": 1280,
+              "zone_id": 14,
+              "encoding": "two_owner_wall"
+            }
+          },
+          "periodic_pairs": {},
+          "source_volume_m3": 4.014782067898802e-06,
+          "target_volume_m3": 4.014782067898802e-06
+        }
+      },
+      "elapsed_s": 27.272978400011198,
+      "stage_elapsed_s": {
+        "producer": 11.062,
+        "reader": 9.75,
+        "bridge": 6.437
+      }
+    },
+    {
+      "case": "CHEVRON-PLATE",
+      "status": "pass",
+      "geometry": {
+        "channel_length_m": 0.003,
+        "span_period_m": 0.0018,
+        "nominal_gap_m": 0.0012,
+        "corrugation_amplitude_m": 3.2e-05,
+        "axial_wavelength_m": 0.0012,
+        "wall_mapping": "End-tapered sinusoid with a rounded periodic V-shaped phase",
+        "layer_mapping": "Analytic unit wall normals with core interpolation"
+      },
+      "geometry_recipe_sha256": "0985f3cf130010f079004c936a267435f9c9accbddfd0d7ac9f092b5a6cbd531",
+      "pipeline_code_sha256": "954bb7bbaf10639474b9100a212cc5691b257511f16595629d59de62b4ff9198",
+      "gmsh_version": "4.15.2",
+      "mesh_format": "MSH 4.1",
+      "source_sha256": "92511bda6312c04f84ceb3b55d385db5539564e66de2a2569ca178bfde5748c4",
+      "independent_reader_sha256": "92511bda6312c04f84ceb3b55d385db5539564e66de2a2569ca178bfde5748c4",
+      "job_sha256": "9c4026bf54c18225d78b503875d29dc92b1b7050e5a4164cbe14d9a4c7a2cc27",
+      "contract_sha256": "832c8e4216c8753e0a389de6e9e3b0bf39369ca340d3e5b3eda5ce38545a3f05",
+      "physics": {
+        "schema": "am08-bl-result/v1",
+        "status": "pass",
+        "correlation": "petukhov",
+        "correlation_formula": "f_D = (0.790 ln(Re) - 1.64)^-2; smooth internal flow",
+        "target_y_plus": 1.0,
+        "hydraulic_diameter_m": 0.00144,
+        "min_gap_m": 0.0011,
+        "states": [
+          {
+            "label": "reference_water",
+            "density_kg_m3": 998.0,
+            "dynamic_viscosity_pa_s": 0.001,
+            "velocity_m_s": 0.9,
+            "reynolds_number": 1293.4080000000001,
+            "friction_model": "laminar_16_over_re",
+            "darcy_friction_factor": 0.04948167940819911,
+            "fanning_skin_friction_cf": 0.012370419852049777,
+            "wall_shear_stress_pa": 4.999999999999999,
+            "friction_velocity_m_s": 0.07078149503987718,
+            "first_cell_centroid_m": 1.4156299007975441e-05,
+            "first_cell_height_m": 2.8312598015950882e-05
+          }
+        ],
+        "governing_state_index": 0,
+        "governing_state_label": "reference_water",
+        "reynolds_number": 1293.4080000000001,
+        "darcy_friction_factor": 0.04948167940819911,
+        "fanning_skin_friction_cf": 0.012370419852049777,
+        "first_cell_centroid_m": 1.4156299007975441e-05,
+        "first_cell_height_m": 2.8312598015950882e-05,
+        "layer_count": 6,
+        "growth_ratio": 1.08,
+        "target_heights_m": [
+          2.8312598015950882e-05,
+          3.057760585722695e-05,
+          3.302381432580511e-05,
+          3.5665719471869524e-05,
+          3.851897702961909e-05,
+          4.160049519198862e-05
+        ],
+        "top_layer_height_m": 4.160049519198862e-05,
+        "total_bl_thickness_m": 0.00020769920989246017,
+        "gap_occupancy_ratio": 0.3776349270772003,
+        "remaining_core_gap_m": 0.0006846015802150797,
+        "core_cell_size_m": null,
+        "core_to_top_ratio": null,
+        "warnings": [],
+        "assumptions": [
+          "Steady smooth-wall sizing from constant-property states; the limiting height is the smallest across the supplied states.",
+          "The first-cell centroid is assumed to be halfway through the cell height.",
+          "Laminar states use f_D = 64/Re and C_f = 16/Re as the smooth circular pipe approximation.",
+          "The wall shear stress uses tau_w = C_f*rho*U^2/2 with the Fanning coefficient C_f = f_D/4.",
+          "The gap screen assumes equal layer stacks advancing from two facing walls."
+        ],
+        "recommendation": null
+      },
+      "independent_os_workers_verified": true,
+      "worker_cleanup_verified": true,
+      "summary": {
+        "node_count": 8208,
+        "cell_count": 7020,
+        "mesh_family": "all_hex",
+        "cells_by_domain": {
+          "fluid": 7020
+        },
+        "n_layers": 6,
+        "target_wall_faces": 780,
+        "verified_faces": 780,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_error": 0.001850113797174186,
+        "max_total_height_relative_error": 0.0018500921715484569,
+        "paired_interface_faces": 0,
+        "matched_periodic_faces": 468,
+        "max_periodic_vertex_error_m": 0.0,
+        "max_periodic_area_relative_error": 4.440892098500626e-16,
+        "minSJ": 0.8995452961512223,
+        "minSICN": 0.46634083486066746,
+        "port_count": 2,
+        "min_cell_volume_m3": 3.8563932605393925e-13,
+        "min_det_jacobian_m3": 4.705702019511478e-14,
+        "volumes_by_domain_m3": {
+          "fluid": 6.4811772110564365e-09
+        },
+        "positive_volume_and_jacobian_cells": 7020
+      },
+      "wall_layers": {
+        "walls_fluid": {
+          "status": "pass",
+          "faces": 780,
+          "verified_n_layer_faces": 780,
+          "violated_faces": 0,
+          "unknown_faces": 0,
+          "max_layer_relative_errors": [
+            0.001850113797174186,
+            0.0018501076123001445,
+            0.0018501002610662868,
+            0.0018500916216288123,
+            0.0018500815680982192,
+            0.0018500699718548793
+          ],
+          "max_total_height_relative_error": 0.0018500921715484569,
+          "target_heights_m": [
+            2.8312598015950882e-05,
+            3.057760585722695e-05,
+            3.302381432580511e-05,
+            3.5665719471869524e-05,
+            3.851897702961909e-05,
+            4.160049519198862e-05
+          ],
+          "relative_tolerance": 0.05,
+          "failed_face_examples": []
+        }
+      },
+      "interfaces": {},
+      "periodic_pairs": {
+        "transverse_span": {
+          "source_face_count": 468,
+          "target_face_count": 468,
+          "matched_face_count": 468,
+          "unmatched_source_faces": 0,
+          "unmatched_target_faces": 0,
+          "unmatched_source_node_ids": [],
+          "unmatched_target_node_ids": [],
+          "max_vertex_error_m": 0.0,
+          "max_area_relative_error": 4.440892098500626e-16,
+          "status": "pass",
+          "issues": []
+        }
+      },
+      "native_periodic": {
+        "transverse_span": {
+          "native_matched_nodes": 475,
+          "matched_nodes": 513,
+          "native_coverage": "partial",
+          "max_vertex_error_m": 0.0
+        }
+      },
+      "fluent_ascii_bridge": {
+        "status": "pass",
+        "mesh_sha256": "3e66661fcdb26c3b398d98b70c7b0ad7697f408a34233858181ef60cdf3e2432",
+        "node_count": 8208,
+        "cell_count": 7020,
+        "face_count": 22188,
+        "domain_zones": {
+          "fluid": {
+            "zone_id": 2,
+            "kind": "fluid",
+            "cell_count": 7020,
+            "first_cell": 1,
+            "last_cell": 7020,
+            "source_volume_m3": 6.481177211056442e-09,
+            "target_volume_m3": 6.481177211056442e-09,
+            "cell_families": {
+              "hex8": 7020
+            }
+          }
+        },
+        "face_zones": {
+          "fluid_inlet": {
+            "zone_id": 3,
+            "type": "velocity-inlet",
+            "face_count": 270,
+            "first_face": 1,
+            "last_face": 270
+          },
+          "fluid_outlet": {
+            "zone_id": 4,
+            "type": "pressure-outlet",
+            "face_count": 270,
+            "first_face": 271,
+            "last_face": 540
+          },
+          "interior-fluid": {
+            "zone_id": 5,
+            "type": "interior",
+            "face_count": 19932,
+            "first_face": 541,
+            "last_face": 20472
+          },
+          "span_minus": {
+            "zone_id": 6,
+            "type": "periodic",
+            "face_count": 468,
+            "first_face": 20473,
+            "last_face": 20940
+          },
+          "span_plus": {
+            "zone_id": 7,
+            "type": "periodic-shadow",
+            "face_count": 468,
+            "first_face": 20941,
+            "last_face": 21408
+          },
+          "walls_fluid": {
+            "zone_id": 8,
+            "type": "wall",
+            "face_count": 780,
+            "first_face": 21409,
+            "last_face": 22188
+          }
+        },
+        "interfaces": {},
+        "periodic_pairs": {
+          "transverse_span": {
+            "domain": "fluid",
+            "source_boundary": "span_minus",
+            "target_boundary": "span_plus",
+            "translation_m": [
+              0.0,
+              0.0018,
+              0.0
+            ],
+            "face_count": 468,
+            "max_node_error_m": 0.0,
+            "export_mode": "native_section_18",
+            "source_zone_id": 6,
+            "target_zone_id": 7
+          }
+        },
+        "source_volume_m3": 6.481177211056442e-09,
+        "target_volume_m3": 6.481177211056442e-09,
+        "schema": "am12-cht-bridge-conversion/v1",
+        "source_file": "mesh.msh",
+        "fluent_file": "fluent-bridge.msh",
+        "source_sha256": "92511bda6312c04f84ceb3b55d385db5539564e66de2a2569ca178bfde5748c4",
+        "fluent_sha256": "3e66661fcdb26c3b398d98b70c7b0ad7697f408a34233858181ef60cdf3e2432",
+        "coordinate_unit": "m",
+        "source_gmsh_volumes_m3": {
+          "fluid": 6.4811772110564365e-09
+        },
+        "topology_audit": {
+          "status": "pass",
+          "mesh_sha256": "3e66661fcdb26c3b398d98b70c7b0ad7697f408a34233858181ef60cdf3e2432",
+          "node_count": 8208,
+          "cell_count": 7020,
+          "face_count": 22188,
+          "domain_zones": {
+            "fluid": {
+              "zone_id": 2,
+              "kind": "fluid",
+              "cell_count": 7020,
+              "first_cell": 1,
+              "last_cell": 7020,
+              "source_volume_m3": 6.481177211056442e-09,
+              "target_volume_m3": 6.481177211056442e-09,
+              "cell_families": {
+                "hex8": 7020
+              }
+            }
+          },
+          "face_zones": {
+            "fluid_inlet": {
+              "zone_id": 3,
+              "type": "velocity-inlet",
+              "face_count": 270,
+              "first_face": 1,
+              "last_face": 270
+            },
+            "fluid_outlet": {
+              "zone_id": 4,
+              "type": "pressure-outlet",
+              "face_count": 270,
+              "first_face": 271,
+              "last_face": 540
+            },
+            "interior-fluid": {
+              "zone_id": 5,
+              "type": "interior",
+              "face_count": 19932,
+              "first_face": 541,
+              "last_face": 20472
+            },
+            "span_minus": {
+              "zone_id": 6,
+              "type": "periodic",
+              "face_count": 468,
+              "first_face": 20473,
+              "last_face": 20940
+            },
+            "span_plus": {
+              "zone_id": 7,
+              "type": "periodic-shadow",
+              "face_count": 468,
+              "first_face": 20941,
+              "last_face": 21408
+            },
+            "walls_fluid": {
+              "zone_id": 8,
+              "type": "wall",
+              "face_count": 780,
+              "first_face": 21409,
+              "last_face": 22188
+            }
+          },
+          "interfaces": {},
+          "periodic_pairs": {
+            "transverse_span": {
+              "domain": "fluid",
+              "source_boundary": "span_minus",
+              "target_boundary": "span_plus",
+              "translation_m": [
+                0.0,
+                0.0018,
+                0.0
+              ],
+              "face_count": 468,
+              "max_node_error_m": 0.0,
+              "export_mode": "native_section_18",
+              "source_zone_id": 6,
+              "target_zone_id": 7
+            }
+          },
+          "source_volume_m3": 6.481177211056442e-09,
+          "target_volume_m3": 6.481177211056442e-09
+        }
+      },
+      "elapsed_s": 5.467331600011676,
+      "stage_elapsed_s": {
+        "producer": 1.922,
+        "reader": 2.219,
+        "bridge": 1.312
+      }
+    }
+  ],
+  "elapsed_s": 39.63036629999988,
+  "scope": "Public procedural geometries. The CAD contract path is a nominal geometry name. Native Gmsh generation and independent reopen were verified. Fluent ASCII syntax, topology and conservation were checked offline.",
+  "fluent_or_spaceclaim_started": false
+}

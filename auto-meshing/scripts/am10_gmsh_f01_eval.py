@@ -279,7 +279,7 @@ def quality(gmsh, cells, nodes):
         i = min(range(len(values)), key=values.__getitem__)
         worst = cells[i]
         center = [sum(c)/len(c) for c in zip(*(nodes[n] for n in worst["node_ids"]))]
-        results[metric] = {"minimum": float(values[i]), "below_threshold_cells": sum(1 for v in values if v < QUALITY_FLOOR),
+        results[metric] = {"minimum": float(values[i]), "below_threshold_cells": sum(v < QUALITY_FLOOR for v in values),
                            "worst_cell": worst["id"], "worst_family": worst["type"], "centroid_m": center}
     return results
 
@@ -387,14 +387,7 @@ def _attempt(root, python, route):
                    "--out-root", str(root)]
         process = _child(command, root, f"{role}.log", 600)
         if process["status"] != "pass" or not process["cleanup_verified"]:
-            log = root / f"{role}.log"
-            if log.is_file():
-                with log.open("rb") as stream:
-                    stream.seek(max(0, log.stat().st_size - 16384))
-                    lines = stream.read().decode("utf-8", errors="replace").splitlines()
-                print(f"--- {route}/{role}.log (last 30 lines) ---", file=sys.stderr)
-                print("\n".join(lines[-30:]), file=sys.stderr)
-            raise ValueError(f"{route}/{role} failed: {process['status']}; see {role}.log")
+            raise ValueError(f"{role} failed; see {role}.log")
         receipt = json.loads((root / filename).read_text(encoding="utf-8"))
         if not _bind_worker(receipt, process, role):
             raise ValueError(f"Unbound {role} receipt")

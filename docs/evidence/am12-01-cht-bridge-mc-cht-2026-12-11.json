@@ -1,0 +1,1235 @@
+{
+  "schema": "am12-01-cht-bridge-evidence/v1",
+  "benchmark": "MC-CHT",
+  "status": "accepted",
+  "native_jobs": {
+    "solver-import": {
+      "status": "completed",
+      "elapsed_s": 24.235000000000582,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 6,
+      "minimum_resources": {
+        "available": 9181270016,
+        "commit": 39020945408,
+        "disk": 87457714176
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    },
+    "meshing-export": {
+      "status": "completed",
+      "elapsed_s": 15.281000000002678,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 5,
+      "minimum_resources": {
+        "available": 9515991040,
+        "commit": 41367203840,
+        "disk": 87457230848
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    },
+    "solver-case-reopen": {
+      "status": "completed",
+      "elapsed_s": 17.203000000008615,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 5,
+      "minimum_resources": {
+        "available": 10536873984,
+        "commit": 39021830144,
+        "disk": 87457165312
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    },
+    "solver-mesh-reopen": {
+      "status": "completed",
+      "elapsed_s": 17.187999999994645,
+      "loopback": "1",
+      "worker_threads": 1,
+      "sample_seconds": 5,
+      "sample_count": 5,
+      "minimum_resources": {
+        "available": 10510118912,
+        "commit": 38969237504,
+        "disk": 87457103872
+      },
+      "cleanup_verified": true,
+      "remaining_job_members": 0
+    }
+  },
+  "conversion": {
+    "status": "pass",
+    "mesh_sha256": "a072a5dd63fac35649a8293e58077b1655193747fc759fa940459ae2599a8d35",
+    "node_count": 8280,
+    "cell_count": 6320,
+    "face_count": 20840,
+    "domain_zones": {
+      "cold_fluid": {
+        "zone_id": 2,
+        "kind": "fluid",
+        "cell_count": 2560,
+        "first_cell": 1,
+        "last_cell": 2560,
+        "source_volume_m3": 3.455999999999999e-10,
+        "target_volume_m3": 3.455999999999999e-10,
+        "cell_families": {
+          "hex8": 2560
+        }
+      },
+      "hot_fluid": {
+        "zone_id": 3,
+        "kind": "fluid",
+        "cell_count": 3520,
+        "first_cell": 2561,
+        "last_cell": 6080,
+        "source_volume_m3": 3.456000000000001e-10,
+        "target_volume_m3": 3.456000000000001e-10,
+        "cell_families": {
+          "hex8": 3520
+        }
+      },
+      "solid_wall": {
+        "zone_id": 4,
+        "kind": "solid",
+        "cell_count": 240,
+        "first_cell": 6081,
+        "last_cell": 6320,
+        "source_volume_m3": 5.1840000000000005e-11,
+        "target_volume_m3": 5.1840000000000005e-11,
+        "cell_families": {
+          "hex8": 240
+        }
+      }
+    },
+    "face_zones": {
+      "cold_fluid_inlet": {
+        "zone_id": 5,
+        "type": "velocity-inlet",
+        "face_count": 640,
+        "first_face": 1,
+        "last_face": 640
+      },
+      "cold_fluid_interface": {
+        "zone_id": 6,
+        "type": "wall",
+        "face_count": 80,
+        "first_face": 641,
+        "last_face": 720
+      },
+      "cold_fluid_outlet": {
+        "zone_id": 7,
+        "type": "pressure-outlet",
+        "face_count": 640,
+        "first_face": 721,
+        "last_face": 1360
+      },
+      "cold_span_minus": {
+        "zone_id": 8,
+        "type": "wall",
+        "face_count": 128,
+        "first_face": 1361,
+        "last_face": 1488
+      },
+      "cold_span_plus": {
+        "zone_id": 9,
+        "type": "wall",
+        "face_count": 128,
+        "first_face": 1489,
+        "last_face": 1616
+      },
+      "exterior:solid_wall": {
+        "zone_id": 10,
+        "type": "wall",
+        "face_count": 144,
+        "first_face": 1617,
+        "last_face": 1760
+      },
+      "hot_fluid_inlet": {
+        "zone_id": 11,
+        "type": "velocity-inlet",
+        "face_count": 880,
+        "first_face": 1761,
+        "last_face": 2640
+      },
+      "hot_fluid_interface": {
+        "zone_id": 12,
+        "type": "wall",
+        "face_count": 80,
+        "first_face": 2641,
+        "last_face": 2720
+      },
+      "hot_fluid_outlet": {
+        "zone_id": 13,
+        "type": "pressure-outlet",
+        "face_count": 880,
+        "first_face": 2721,
+        "last_face": 3600
+      },
+      "interior-cold_fluid": {
+        "zone_id": 14,
+        "type": "interior",
+        "face_count": 6832,
+        "first_face": 3601,
+        "last_face": 10432
+      },
+      "interior-hot_fluid": {
+        "zone_id": 15,
+        "type": "interior",
+        "face_count": 9520,
+        "first_face": 10433,
+        "last_face": 19952
+      },
+      "interior-solid_wall": {
+        "zone_id": 16,
+        "type": "interior",
+        "face_count": 568,
+        "first_face": 19953,
+        "last_face": 20520
+      },
+      "walls_cold_fluid": {
+        "zone_id": 17,
+        "type": "wall",
+        "face_count": 80,
+        "first_face": 20521,
+        "last_face": 20600
+      },
+      "walls_hot_fluid": {
+        "zone_id": 18,
+        "type": "wall",
+        "face_count": 240,
+        "first_face": 20601,
+        "last_face": 20840
+      }
+    },
+    "interfaces": {
+      "cold_fluid_interface": {
+        "fluid_domain": "cold_fluid",
+        "solid_domain": "solid_wall",
+        "face_count": 80,
+        "zone_id": 6,
+        "encoding": "two_owner_wall"
+      },
+      "hot_fluid_interface": {
+        "fluid_domain": "hot_fluid",
+        "solid_domain": "solid_wall",
+        "face_count": 80,
+        "zone_id": 12,
+        "encoding": "two_owner_wall"
+      }
+    },
+    "periodic_pairs": {
+      "cold_span": {
+        "domain": "cold_fluid",
+        "source_boundary": "cold_span_minus",
+        "target_boundary": "cold_span_plus",
+        "translation_m": [
+          0.0,
+          0.0012,
+          0.0
+        ],
+        "face_count": 128,
+        "max_node_error_m": 0.0,
+        "export_mode": "walls_for_solver_pairing",
+        "source_zone_id": 8,
+        "target_zone_id": 9
+      }
+    },
+    "source_volume_m3": 7.430400000000001e-10,
+    "target_volume_m3": 7.430400000000001e-10,
+    "schema": "am12-cht-bridge-conversion/v1",
+    "source_file": "mesh.msh",
+    "fluent_file": "cht-bridge.msh",
+    "source_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+    "fluent_sha256": "a072a5dd63fac35649a8293e58077b1655193747fc759fa940459ae2599a8d35",
+    "coordinate_unit": "m",
+    "source_gmsh_volumes_m3": {
+      "cold_fluid": 3.455999999999996e-10,
+      "hot_fluid": 3.455999999999997e-10,
+      "solid_wall": 5.1839999999999967e-11
+    },
+    "topology_audit": {
+      "status": "pass",
+      "mesh_sha256": "a072a5dd63fac35649a8293e58077b1655193747fc759fa940459ae2599a8d35",
+      "node_count": 8280,
+      "cell_count": 6320,
+      "face_count": 20840,
+      "domain_zones": {
+        "cold_fluid": {
+          "zone_id": 2,
+          "kind": "fluid",
+          "cell_count": 2560,
+          "first_cell": 1,
+          "last_cell": 2560,
+          "source_volume_m3": 3.455999999999999e-10,
+          "target_volume_m3": 3.455999999999999e-10,
+          "cell_families": {
+            "hex8": 2560
+          }
+        },
+        "hot_fluid": {
+          "zone_id": 3,
+          "kind": "fluid",
+          "cell_count": 3520,
+          "first_cell": 2561,
+          "last_cell": 6080,
+          "source_volume_m3": 3.456000000000001e-10,
+          "target_volume_m3": 3.456000000000001e-10,
+          "cell_families": {
+            "hex8": 3520
+          }
+        },
+        "solid_wall": {
+          "zone_id": 4,
+          "kind": "solid",
+          "cell_count": 240,
+          "first_cell": 6081,
+          "last_cell": 6320,
+          "source_volume_m3": 5.1840000000000005e-11,
+          "target_volume_m3": 5.1840000000000005e-11,
+          "cell_families": {
+            "hex8": 240
+          }
+        }
+      },
+      "face_zones": {
+        "cold_fluid_inlet": {
+          "zone_id": 5,
+          "type": "velocity-inlet",
+          "face_count": 640,
+          "first_face": 1,
+          "last_face": 640
+        },
+        "cold_fluid_interface": {
+          "zone_id": 6,
+          "type": "wall",
+          "face_count": 80,
+          "first_face": 641,
+          "last_face": 720
+        },
+        "cold_fluid_outlet": {
+          "zone_id": 7,
+          "type": "pressure-outlet",
+          "face_count": 640,
+          "first_face": 721,
+          "last_face": 1360
+        },
+        "cold_span_minus": {
+          "zone_id": 8,
+          "type": "wall",
+          "face_count": 128,
+          "first_face": 1361,
+          "last_face": 1488
+        },
+        "cold_span_plus": {
+          "zone_id": 9,
+          "type": "wall",
+          "face_count": 128,
+          "first_face": 1489,
+          "last_face": 1616
+        },
+        "exterior:solid_wall": {
+          "zone_id": 10,
+          "type": "wall",
+          "face_count": 144,
+          "first_face": 1617,
+          "last_face": 1760
+        },
+        "hot_fluid_inlet": {
+          "zone_id": 11,
+          "type": "velocity-inlet",
+          "face_count": 880,
+          "first_face": 1761,
+          "last_face": 2640
+        },
+        "hot_fluid_interface": {
+          "zone_id": 12,
+          "type": "wall",
+          "face_count": 80,
+          "first_face": 2641,
+          "last_face": 2720
+        },
+        "hot_fluid_outlet": {
+          "zone_id": 13,
+          "type": "pressure-outlet",
+          "face_count": 880,
+          "first_face": 2721,
+          "last_face": 3600
+        },
+        "interior-cold_fluid": {
+          "zone_id": 14,
+          "type": "interior",
+          "face_count": 6832,
+          "first_face": 3601,
+          "last_face": 10432
+        },
+        "interior-hot_fluid": {
+          "zone_id": 15,
+          "type": "interior",
+          "face_count": 9520,
+          "first_face": 10433,
+          "last_face": 19952
+        },
+        "interior-solid_wall": {
+          "zone_id": 16,
+          "type": "interior",
+          "face_count": 568,
+          "first_face": 19953,
+          "last_face": 20520
+        },
+        "walls_cold_fluid": {
+          "zone_id": 17,
+          "type": "wall",
+          "face_count": 80,
+          "first_face": 20521,
+          "last_face": 20600
+        },
+        "walls_hot_fluid": {
+          "zone_id": 18,
+          "type": "wall",
+          "face_count": 240,
+          "first_face": 20601,
+          "last_face": 20840
+        }
+      },
+      "interfaces": {
+        "cold_fluid_interface": {
+          "fluid_domain": "cold_fluid",
+          "solid_domain": "solid_wall",
+          "face_count": 80,
+          "zone_id": 6,
+          "encoding": "two_owner_wall"
+        },
+        "hot_fluid_interface": {
+          "fluid_domain": "hot_fluid",
+          "solid_domain": "solid_wall",
+          "face_count": 80,
+          "zone_id": 12,
+          "encoding": "two_owner_wall"
+        }
+      },
+      "periodic_pairs": {
+        "cold_span": {
+          "domain": "cold_fluid",
+          "source_boundary": "cold_span_minus",
+          "target_boundary": "cold_span_plus",
+          "translation_m": [
+            0.0,
+            0.0012,
+            0.0
+          ],
+          "face_count": 128,
+          "max_node_error_m": 0.0,
+          "export_mode": "walls_for_solver_pairing",
+          "source_zone_id": 8,
+          "target_zone_id": 9
+        }
+      },
+      "source_volume_m3": 7.430400000000001e-10,
+      "target_volume_m3": 7.430400000000001e-10
+    }
+  },
+  "solver_import": {
+    "version": "2022 R1",
+    "mesh_check_completed": true,
+    "domain_types": {
+      "cold_fluid": "fluid",
+      "hot_fluid": "fluid",
+      "solid_wall": "solid"
+    },
+    "wall_pairs": {
+      "cold_fluid_interface": {
+        "wall": "cold_fluid_interface",
+        "wall_shadow": "cold_fluid_interface-shadow"
+      },
+      "hot_fluid_interface": {
+        "wall": "hot_fluid_interface",
+        "wall_shadow": "hot_fluid_interface-shadow"
+      }
+    },
+    "periodic": {
+      "cold_span": {
+        "primary_zone": "cold_span_minus",
+        "translation_bounds_m": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0012,
+            0.0012
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "minimum_orthogonal_quality": 0.707626,
+    "maximum_aspect_ratio": 7.60194,
+    "minimum_volume_m3": 4.43889e-14,
+    "total_volume_m3": 7.4304e-10
+  },
+  "meshing_quality": {
+    "maximum_volume_skewness": 0.5,
+    "minimum_orthogonal_quality_by_domain": {
+      "cold_fluid": 1.0,
+      "hot_fluid": 0.70762588,
+      "solid_wall": 1.0
+    },
+    "basis": "Independent V221 Meshing read of the Solver-saved case before mesh-only serialization."
+  },
+  "case_sha256": "41af57b0a216e8542a35f0dfd8179bb8544abda1ff98096cd32bc6450f916889",
+  "mesh_sha256": "1bdc27c075b9cef5a14d87cb767c3213324ef6d89a6b3e96b20e1ab8e80ef04e",
+  "solver_case_reopen": {
+    "version": "2022 R1",
+    "mesh_check_completed": true,
+    "domain_types": {
+      "cold_fluid": "fluid",
+      "hot_fluid": "fluid",
+      "solid_wall": "solid"
+    },
+    "wall_pairs": {
+      "cold_fluid_interface": {
+        "wall": "cold_fluid_interface",
+        "wall_shadow": "cold_fluid_interface-shadow"
+      },
+      "hot_fluid_interface": {
+        "wall": "hot_fluid_interface",
+        "wall_shadow": "hot_fluid_interface-shadow"
+      }
+    },
+    "periodic": {
+      "cold_span": {
+        "primary_zone": "cold_span_minus",
+        "translation_bounds_m": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0012,
+            0.0012
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "minimum_orthogonal_quality": 0.707626,
+    "maximum_aspect_ratio": 7.60194,
+    "minimum_volume_m3": 4.43889e-14,
+    "total_volume_m3": 7.4304e-10
+  },
+  "solver_mesh_reopen": {
+    "version": "2022 R1",
+    "mesh_check_completed": true,
+    "domain_types": {
+      "solid_wall": "solid",
+      "hot_fluid": "fluid",
+      "cold_fluid": "fluid"
+    },
+    "wall_pairs": {
+      "cold_fluid_interface": {
+        "wall": "cold_fluid_interface",
+        "wall_shadow": "cold_fluid_interface-shadow"
+      },
+      "hot_fluid_interface": {
+        "wall": "hot_fluid_interface",
+        "wall_shadow": "hot_fluid_interface-shadow"
+      }
+    },
+    "periodic": {
+      "cold_span": {
+        "primary_zone": "cold_span_minus",
+        "translation_bounds_m": [
+          [
+            0.0,
+            0.0
+          ],
+          [
+            0.0012,
+            0.0012
+          ],
+          [
+            0.0,
+            0.0
+          ]
+        ]
+      }
+    },
+    "minimum_orthogonal_quality": 0.707626,
+    "maximum_aspect_ratio": 7.60194,
+    "minimum_volume_m3": 4.43889e-14,
+    "total_volume_m3": 7.4304e-10
+  },
+  "case_hdf": {
+    "schema": "am12-cht-hdf-inspection/v1",
+    "status": "pass",
+    "source_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+    "hdf_sha256": "41af57b0a216e8542a35f0dfd8179bb8544abda1ff98096cd32bc6450f916889",
+    "native_writer": "ANSYS_FLUENT",
+    "case_energy_equation_enabled": true,
+    "node_count": 8394,
+    "source_node_count": 8280,
+    "distinct_SI_coordinates": 8280,
+    "coincident_CHT_shadow_copies": 114,
+    "maximum_coordinate_delta_m": 0.0,
+    "cell_count": 6320,
+    "domains": {
+      "cold_fluid": {
+        "kind": "fluid",
+        "zone_id": 2,
+        "cell_count": 2560,
+        "source_volume_m3": 3.455999999999996e-10,
+        "native_volume_m3": 3.455999999999999e-10,
+        "volume_relative_error": 8.881784197001252e-16,
+        "min_cell_volume_m3": 4.485463101731527e-14
+      },
+      "hot_fluid": {
+        "kind": "fluid",
+        "zone_id": 3,
+        "cell_count": 3520,
+        "source_volume_m3": 3.455999999999997e-10,
+        "native_volume_m3": 3.456000000000001e-10,
+        "volume_relative_error": 1.1102230246251565e-15,
+        "min_cell_volume_m3": 4.438890464608834e-14
+      },
+      "solid_wall": {
+        "kind": "solid",
+        "zone_id": 4,
+        "cell_count": 240,
+        "source_volume_m3": 5.1839999999999967e-11,
+        "native_volume_m3": 5.1840000000000005e-11,
+        "volume_relative_error": 6.661338147750939e-16,
+        "min_cell_volume_m3": 2.159999999999995e-13
+      }
+    },
+    "native_face_count": 21000,
+    "global_volume_m3": 7.430400000000001e-10,
+    "source_global_volume_m3": 7.430399999999993e-10,
+    "volume_relative_tolerance": 1e-12,
+    "interfaces": {
+      "cold_fluid_interface": {
+        "wall": "cold_fluid_interface",
+        "shadow": "cold_fluid_interface-shadow",
+        "paired_faces": 80,
+        "fluid_domain": "cold_fluid",
+        "solid_domain": "solid_wall",
+        "reciprocal_face_ids_verified": true,
+        "thermal_condition": "coupled"
+      },
+      "hot_fluid_interface": {
+        "wall": "hot_fluid_interface",
+        "shadow": "hot_fluid_interface-shadow",
+        "paired_faces": 80,
+        "fluid_domain": "hot_fluid",
+        "solid_domain": "solid_wall",
+        "reciprocal_face_ids_verified": true,
+        "thermal_condition": "coupled"
+      }
+    },
+    "periodic_pairs": {
+      "cold_span": {
+        "native_source": "cold_span_minus",
+        "native_target": "cold_span_plus",
+        "contract_source": "cold_span_minus",
+        "contract_target": "cold_span_plus",
+        "domain": "cold_fluid",
+        "vector_m": [
+          0.0,
+          0.0012,
+          0.0
+        ],
+        "paired_faces": 128,
+        "max_vertex_error_m": 0.0,
+        "indexed_reversed_cycles_verified": true,
+        "reciprocal_face_ids_verified": true,
+        "pair_table": "reciprocal_bijection"
+      }
+    },
+    "boundary_zones": {
+      "cold_fluid_interface": {
+        "source_group": "cold_fluid_interface",
+        "owner_domain": "cold_fluid",
+        "faces": 80,
+        "type": 3
+      },
+      "cold_fluid_interface-shadow": {
+        "source_group": "cold_fluid_interface",
+        "owner_domain": "solid_wall",
+        "faces": 80,
+        "type": 3
+      },
+      "hot_fluid_interface": {
+        "source_group": "hot_fluid_interface",
+        "owner_domain": "hot_fluid",
+        "faces": 80,
+        "type": 3
+      },
+      "hot_fluid_interface-shadow": {
+        "source_group": "hot_fluid_interface",
+        "owner_domain": "solid_wall",
+        "faces": 80,
+        "type": 3
+      },
+      "cold_span_minus": {
+        "source_group": "cold_span_minus",
+        "owner_domain": "cold_fluid",
+        "faces": 128,
+        "type": 12
+      },
+      "cold_span_plus": {
+        "source_group": "cold_span_plus",
+        "owner_domain": "cold_fluid",
+        "faces": 128,
+        "type": 8
+      },
+      "cold_fluid_inlet": {
+        "source_group": "cold_fluid_inlet",
+        "owner_domain": "cold_fluid",
+        "faces": 640,
+        "type": 10
+      },
+      "cold_fluid_outlet": {
+        "source_group": "cold_fluid_outlet",
+        "owner_domain": "cold_fluid",
+        "faces": 640,
+        "type": 5
+      },
+      "hot_fluid_inlet": {
+        "source_group": "hot_fluid_inlet",
+        "owner_domain": "hot_fluid",
+        "faces": 880,
+        "type": 10
+      },
+      "hot_fluid_outlet": {
+        "source_group": "hot_fluid_outlet",
+        "owner_domain": "hot_fluid",
+        "faces": 880,
+        "type": 5
+      },
+      "walls_cold_fluid": {
+        "source_group": "walls_cold_fluid",
+        "owner_domain": "cold_fluid",
+        "faces": 80,
+        "type": 3
+      },
+      "walls_hot_fluid": {
+        "source_group": "walls_hot_fluid",
+        "owner_domain": "hot_fluid",
+        "faces": 240,
+        "type": 3
+      },
+      "exterior:solid_wall": {
+        "source_group": "exterior:solid_wall",
+        "owner_domain": "solid_wall",
+        "faces": 144,
+        "type": 3
+      }
+    },
+    "wall_layers": {
+      "walls_cold_fluid": {
+        "status": "pass",
+        "faces": 160,
+        "verified_n_layer_faces": 160,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          6.260113951009694e-15,
+          1.7988833192556592e-15,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      },
+      "walls_hot_fluid": {
+        "status": "pass",
+        "faces": 320,
+        "verified_n_layer_faces": 320,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          7.55530994087377e-15,
+          1.0993175839895694e-14,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      }
+    },
+    "interface_fluid_side_layers": {
+      "cold_fluid_interface/walls_cold_fluid": {
+        "status": "pass",
+        "faces": 80,
+        "verified_n_layer_faces": 80,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          6.260113951009694e-15,
+          1.7988833192556592e-15,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      },
+      "hot_fluid_interface/walls_hot_fluid": {
+        "status": "pass",
+        "faces": 80,
+        "verified_n_layer_faces": 80,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          6.260113951009694e-15,
+          1.7988833192556592e-15,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      }
+    }
+  },
+  "mesh_hdf": {
+    "schema": "am12-cht-hdf-inspection/v1",
+    "status": "pass",
+    "source_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+    "hdf_sha256": "1bdc27c075b9cef5a14d87cb767c3213324ef6d89a6b3e96b20e1ab8e80ef04e",
+    "native_writer": "ANSYS_FLUENT_MESHING",
+    "case_energy_equation_enabled": null,
+    "node_count": 8280,
+    "source_node_count": 8280,
+    "distinct_SI_coordinates": 8280,
+    "coincident_CHT_shadow_copies": 0,
+    "maximum_coordinate_delta_m": 0.0,
+    "cell_count": 6320,
+    "domains": {
+      "cold_fluid": {
+        "kind": "fluid",
+        "zone_id": 2,
+        "cell_count": 2560,
+        "source_volume_m3": 3.455999999999996e-10,
+        "native_volume_m3": 3.455999999999999e-10,
+        "volume_relative_error": 8.881784197001252e-16,
+        "min_cell_volume_m3": 4.485463101731527e-14
+      },
+      "hot_fluid": {
+        "kind": "fluid",
+        "zone_id": 3,
+        "cell_count": 3520,
+        "source_volume_m3": 3.455999999999997e-10,
+        "native_volume_m3": 3.456000000000001e-10,
+        "volume_relative_error": 1.1102230246251565e-15,
+        "min_cell_volume_m3": 4.438890464608834e-14
+      },
+      "solid_wall": {
+        "kind": "solid",
+        "zone_id": 4,
+        "cell_count": 240,
+        "source_volume_m3": 5.1839999999999967e-11,
+        "native_volume_m3": 5.1840000000000005e-11,
+        "volume_relative_error": 6.661338147750939e-16,
+        "min_cell_volume_m3": 2.159999999999995e-13
+      }
+    },
+    "native_face_count": 20840,
+    "global_volume_m3": 7.430400000000001e-10,
+    "source_global_volume_m3": 7.430399999999993e-10,
+    "volume_relative_tolerance": 1e-12,
+    "interfaces": {
+      "cold_fluid_interface": {
+        "wall": "cold_fluid_interface",
+        "shadow": null,
+        "paired_faces": 80,
+        "fluid_domain": "cold_fluid",
+        "solid_domain": "solid_wall",
+        "encoding": "two_owner_wall",
+        "thermal_condition": "mesh_topology_only"
+      },
+      "hot_fluid_interface": {
+        "wall": "hot_fluid_interface",
+        "shadow": null,
+        "paired_faces": 80,
+        "fluid_domain": "hot_fluid",
+        "solid_domain": "solid_wall",
+        "encoding": "two_owner_wall",
+        "thermal_condition": "mesh_topology_only"
+      }
+    },
+    "periodic_pairs": {
+      "cold_span": {
+        "native_source": "cold_span_minus",
+        "native_target": "cold_span_plus",
+        "contract_source": "cold_span_minus",
+        "contract_target": "cold_span_plus",
+        "domain": "cold_fluid",
+        "vector_m": [
+          0.0,
+          0.0012,
+          0.0
+        ],
+        "paired_faces": 128,
+        "max_vertex_error_m": 0.0,
+        "indexed_reversed_cycles_verified": true,
+        "reciprocal_face_ids_verified": false,
+        "pair_table": "one_way_bijection"
+      }
+    },
+    "boundary_zones": {
+      "cold_fluid_interface": {
+        "source_group": "cold_fluid_interface",
+        "owner_domains": [
+          "cold_fluid",
+          "solid_wall"
+        ],
+        "faces": 80,
+        "type": 3
+      },
+      "hot_fluid_interface": {
+        "source_group": "hot_fluid_interface",
+        "owner_domains": [
+          "hot_fluid",
+          "solid_wall"
+        ],
+        "faces": 80,
+        "type": 3
+      },
+      "cold_span_minus": {
+        "source_group": "cold_span_minus",
+        "owner_domain": "cold_fluid",
+        "faces": 128,
+        "type": 12
+      },
+      "cold_span_plus": {
+        "source_group": "cold_span_plus",
+        "owner_domain": "cold_fluid",
+        "faces": 128,
+        "type": 8
+      },
+      "cold_fluid_inlet": {
+        "source_group": "cold_fluid_inlet",
+        "owner_domain": "cold_fluid",
+        "faces": 640,
+        "type": 10
+      },
+      "cold_fluid_outlet": {
+        "source_group": "cold_fluid_outlet",
+        "owner_domain": "cold_fluid",
+        "faces": 640,
+        "type": 5
+      },
+      "hot_fluid_inlet": {
+        "source_group": "hot_fluid_inlet",
+        "owner_domain": "hot_fluid",
+        "faces": 880,
+        "type": 10
+      },
+      "hot_fluid_outlet": {
+        "source_group": "hot_fluid_outlet",
+        "owner_domain": "hot_fluid",
+        "faces": 880,
+        "type": 5
+      },
+      "walls_cold_fluid": {
+        "source_group": "walls_cold_fluid",
+        "owner_domain": "cold_fluid",
+        "faces": 80,
+        "type": 3
+      },
+      "walls_hot_fluid": {
+        "source_group": "walls_hot_fluid",
+        "owner_domain": "hot_fluid",
+        "faces": 240,
+        "type": 3
+      },
+      "exterior:solid_wall": {
+        "source_group": "exterior:solid_wall",
+        "owner_domain": "solid_wall",
+        "faces": 144,
+        "type": 3
+      }
+    },
+    "wall_layers": {
+      "walls_cold_fluid": {
+        "status": "pass",
+        "faces": 160,
+        "verified_n_layer_faces": 160,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          6.260113951009694e-15,
+          1.7988833192556592e-15,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      },
+      "walls_hot_fluid": {
+        "status": "pass",
+        "faces": 320,
+        "verified_n_layer_faces": 320,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          7.55530994087377e-15,
+          1.0993175839895694e-14,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      }
+    },
+    "interface_fluid_side_layers": {
+      "cold_fluid_interface/walls_cold_fluid": {
+        "status": "pass",
+        "faces": 80,
+        "verified_n_layer_faces": 80,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          6.260113951009694e-15,
+          1.7988833192556592e-15,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      },
+      "hot_fluid_interface/walls_hot_fluid": {
+        "status": "pass",
+        "faces": 80,
+        "verified_n_layer_faces": 80,
+        "violated_faces": 0,
+        "unknown_faces": 0,
+        "max_layer_relative_errors": [
+          5.166650780814902e-15,
+          1.233751892104923e-14,
+          1.0374519878811238e-14,
+          6.260113951009694e-15,
+          1.7988833192556592e-15,
+          4.996898109043497e-15
+        ],
+        "max_total_height_relative_error": 7.413621017865247e-16,
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05,
+        "failed_face_examples": []
+      }
+    }
+  },
+  "gates": {
+    "independent_native_sessions": true,
+    "solver_positive_volume_and_quality": true,
+    "native_domain_oq": true,
+    "native_volume_skewness": true,
+    "solver_case_energy_enabled": true,
+    "native_volume_matches_hdf": true,
+    "independent_case_topology_and_layers": true,
+    "independent_mesh_topology_and_layers": true
+  },
+  "preferred_minimum_oq_met": true,
+  "elapsed_s": 78.7228907999961,
+  "observed_on": "2026-12-11",
+  "source_production": {
+    "case": "MC-CHT",
+    "gmsh_version": "4.15.2",
+    "msh_version": "4.1",
+    "mesh_sha256": "8cc06d13b8ac28044bc1cbbf01400971f4bd516b45d27d37d2df5413ab60e5e7",
+    "job_sha256": "2861625dc8eb69e179de845c8b94b42b4938852dc219fdc796b8c50ca0b60628",
+    "layer_contract": {
+      "walls_cold_fluid": {
+        "domain": "cold_fluid",
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05
+      },
+      "walls_hot_fluid": {
+        "domain": "hot_fluid",
+        "target_heights_m": [
+          1.2459619727032035e-05,
+          1.3456389305194599e-05,
+          1.4532900449610167e-05,
+          1.569553248557898e-05,
+          1.69511750844253e-05,
+          1.8307269091179328e-05
+        ],
+        "relative_tolerance": 0.05
+      }
+    }
+  },
+  "periodic_route": {
+    "archived_run": "Solver make-periodic, translational with automatic vector detection",
+    "native_section18_anchor_test": {
+      "status": "pass",
+      "fluent_sha256": "3eef033cf95b7371830ca97478434d866fde5fd3f88bfacf483227000f7412b0",
+      "solver": {
+        "version": "2022 R1",
+        "mesh_check_completed": true,
+        "domain_types": {
+          "cold_fluid": "fluid",
+          "hot_fluid": "fluid",
+          "solid_wall": "solid"
+        },
+        "wall_pairs": {
+          "cold_fluid_interface": {
+            "wall": "cold_fluid_interface",
+            "wall_shadow": "cold_fluid_interface-shadow"
+          },
+          "hot_fluid_interface": {
+            "wall": "hot_fluid_interface",
+            "wall_shadow": "hot_fluid_interface-shadow"
+          }
+        },
+        "periodic": {
+          "cold_span": {
+            "primary_zone": "cold_span_minus",
+            "translation_bounds_m": [
+              [
+                0.0,
+                0.0
+              ],
+              [
+                0.0012,
+                0.0012
+              ],
+              [
+                0.0,
+                0.0
+              ]
+            ]
+          }
+        },
+        "minimum_orthogonal_quality": 0.707626,
+        "maximum_aspect_ratio": 7.60194,
+        "minimum_volume_m3": 4.43889e-14,
+        "total_volume_m3": 7.4304e-10
+      },
+      "job": {
+        "status": "completed",
+        "elapsed_s": 23.125,
+        "loopback": "1",
+        "worker_threads": 1,
+        "sample_seconds": 5,
+        "sample_count": 6,
+        "minimum_resources": {
+          "available": 10611720192,
+          "commit": 39917543424,
+          "disk": 87457038336
+        },
+        "cleanup_verified": true,
+        "remaining_job_members": 0
+      },
+      "scope": "Native section 18 Solver import and mesh check; formal case and mesh archive chain uses TUI pairing."
+    },
+    "initial_unanchored_attempt": "Solver rejected periodic vertex order despite correct face pairs."
+  },
+  "job_cleanup": {
+    "jobs_including_exploratory_trials": 12,
+    "all_cleanup_verified": true,
+    "zero_remaining_members": true
+  },
+  "scope": "Native mesh transport and coupled wall configuration of a public synthetic fixture. No heat-transfer or flow solution was run."
+}

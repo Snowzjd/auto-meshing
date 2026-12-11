@@ -1,18 +1,21 @@
 ---
 name: auto-meshing
-description: Plan and verify CFD meshes, boundary layers, external CAD, CHT and periodic interfaces, and three-grid GCI. Use verified public workflows for Fluent 2022 R1, Gmsh 4.15.2 and the NACA 0020 Gmsh-to-Fluent mesh bridge.
+description: Diagnose STEP geometry, plan and verify CFD meshes for general heat exchangers, evaluate wall layers and grid convergence, and package Fluent meshes for solver handoff.
 ---
 
 # Auto Meshing
 
-Start with the offline planner `scripts/plan_job.py` and the
-[job contract](references/job-contract.md). Record geometry identity, units,
+Start with `scripts/auto_mesh_hx.py catalog` and the
+[heat-exchanger guide](../docs/auto-mesh-hx-guide.md). Use `diagnose` for STEP
+triage, `plan` for the [job contract](references/job-contract.md), `mesh` for
+preset generation, `gci` for grid convergence and `package-handoff` for mesh
+transfer. Record geometry identity, units,
 named regions and boundaries, mesh family, sizing and acceptance criteria.
 Use [mesh families](references/mesh-families.md) to distinguish all-hex meshes
 from Hexcore, Poly-Hexcore and mixed meshes.
 
 - **Fluent 2022 R1**. Use `scripts/am05_cli.py` and the
-  [AM-05 engine guide](../docs/am05-engine.md) for the 16 fixture-qualified
+  [AM-05 engine guide](../docs/am05-engine.md) for the fixture-qualified
   Hexcore cases.
 - **Gmsh 4.15.2**. Use `scripts/am06_runner.py` for the
   [six all-hex benchmarks](../docs/am06-gmsh-backend.md). Use
@@ -34,6 +37,14 @@ from Hexcore, Poly-Hexcore and mixed meshes.
   connectivity-preserving mesh conversion. See the
   [airfoil report](../docs/am11-airfoil-fin-fluent.md) for native V221 reopen,
   OQ 0.2316 and six-layer coverage of all 12,738 wall faces of the public case.
+
+- **CHT and periodic bridge**. Use `scripts/am12_step_triage.py` to recommend
+  a route for an external STEP. Use `scripts/am12_cht_bridge.py` for audited
+  Gmsh-to-Fluent export of conformal multi-domain and translational periodic
+  meshes. Check the [MC-CHT V221 evidence](../docs/evidence/am12-01-cht-bridge-mc-cht-2026-12-11.json)
+  for the native Solver reopen scope.
+- **Solver handoff**. Use `scripts/am13_solver_handoff.py` to verify a portable
+  Fluent mesh bundle with explicit source evidence and SHA-256 checksums.
 
 Use `scripts/am11_fluent_cfd_gate.py` to report strict and geometry-based
 wall-layer screening verdicts separately.

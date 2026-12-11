@@ -69,10 +69,10 @@ class ReleasePreparationTests(unittest.TestCase):
 
     def test_audit_reports_only_file_line_and_category_for_sensitive_content(self):
         token = "sk-proj-" + "A" * 24
-        machine_path = 'C:' + chr(92) + 'Users' + chr(92) + 'Example' + chr(92) + 'secret'
+        machine_path = "C\x3a\x5cUsers\x5cExample\x5csecret"
         self.write("notes.md", f"Heading\n{token}\n{machine_path}\n".encode())
-        self.write("vendor.txt", (b"Copyright 2020 "
-            + b"ANSYS, Inc.\n"))
+        self.write("vendor.txt", b"Copyright 2020 "
+                                  b"ANSYS, Inc.\n")
         self.write("opaque.txt", b"preamble\x00 binary\n")
         audit = self.build("notes.md", "vendor.txt", "opaque.txt")
         self.assertEqual(audit["candidate_status"], "rejected")
