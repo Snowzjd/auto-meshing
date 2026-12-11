@@ -307,13 +307,18 @@ mergePatchPairs ();
 """
 
 
-def _snappy(patches, location, n_layers, first, growth):
+def _snappy(patches, location, n_layers, first, growth, *, aligned_base):
     geometry_regions = "\n".join(f"            {name} {{ name {name}; }}" for name in patches)
     refinement_regions = "\n".join(
         f"                {name} {{ level (1 1); patchInfo {{ type {kind}; }} }}" for name, kind in patches.items()
     )
     layers = "\n".join(f'        "{name}|geometry_{name}" {{ nSurfaceLayers {n_layers}; }}'
                        for name, kind in patches.items() if kind == "wall")
+    # Refine the whole BASE duct uniformly. Interior level transitions near
+    # an otherwise planar wall can produce concave cells after layer growth.
+    interior = "geometry { mode inside; levels ((1e15 1)); }" if aligned_base else ""
+    smooth_patch = 0 if aligned_base else 5
+    layer_feature_angle = 110 if aligned_base else 60
     return f"""castellatedMesh true;
 snap true;
 addLayers true;
@@ -350,13 +355,13 @@ castellatedMeshControls
         }}
     }}
     resolveFeatureAngle 30;
-    refinementRegions {{}}
+    refinementRegions {{ {interior} }}
     locationInMesh ({_vector(location)});
     allowFreeStandingZoneFaces true;
 }}
 snapControls
 {{
-    nSmoothPatch 5;
+    nSmoothPatch {smooth_patch};
     tolerance 2.0;
     nSolveIter 30;
     nRelaxIter 5;
@@ -376,7 +381,7 @@ addLayersControls
     expansionRatio {growth!r};
     minThickness {first * 0.25!r};
     nGrow 0;
-    featureAngle 60;
+    featureAngle {layer_feature_angle};
     nRelaxIter 5;
     nSmoothSurfaceNormals 1;
     nSmoothNormals 3;
@@ -454,11 +459,11 @@ checkMesh -allGeometry -allTopology -constant > checkMesh.log 2>&1
 """
 
 
-def _template_files(patches, low, high, counts, location, n_layers, first, growth):
+def _template_files(patches, low, high, counts, location, n_layers, first, growth, *, aligned_base):
     bodies = {
         "controlDict": _CONTROL, "fvSchemes": _SCHEMES, "fvSolution": "solvers {}\n",
         "blockMeshDict": _block(low, high, counts), "surfaceFeatureExtractDict": _FEATURES,
-        "snappyHexMeshDict": _snappy(patches, location, n_layers, first, growth),
+        "snappyHexMeshDict": _snappy(patches, location, n_layers, first, growth, aligned_base=aligned_base),
     }
     files = {f"system/{name}": (_header(name) + body).encode("ascii") for name, body in bodies.items()}
     files["Allrun.sh"] = _ALLRUN.encode("ascii")
@@ -506,19 +511,28 @@ def build_openfoam_case(output_dir, *, preset="BASE", step_path=None, stl_path=N
         copied = None
     surface = copied if copied is not None else _render_stl(regions)
     pad = base_cell_size_m
-    grid_low = tuple(x - 0.83 * pad for x in low)
-    grid_high = tuple(x + 1.17 * pad for x in high)
-    spans = tuple(extent / pad for extent in _sub(grid_high, grid_low))
+    spans = tuple(extent / pad + 2 for extent in _sub(high, low))
     if any(not isfinite(span) or span > 100_000 for span in spans):
         raise ValueError("Background spacing implies an invalid block size")
     counts = tuple(max(5, ceil(span)) for span in spans)
+    aligned_base = origin == "BASE"
+    if aligned_base:
+        # Place each duct plane close to a grid plane without coinciding
+        # with it. The small offset keeps the STL intersections well defined.
+        pitch = tuple(extent / (count - 2) for extent, count in zip(_sub(high, low), counts))
+        grid_low = tuple(x - 1.03 * dx for x, dx in zip(low, pitch))
+        grid_high = tuple(x + 0.97 * dx for x, dx in zip(high, pitch))
+    else:
+        grid_low = tuple(x - 0.83 * pad for x in low)
+        grid_high = tuple(x + 1.17 * pad for x in high)
     if prod(counts) > 250_000:
         raise ValueError("Background grid exceeds the 250,000 cell export limit")
     location = _location(low, high, facets, grid_low, grid_high, counts)
     if "background" in regions:
         raise ValueError("The background patch name is reserved")
     patches = {name: "patch" if name.lower() in {"inlet", "outlet"} else "wall" for name in regions}
-    files = _template_files(patches, grid_low, grid_high, counts, location, n_layers, first_layer_m, expansion_ratio)
+    files = _template_files(patches, grid_low, grid_high, counts, location, n_layers, first_layer_m,
+                            expansion_ratio, aligned_base=aligned_base)
     files[_STL] = surface
     manifest = {
         "schema": "am14-openfoam-case/v1",
@@ -601,7 +615,8 @@ def _verify(case_dir):
         location = manifest["location_in_mesh_m"]
         layers = manifest["layers"]
         expected = _template_files(patches, background["min"], background["max"], counts, location,
-                                   layers["n_layers"], layers["first_layer_m"], layers["expansion_ratio"])
+                                   layers["n_layers"], layers["first_layer_m"], layers["expansion_ratio"],
+                                   aligned_base=manifest.get("geometry_source") == "BASE")
     except (KeyError, TypeError, OverflowError) as exc:
         raise ValueError("Invalid geometry or layer data in the OpenFOAM manifest") from exc
     if not _inside(location, facets, max(_sub(high, low)) * 1e-10):
