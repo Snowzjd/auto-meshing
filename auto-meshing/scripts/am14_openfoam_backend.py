@@ -319,6 +319,13 @@ def _snappy(patches, location, n_layers, first, growth, *, aligned_base):
     interior = "geometry { mode inside; levels ((1e15 1)); }" if aligned_base else ""
     smooth_patch = 0 if aligned_base else 5
     layer_feature_angle = 110 if aligned_base else 60
+    # Keep the planar duct normals and layer thickness local at creases.
+    # Decouple face merge from featureAngle to retain the 90-degree corners.
+    crease_controls = "mergePatchFacesAngle 10;\n    layerTerminationAngle 110;" if aligned_base else ""
+    surface_normal_smoothing = 0 if aligned_base else 1
+    thickness_smoothing = 0 if aligned_base else 10
+    thickness_to_medial = 0.9 if aligned_base else 0.3
+    medial_angle = 105 if aligned_base else 90
     return f"""castellatedMesh true;
 snap true;
 addLayers true;
@@ -382,14 +389,15 @@ addLayersControls
     minThickness {first * 0.25!r};
     nGrow 0;
     featureAngle {layer_feature_angle};
+    {crease_controls}
     nRelaxIter 5;
-    nSmoothSurfaceNormals 1;
+    nSmoothSurfaceNormals {surface_normal_smoothing};
     nSmoothNormals 3;
-    nSmoothThickness 10;
+    nSmoothThickness {thickness_smoothing};
     maxFaceThicknessRatio 0.5;
-    maxThicknessToMedialRatio 0.3;
-    minMedialAxisAngle 90;
-    minMedianAxisAngle 90;
+    maxThicknessToMedialRatio {thickness_to_medial};
+    minMedialAxisAngle {medial_angle};
+    minMedianAxisAngle {medial_angle};
     nBufferCellsNoExtrude 0;
     nLayerIter 60;
 }}
