@@ -1,4 +1,4 @@
-# Auto Meshing v0.7.0
+# Auto Meshing v0.7.1
 
 Auto Meshing is an open-source CFD meshing skill for general heat exchangers,
 including microchannels and zigzag PCHEs, plate fins and airfoil fins, double
@@ -41,6 +41,12 @@ The public [dual wall-layer gate](auto-meshing/scripts/am11_fluent_cfd_gate.py)
 reports the strict six-layer contract alongside a geometry-based
 singularity-aware screening result. The native Gmsh F01 audit supports both
 Python-list and NumPy quality results and surfaces worker failures in CI.
+
+## v0.7.1 patch
+
+Linux CI excludes two AM-05 legacy fixtures that require Windows Job Objects
+and Windows SSD paths. The Gmsh F01 evaluator handles NumPy quality arrays
+and reports a bounded worker-log excerpt on failure.
 
 ## Quick verification
 

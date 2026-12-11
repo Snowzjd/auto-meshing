@@ -233,7 +233,7 @@ ALLOWLIST = (
     "tools/prepare_release.py",
 )
 
-README = """# Auto Meshing v0.7.0
+README = """# Auto Meshing v0.7.1
 
 Auto Meshing is an open-source CFD meshing skill for general heat exchangers,
 including microchannels and zigzag PCHEs, plate fins and airfoil fins, double
@@ -276,6 +276,12 @@ The public [dual wall-layer gate](auto-meshing/scripts/am11_fluent_cfd_gate.py)
 reports the strict six-layer contract alongside a geometry-based
 singularity-aware screening result. The native Gmsh F01 audit supports both
 Python-list and NumPy quality results and surfaces worker failures in CI.
+
+## v0.7.1 patch
+
+Linux CI excludes two AM-05 legacy fixtures that require Windows Job Objects
+and Windows SSD paths. The Gmsh F01 evaluator handles NumPy quality arrays
+and reports a bounded worker-log excerpt on failure.
 
 ## Quick verification
 
@@ -365,7 +371,7 @@ expected identity of the chosen fixture and record each new run separately.
 
 GENERATED = {
     "README.md": README,
-    "VERSION": "0.7.0\n",
+    "VERSION": "0.7.1\n",
     "auto-meshing/SKILL.md": SKILL,
     "docs/am03-qualified-native-cad.md": AM03_SUMMARY,
 }
@@ -378,7 +384,7 @@ BLOCKED_COMPONENTS = {
 }
 WINDOWS_DEVICE_NAME = re.compile(r"(?:CON|PRN|AUX|NUL|COM[1-9]|LPT[1-9])", re.IGNORECASE)
 BLOCKERS = {
-    "release_authorization": "Publishing the v0.7.0 candidate requires separate approval after local review.",
+    "release_authorization": "Publishing the v0.7.1 candidate requires separate approval after local review.",
     "human_review": "Review each included file and resolve third-party attribution and redistribution rights.",
     "clean_install": "Reproduce a clean dependency install and the public examples for the reviewed package.",
     "licensed_reproduction": "Re-run selected native fixtures in licensed Fluent/SpaceClaim and verify their saved meshes.",
